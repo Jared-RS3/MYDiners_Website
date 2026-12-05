@@ -530,9 +530,28 @@
     { text: $('#snakeText'), path: $('#snakePath'), speed: 70 }
   ].filter(s => s.text && s.path);
 
-  function fillSnake(s) {
+  /* phones get their own route (data-sm-viewbox / data-sm-d in the
+     markup), so the whole band fits the screen instead of being cropped */
+  const smSnake = matchMedia('(max-width: 720px)');
+  snakes.forEach(s => {
     const svg = s.path.ownerSVGElement;
-    const unitText = s.text.textContent;
+    s.unitText = s.text.textContent;
+    s.shapes = {
+      lg: [svg.getAttribute('viewBox'), s.path.getAttribute('d')],
+      sm: [svg.dataset.smViewbox, s.path.dataset.smD]
+    };
+  });
+  function shapeSnake(s) {
+    const [viewBox, d] = s.shapes[smSnake.matches && s.shapes.sm[1] ? 'sm' : 'lg'];
+    s.path.ownerSVGElement.setAttribute('viewBox', viewBox);
+    s.path.setAttribute('d', d);
+  }
+  snakes.forEach(shapeSnake);
+
+  function fillSnake(s) {
+    shapeSnake(s);
+    const svg = s.path.ownerSVGElement;
+    const unitText = s.unitText;
     const probe = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     probe.setAttribute('class', s.text.parentNode.getAttribute('class'));
     probe.textContent = unitText;
@@ -547,6 +566,7 @@
   }
   const startSnakes = () => {
     snakes.forEach(fillSnake);
+    smSnake.addEventListener('change', () => snakes.forEach(fillSnake));
     if (reduced) return;
     let last = performance.now();
     const loop = now => {

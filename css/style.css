@@ -412,17 +412,44 @@ button{font:inherit;color:inherit}
   .hero__pills{
     bottom:calc(var(--mw) * .34 + .4rem);
     justify-content:center;flex-wrap:wrap;gap:.5rem;
+    padding:0 .75rem;
   }
-  .pill{padding:.6rem 1rem .6rem .8rem;font-size:.8rem}
+  /* sized to the screen, so both pills keep to one row down to a 360px phone */
+  .pill{padding:.6rem .95rem .6rem .75rem;font-size:clamp(.7rem,3.2vw,.8rem)}
   .hero__shade{
     background:
       linear-gradient(180deg,rgba(34,18,18,.5) 0%,rgba(34,18,18,0) 18%),
       linear-gradient(0deg,rgba(48,14,30,.92) 0%,rgba(48,14,30,.62) 24%,rgba(48,14,30,.14) 40%,rgba(48,14,30,0) 48%);
   }
-  .hero__card{display:none}
   /* here the sign drops straight through the pills, so they rise in
      just behind it as it lands */
   .hero__pills{transition-delay:1.15s}
+}
+/* an upright tablet has the room for the full card, on the wall top left */
+@media (max-aspect-ratio:1/1) and (min-width:700px){
+  .hero__card{display:block}
+}
+/* a phone: Masala Bhai's pick as a small ticket, so the bare wood wall
+   above the tree isn't empty: the dish, its name and price, tilted
+   like the full card. It sits between the nav and the top of the tree */
+@media (max-aspect-ratio:1/1) and (max-width:699px){
+  .hero__card{
+    display:grid;grid-template-columns:4.4rem 1fr;align-items:center;column-gap:.7rem;
+    left:1rem;top:calc(env(safe-area-inset-top) + 15svh);
+    width:15.5rem;max-width:calc(100vw - 3rem);
+    padding:.45rem .9rem .45rem .45rem;border-radius:16px;
+    rotate:-3deg;
+  }
+  .hero__card-img{grid-row:1/4;aspect-ratio:1;border-radius:11px}
+  .hero__card-tag,.hero__card-name{padding:0}
+  .hero__card-tag{margin-top:0;font-size:.7rem}
+  .hero__card-name{font-size:1.4rem;white-space:nowrap}
+  .hero__card-desc{display:none}
+  .hero__card-foot{margin:.2rem 0 0;padding-top:0;border-top:0}
+  .hero__card-foot b{font-size:.95rem}
+  .hero__card-foot i{font-size:0}
+  .hero__card-foot i::after{content:"\2192";font-size:.95rem;font-family:var(--body)}
+  .hero__sticker{width:3.7rem;right:-1rem;top:-1.15rem}
 }
 /* a phone on its side: everything a little smaller */
 @media (min-aspect-ratio:1/1) and (max-height:560px){
@@ -674,6 +701,13 @@ button{font:inherit;color:inherit}
 }
 .snake__band{fill:none;stroke:var(--rose);stroke-width:74;stroke-linejoin:round;filter:drop-shadow(0 14px 18px rgba(58,49,44,.25))}
 .snake__text{font-family:var(--display);font-size:38px;letter-spacing:.03em;fill:var(--paper)}
+/* on a phone the band takes its own three-row route (main.js swaps it
+   in), drawn to the panel's width, so the whole of it shows. The
+   panel takes that route's shape (600 x 620) */
+@media (max-width:720px){
+  .snake{height:auto;aspect-ratio:600/620;max-height:600px}
+  .snake__svg{width:min(100%,560px)}
+}
 
 /* ============================================================
    Reviews — the owner holds the word up, in his own restaurant.
@@ -826,13 +860,16 @@ button{font:inherit;color:inherit}
   /* no room either side of him on a phone, so the bottom of the
      frame is kept for them: each lands on the pile, a little turned */
   .reviews__cards{grid-template-columns:1fr;justify-items:center;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
-  .review:nth-child(n){grid-column:1;grid-row:1;width:min(20rem,86vw);margin:0}
-  /* kept compact, each at its own height on the pile, so his face
-     stays clear above it */
-  .review{align-self:end;padding:.75rem 1rem .8rem}
-  .review p{margin-top:.35rem;font-size:.86rem;line-height:1.35}
-  .review h3{margin-top:.45rem;padding-top:.4rem}
-  .review__av{flex-basis:2.2rem;height:2.2rem;font-size:1.7rem}
+  .review:nth-child(n){grid-column:1;grid-row:1;width:min(15.5rem,72vw);margin:0}
+  /* kept small, each at its own height on the pile, so he, the word
+     and the falling comments stay in view around it */
+  .review{align-self:end;padding:.55rem .8rem .6rem;border-radius:14px}
+  .review header{gap:.5rem}
+  .review__av{flex-basis:1.75rem;height:1.75rem;font-size:1.35rem;padding-top:.45rem}
+  .review__src{font-size:.82rem}
+  .review p{margin-top:.3rem;font-size:.8rem;line-height:1.35}
+  .review h3{margin-top:.4rem;padding-top:.35rem;font-size:.6rem;letter-spacing:.18em}
+  .review__spark{scale:.75}
 }
 
 /* upright screens get the upright crop of the same room (index.html
