@@ -1005,33 +1005,84 @@
 
   /* --- the palau travels from About into the carousel -------------
      The way naughtyberry's cup does: one dish, carried down the page
-     between the two places it sits. It is a single image laid over the
-     page in document coordinates, flown from the About slot to the
-     carousel's first slot while the two real images stand hidden, so
-     there is only ever one palau on screen. Its path is read off the
-     two slots every frame, so it lands wherever the carousel has put
-     the palau, and flies home again on the way back up.             */
+     between the two places it sits. It is a single picture flown from
+     the About slot to the carousel's first slot while the two real
+     images stand hidden, so there is only ever one palau on screen.
+     Its path is read off the two slots every frame, so it lands
+     wherever the carousel has put the palau, and flies home again on
+     the way back up.
+     It is fixed to the screen, not laid on the page. Straight down,
+     the flight cancels the scroll (the bowl holds the middle of the
+     screen), and a phone scrolls the page on its own thread, ahead of
+     any script: laid on the page, the bowl went up with every scroll
+     and was pulled back down a frame later, which is the judder it
+     had on phones. Fixed, scrolling can't move it; the script only
+     sets the slow swing and tilt.
+     Its shadow is baked in once, on a canvas: a drop-shadow filter on
+     something that moves every frame is blurred again every frame.  */
   const potImg = $('#potImg'), carBir = $('#carBiryani');
   if (potImg && carBir) {
     const pot = $('#pot');
-    const trav = new Image();
-    trav.className = 'traveller'; trav.alt = ''; trav.setAttribute('aria-hidden', 'true');
-    trav.src = carBir.getAttribute('src');
+    const trav = document.createElement('canvas');
+    trav.className = 'traveller'; trav.setAttribute('aria-hidden', 'true');
     document.body.appendChild(trav);
+    const src = new Image();
 
+    const FALLBACK = 1200 / 846;
+    const ratio = img => (img.naturalWidth / img.naturalHeight) || FALLBACK;
+    const growth = () => (innerWidth <= 720 ? 0.04 : 0.14);   // how much it swells mid-flight
     /* the dish's visible box inside an img, allowing for object-fit:
-       contain, in document coordinates */
+       contain, on screen */
     const content = img => {
       const r = img.getBoundingClientRect();
-      const ar = (img.naturalWidth / img.naturalHeight) || (1200 / 846);
+      const ar = ratio(img);
       let w = r.width, h = r.width / ar;
       if (h > r.height) { h = r.height; w = h * ar; }
-      return { x: r.left + r.width / 2 + scrollX, y: r.top + r.height / 2 + scrollY, w, h };
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2, w, h };
+    };
+    /* the same box's width at rest, leaving out transforms (the pot's
+       rise, the carousel's turn), for the size to bake it at */
+    const restW = img => {
+      const W = img.offsetWidth, H = img.offsetHeight, ar = ratio(img);
+      return H && W / ar > H ? H * ar : W;
     };
     const mix = (a, b, t) => a + (b - a) * t;
 
-    let p = 0, state = '', fly = true, drawn = 0;
+    /* baked at the largest size it reaches and scaled down from there,
+       with the shadow the CSS used to give it, drop-shadow(0 34px 34px).
+       A canvas shadow blurs by the same measure as a CSS one, in canvas
+       pixels, which the context's transform doesn't touch. */
+    const SHADOW = 34, PAD = SHADOW * 1.5;          // room for the blur to fade out
+    let drawn = 0, dh = 0;                          // the dish's size in the canvas
+    const bake = () => {
+      if (!src.naturalWidth) return;
+      const w = Math.max(restW(potImg), restW(carBir)) * (1 + growth());
+      if (!w || Math.abs(w - drawn) < 1) return;
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      drawn = w; dh = w / ratio(src);
+      trav.width = Math.ceil((w + PAD * 2) * dpr);
+      trav.height = Math.ceil((dh + PAD * 2 + SHADOW) * dpr);
+      trav.style.width = trav.width / dpr + 'px';
+      trav.style.height = trav.height / dpr + 'px';
+      trav.style.transformOrigin = `${PAD + w / 2}px ${PAD + dh / 2}px`;   // the dish's middle
+      const ctx = trav.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.shadowColor = 'rgba(58,49,44,.4)';
+      ctx.shadowBlur = SHADOW * dpr;
+      ctx.shadowOffsetY = SHADOW * dpr;
+      ctx.drawImage(src, PAD, PAD, w, dh);
+    };
+    src.onload = bake;
+    src.src = carBir.currentSrc || carBir.getAttribute('src');
+
+    let state = '', fly = true;
     const place = () => {
+      /* progress straight from the scroll, so it always agrees with the
+         slots measured below in the same frame */
+      const span = st.end - st.start;
+      const p = span > 0 ? Math.min(1, Math.max(0, (scrollY - st.start) / span)) : 0;
+      if (!drawn && p > 0) bake();
+
       /* it only flies while it is the dish in front of the carousel.
          Turn the carousel to another dish and the two stand apart: the
          bowl stays in About and the carousel keeps the dish you chose
@@ -1045,7 +1096,8 @@
         if (p <= 0 && carousel.outOfSight()) { carousel.goHome(); fly = true; }
       } else if (!fly && (p <= 0 || p >= 1)) fly = true;
 
-      const now = !fly ? 'apart' : p <= 0 ? 'home' : p >= 1 ? 'landed' : 'flying';
+      /* (not baked yet, so nothing to fly: both stay where they are) */
+      const now = !fly || !drawn ? 'apart' : p <= 0 ? 'home' : p >= 1 ? 'landed' : 'flying';
       if (now !== state) {
         state = now;
         potImg.style.visibility = now === 'home' || now === 'apart' ? '' : 'hidden';
@@ -1057,30 +1109,20 @@
       const a = content(potImg), b = content(carBir);
       const arc = Math.sin(Math.PI * p);          // 0 at both ends, 1 half way
       const e = p * p * (3 - 2 * p);
-      const phone = innerWidth <= 720;
-      const grow = phone ? 0.04 : 0.14;
-      const w = mix(a.w, b.w, e) * (1 + grow * arc);
-      /* it is drawn once, at the largest size it reaches, and scaled down
-         from there: setting its width every frame made the browser lay
-         it out and repaint its shadow every frame, which is what lagged */
-      const big = Math.max(a.w, b.w) * (1 + grow);
-      if (big > drawn || big < drawn * 0.85) { drawn = big; trav.style.width = drawn.toFixed(1) + 'px'; }
-      const h = drawn * a.h / a.w;
-      /* straight down it moves with the scroll, so it holds its place
-         on screen; it swings out to the side and tips toward you on the
-         way, and is square again by the time it lands. The swing never
-         takes it past the edge of the screen. */
+      const w = mix(a.w, b.w, e) * (1 + growth() * arc);
+      /* it holds its place on screen on the way down; it swings out to
+         the side and tips toward you, and is square again by the time it
+         lands. The swing never takes it past the edge of the screen. */
       const room = Math.max(0, (innerWidth - w) / 2 - 12);
       const x = mix(a.x, b.x, p) + arc * Math.min(innerWidth * 0.2, 280, room);
       const y = mix(a.y, b.y, p);
-      trav.style.transform = `translate(${(x - drawn / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px) perspective(900px) rotateX(${(arc * 22).toFixed(2)}deg) rotate(${(arc * -9).toFixed(2)}deg) scale(${(w / drawn).toFixed(4)})`;
+      trav.style.transform = `translate(${(x - PAD - drawn / 2).toFixed(1)}px, ${(y - PAD - dh / 2).toFixed(1)}px) perspective(900px) rotateX(${(arc * 22).toFixed(2)}deg) rotate(${(arc * -9).toFixed(2)}deg) scale(${(w / drawn).toFixed(4)})`;
     };
 
-    ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: pot, start: 'center 50%',
       endTrigger: '#car', end: 'center 50%',
-      onUpdate: self => { p = self.progress; },
-      onRefresh: self => { p = self.progress; }
+      onRefresh: bake                              // a new layout may mean a new size
     });
     gsap.ticker.add(place);
   }

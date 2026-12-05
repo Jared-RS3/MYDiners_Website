@@ -519,18 +519,22 @@ button{font:inherit;color:inherit}
   position:absolute;left:24%;top:-18%;width:34%;height:auto;overflow:visible;
   fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;
   filter:blur(6px);opacity:.9;pointer-events:none;
+  /* its own layer: the wisps repaint every frame, and without one each
+     repaint also redrew the bowl's drop-shadow underneath them */
+  will-change:transform;
 }
 .about__steam path{opacity:0;animation:steam 4.2s ease-in-out infinite}
 .about__pot.is-away .about__steam{display:none}
 .about__pot:not(.is-live) .about__steam path{animation-play-state:paused}
 
-/* the palau in flight: one image, laid over the page in document
-   coordinates so native scrolling carries it without a frame of lag */
+/* the palau in flight: a canvas with its shadow baked in (main.js),
+   fixed to the screen, since on the way down it holds the middle of
+   the screen while the page scrolls under it. No filter here: one on
+   a moving element is re-blurred every frame */
 .traveller{
-  position:absolute;left:0;top:0;z-index:40;margin:0;
+  position:fixed;left:0;top:0;z-index:40;margin:0;
   pointer-events:none;visibility:hidden;
-  transform-origin:50% 50%;will-change:transform;
-  filter:drop-shadow(0 34px 34px rgba(58,49,44,.4));
+  will-change:transform;
 }
 .about__steam path:nth-child(2){animation-delay:1.4s}
 .about__steam path:nth-child(3){animation-delay:2.8s}
