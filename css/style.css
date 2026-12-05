@@ -914,22 +914,6 @@ button{font:inherit;color:inherit}
   .review__av{flex-basis:2.2rem;height:2.2rem;font-size:1rem}
 }
 
-@media (max-width:720px){
-  /* no room either side of him on a phone, so the bottom of the
-     frame is kept for them: each lands on the pile, a little turned */
-  .reviews__cards{grid-template-columns:1fr;justify-items:center;padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
-  .review:nth-child(n){grid-column:1;grid-row:1;width:min(15.5rem,72vw);margin:0}
-  /* kept small, each at its own height on the pile, so he, the word
-     and the falling comments stay in view around it */
-  .review{align-self:end;padding:.55rem .8rem .6rem;border-radius:14px}
-  .review header{gap:.5rem}
-  .review__av{flex-basis:1.75rem;height:1.75rem;font-size:1.35rem;padding-top:.45rem}
-  .review__src{font-size:.82rem}
-  .review p{margin-top:.3rem;font-size:.8rem;line-height:1.35}
-  .review h3{margin-top:.4rem;padding-top:.35rem;font-size:.6rem;letter-spacing:.18em}
-  .review__spark{scale:.75}
-}
-
 /* upright screens get the upright crop of the same room (index.html
    swaps it at the same query), with the blossom tree above him. He is
    sized by the width instead: at 140vw both hands are still on screen
@@ -952,6 +936,75 @@ button{font:inherit;color:inherit}
     padding-top:min(calc(100vh - 57.4vw + .5rem),calc(100vh - 13.2rem));
     padding-top:min(calc(100dvh - 57.4vw + .5rem),calc(100dvh - 13.2rem));
   }
+}
+
+/* a phone. No room either side of him, so the quotes take turns in
+   one place at the bottom of the frame: one card at a time, flat and
+   in readable type, swapped as you scroll (main.js), with "2 / 6" on
+   it so it's clear there are more. The pile of six tilted cards they
+   used to land on hid each other and his face. */
+@media (max-width:720px){
+  /* a little longer than on a computer, so each quote gets a rest
+     of about a third of a screen's scroll */
+  .reviews{height:320vh;height:320svh}
+  .reviews__cards{
+    grid-template-columns:1fr;justify-items:center;
+    align-content:end;padding:0 0 calc(4.75rem + env(safe-area-inset-bottom));
+  }
+  .review:nth-child(n){grid-column:1;grid-row:1;width:min(22rem,calc(100vw - 2.5rem));margin:0}
+  .review{align-self:end;padding:.95rem 1.15rem 1rem;border-radius:16px;box-shadow:0 18px 36px -18px rgba(0,0,0,.6)}
+  .review header{justify-content:space-between}
+  .review__av,.review__spark{display:none}
+  .review__src{font-size:.8rem;letter-spacing:.07em}
+  .review header::after{content:attr(data-n);font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--cocoa-soft)}
+  .review p{margin-top:.4rem;font-size:1.08rem;line-height:1.42;text-wrap:pretty}
+  .review h3{margin-top:.7rem;padding-top:.55rem;font-size:.64rem;letter-spacing:.16em}
+  /* three falling comments, not five. The left hand is near the
+     screen's edge, so its comments fall straight down; the right one
+     drifts out a little, clear of his face but still on screen */
+  .drop:nth-child(3),.drop:nth-child(4){display:none}
+  .reviews__drops{--k:0}
+  .reviews__drops .drop--r{--k:.5}
+}
+/* an upright phone: he hangs from the top, so the word he holds sits
+   just under the label (he used to stand on the bottom edge, which
+   left the top half of the screen to the ceiling). His width (--hw) is
+   capped on short screens so his face stays clear of the card. Below
+   his chest the room fades to cocoa, which hides where the cut-out
+   ends and gives the card a calm ground */
+@media (max-width:720px) and (max-aspect-ratio:4/5){
+  .reviews{
+    --hw:min(140vw,(100vh - 25rem) * 2.6);
+    /* the word's top edge is ~4.8% of his width above his box */
+    --ht:calc(clamp(4.4rem,9vh,5.6rem) + 3.4rem + var(--hw) * .048);
+  }
+  @supports (height:100svh){ .reviews{--hw:min(140vw,(100svh - 25rem) * 2.6)} }
+  .reviews__him{top:var(--ht);bottom:auto;width:var(--hw)}
+  .reviews__stage::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;
+    top:calc(var(--ht) + var(--hw) * .5);
+    background:linear-gradient(rgba(58,49,44,0),rgba(58,49,44,.95) calc(var(--hw) * .28),var(--cocoa) calc(var(--hw) * .4));
+    pointer-events:none;
+  }
+}
+/* a phone on its side: the card goes to the bottom right, off his
+   face and the word, beside the Book button */
+@media (max-width:720px) and (min-aspect-ratio:1/1){
+  .reviews__cards{justify-items:end;align-content:end;padding:0 2.5vw 1rem}
+  .review:nth-child(n){width:min(16rem,36vw)}
+  .review p{font-size:.92rem}
+}
+/* without motion nothing swaps the cards or needs the long hold, so
+   the section is one screen tall, and on a phone the cards sit in a
+   row along the bottom that you swipe through */
+@media (prefers-reduced-motion:reduce){ .reviews{height:auto} }
+@media (prefers-reduced-motion:reduce) and (max-width:720px){
+  .reviews__cards{
+    top:auto;display:flex;align-items:flex-end;gap:.75rem;
+    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    padding-inline:1.25rem;pointer-events:auto;
+  }
+  .review:nth-child(n){flex:0 0 auto;scroll-snap-align:center}
 }
 
 /* ============================================================

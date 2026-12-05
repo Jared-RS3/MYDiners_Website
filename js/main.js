@@ -1197,42 +1197,68 @@
     new IntersectionObserver(([e]) => reviewsEl.classList.toggle('is-live', e.isIntersecting))
       .observe(reviewsEl);
   }
-  /* the cards drop out of his hands one at a time while the section
-     is pinned, and land in their slots: left-column cards from his
-     left hand, right-column from his right (on a phone, whichever
-     hand is nearer). Each starts tiny at the fingertip, falls with
-     gravity (y eases in) while it drifts out to its slot (x eases
-     out) and tumbles, then settles at its tilt. Measured in layout
-     (offsets, not rects) so the transforms don't skew it */
   const cards = $$('.review');
   const him = $('#revHim');
   if (cards.length && him) {
+    /* a computer: the cards drop out of his hands one at a time while
+       the section is pinned, and land in their slots: left-column cards
+       from his left hand, right-column from his right. Each starts tiny
+       at the fingertip, falls with gravity (y eases in) while it drifts
+       out to its slot (x eases out) and tumbles, then settles at its
+       tilt. Measured in layout (offsets, not rects) so the transforms
+       don't skew it. */
     /* fingertips, as fractions of the cut-out (see .drop in the CSS) */
     const HANDS = [[0.28, 0.12], [0.69, 0.14]];
     const from = c => {
-      const pin = him.parentNode.parentNode;          // .reviews__pin
       const hw = him.offsetWidth, hh = him.offsetHeight;
-      const left = pin.offsetWidth / 2 - 0.535 * hw;  // his translate:-53.5%
-      const top = pin.offsetHeight - hh;
+      const left = him.offsetLeft - 0.535 * hw;       // his translate:-53.5%
+      const top = him.offsetTop;
       const cx = c.offsetLeft + c.offsetWidth / 2, cy = c.offsetTop + c.offsetHeight / 2;
       const hands = HANDS.map(([fx, fy]) => [left + fx * hw, top + fy * hh]);
       const [hx, hy] = hands.reduce((a, b) => (Math.abs(b[0] - cx) < Math.abs(a[0] - cx) ? b : a));
       return { x: hx - cx, y: hy - cy };
     };
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: '#reviews', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true }
+    /* "2 / 6" on each card, shown on a phone */
+    cards.forEach((c, i) => { const h = $('header', c); if (h) h.dataset.n = `${i + 1} / ${cards.length}`; });
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 721px)', () => {
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: '#reviews', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true }
+      });
+      cards.forEach((c, i) => {
+        const tilt = parseFloat(c.dataset.tilt) || 0;
+        const at = i * 0.8;
+        tl.fromTo(c, { x: () => from(c).x, scale: 0.12, rotate: tilt * 9 },
+            { x: 0, scale: 1, rotate: tilt * 0.5, duration: 1, ease: 'power2.out' }, at)
+          .fromTo(c, { y: () => from(c).y }, { y: 0, duration: 1, ease: 'power2.in' }, at)
+          .fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'none' }, at)
+          /* a small bounce as it lands */
+          .to(c, { keyframes: { y: [0, -10, 0] }, duration: 0.3, ease: 'power1.out' }, at + 1);
+      });
+      tl.to({}, { duration: 1 });            // a beat with all six up before it lets go
     });
-    cards.forEach((c, i) => {
-      const tilt = parseFloat(c.dataset.tilt) || 0;
-      const at = i * 0.8;
-      tl.fromTo(c, { x: () => from(c).x, scale: 0.12, rotate: tilt * 9 },
-          { x: 0, scale: 1, rotate: tilt * 0.5, duration: 1, ease: 'power2.out' }, at)
-        .fromTo(c, { y: () => from(c).y }, { y: 0, duration: 1, ease: 'power2.in' }, at)
-        .fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'none' }, at)
-        /* a small bounce as it lands */
-        .to(c, { keyframes: { y: [0, -10, 0] }, duration: 0.3, ease: 'power1.out' }, at + 1);
+    /* a phone: one card at a time, in the same place under him. The
+       first is there as the section arrives; then, every stretch of
+       the hold, the card on show fades away quickly and the next drops
+       in from just above, flat. The swaps are short and the rests long,
+       so wherever the scroll stops there is one quote to read. The last
+       stays for a beat. autoAlpha hides the ones off duty (visibility),
+       so nothing paints them. */
+    mm.add('(max-width: 720px)', () => {
+      const tl = gsap.timeline({
+        scrollTrigger: { trigger: '#reviews', start: 'top top', end: 'bottom bottom', scrub: 0.3 }
+      });
+      cards.forEach((c, i) => {
+        if (!i) return;
+        const at = i - 0.5;
+        /* the old one is gone before the new one shows, so two never overlap */
+        tl.to(cards[i - 1], { autoAlpha: 0, y: 10, scale: 0.97, duration: 0.1, ease: 'power1.in' }, at)
+          .fromTo(c, { autoAlpha: 0, y: -36, scale: 0.95, rotate: (parseFloat(c.dataset.tilt) || 0) * 0.6 },
+            { autoAlpha: 1, y: 0, scale: 1, rotate: 0, duration: 0.24, ease: 'power3.out' }, at + 0.1);
+      });
+      tl.to({}, { duration: 0.5 });
     });
-    tl.to({}, { duration: 1 });              // a beat with all six up before it lets go
   }
 
   /* --- footer: the word comes up, then Masala Bhai rises behind it -- */
