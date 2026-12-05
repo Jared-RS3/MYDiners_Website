@@ -966,7 +966,7 @@ button{font:inherit;color:inherit}
   font-size:clamp(2.4rem,5vw,4.6rem);line-height:.95;text-transform:uppercase;color:var(--cocoa);
 }
 .greviews__title em{display:block;font-style:normal;color:var(--rose)}
-.greviews__sub{max-width:29rem;margin-top:1rem;font-size:.95rem;line-height:1.6;color:var(--cocoa-soft)}
+.greviews__sub{max-width:29rem;margin-top:1rem;font-size:.95rem;line-height:1.6;color:var(--cocoa-soft);text-wrap:pretty}
 .greviews__pick{min-width:0;max-width:27rem;margin:1.9rem 0 0;padding:0;border:0}
 .greviews__pick legend{padding:0;margin-bottom:.65rem;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
 .greviews .seg span{min-height:3.8rem;font-size:1.4rem;background:var(--paper)}
@@ -1065,28 +1065,37 @@ button{font:inherit;color:inherit}
     #3A312C 12px 13px,transparent 13px 16px,#3A312C 16px 17px,transparent 17px 19px,#3A312C 19px 22px,transparent 22px 25px);
 }
 
-/* --- the stub: the button. Hover lifts its corner as if to tear;
-   a click opens Google and it falls away, then a fresh one prints */
+/* --- the stub: a solid primary action, using the design system's
+   generous target, clear focus and quick hover with MY Diners' accent.
+   A click opens Google and it falls away, then a fresh one prints. */
 .slip__stub{
-  position:relative;display:block;padding:1.05rem 1rem 1.1rem;text-align:center;
-  background:var(--paper);border-top:1.5px dashed rgba(58,49,44,.4);
-  transform-origin:0 0;transition:rotate .35s var(--ease);
+  --stub-bg:var(--rose);
+  position:relative;display:block;min-height:3rem;padding:1.25rem;text-align:left;
+  background:var(--stub-bg);color:#fff;border-top:1.5px dashed rgba(255,255,255,.55);
+  font-family:var(--body);letter-spacing:0;text-transform:none;
+  transform-origin:0 0;transition:background-color .2s var(--ease),rotate .2s var(--ease);
 }
 .slip__stub::before{                       /* scissors on the perforation */
   content:"\2702\FE0E";position:absolute;left:.75rem;top:0;translate:0 -55%;
-  padding:0 .2rem;background:var(--paper);font-size:1rem;line-height:1;color:rgba(58,49,44,.6);
+  padding:0 .2rem;background:var(--paper);font-size:1rem;line-height:1;color:var(--rose);
 }
 .slip__stub::after{                        /* the torn edge, off the roll */
   content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:.5rem;
-  background:conic-gradient(from -45deg at 50% 100%,var(--paper) 90deg,transparent 0) 50% 0/.9rem 100% repeat-x;
+  background:conic-gradient(from -45deg at 50% 100%,var(--stub-bg) 90deg,transparent 0) 50% 0/.9rem 100% repeat-x;
 }
 .slip__stub b{
-  font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.1;letter-spacing:.03em;
-  color:var(--rose);transition:color .2s;
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  font-weight:700;font-size:1.05rem;line-height:1.4;
 }
-.slip__stub small{display:block;margin-top:.35rem;font-size:.58rem;letter-spacing:.14em;opacity:.65}
-.slip__stub:hover b{color:var(--rose-dk)}
-.slip__stub:focus-visible{outline:3px solid rgba(202,47,96,.45);outline-offset:-7px}
+.slip__arrow{
+  display:grid;place-items:center;flex:0 0 2.5rem;width:2.5rem;height:2.5rem;
+  border:1px solid rgba(255,255,255,.65);border-radius:50%;
+  font-size:1.4rem;line-height:1;transition:translate .2s var(--ease);
+}
+.slip__stub small{display:block;margin-top:.75rem;font-size:.75rem;line-height:1.5}
+.slip__stub:hover{--stub-bg:var(--rose-dk)}
+.slip__stub:hover .slip__arrow{translate:3px 0}
+.slip__stub:focus-visible{outline:3px solid #fff;outline-offset:-7px}
 @media (hover:hover){ .slip__stub:hover{rotate:2deg} }
 .slip__stub:active{rotate:3.5deg}
 .slip__stub.is-torn{pointer-events:none;animation:slip-tear .95s cubic-bezier(.45,0,.8,.45) forwards}
@@ -1127,7 +1136,9 @@ button{font:inherit;color:inherit}
   .slip__body{padding-inline:1.05rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .slip,.slip__ring path,.slip__note,.slip__box path{transition:none !important}
+  .slip,.slip__ring path,.slip__note,.slip__box path,.slip__stub,.slip__arrow{transition:none !important}
+  .slip__stub:hover,.slip__stub:active{rotate:none}
+  .slip__stub:hover .slip__arrow{translate:none}
   .greviews.is-live .slip__paper{animation:none}
 }
 
