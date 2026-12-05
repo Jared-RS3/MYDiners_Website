@@ -8,7 +8,7 @@
 
      about      the paragraph assembles letter by letter as you scroll:
                 each letter grows out of a dot in its own place
-     biryani    one dish, carried down the page from About into the
+     palau      one dish, carried down the page from About into the
                 carousel's first slot, the way naughtyberry's cup travels
      specials   a 3D carousel. The dish in front leans toward the
                 pointer; the others wait, small and faint, at the edges
@@ -17,7 +17,7 @@
                 different speeds, the word swings up into his hands;
                 quote cards pop in one by one and stick around him
      occasions  the statement fills in word by word
-     visit      the route between the two tables draws itself
+     visit      a single fade-up on arrival; nothing tied to the scroll
    ===================================================================== */
 (() => {
   const $  = (s, r = document) => r.querySelector(s);
@@ -26,6 +26,27 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine    = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const motion  = !reduced && window.gsap && window.ScrollTrigger;
+
+  /* --- on screen ----------------------------------------------------
+     .is-live while an element is on (or within `margin` of) the screen.
+     The CSS uses it to pause what loops when nobody can see it (the
+     drifting rail, the spinning stickers, the steam, the dishes' bob),
+     and to give the Reviews pieces their own layers only while that
+     section is near: every layer on the page costs a little on every
+     frame, wherever it is. */
+  const live = (el, margin, cb, cls = 'is-live') => {
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) { el.classList.add(cls); cb && cb(true); return; }
+    new IntersectionObserver(([e]) => {
+      el.classList.toggle(cls, e.isIntersecting);
+      cb && cb(e.isIntersecting);
+    }, { rootMargin: margin || '0px' }).observe(el);
+  };
+  live($('#rail'), '80px 0px');
+  live($('#menu'));
+  live($('#pot'));
+  live($('#car'));
+  live($('#reviews'), '60% 0px', null, 'is-near');   // layers for its moving parts, made ahead of time
 
   /* --- small things ------------------------------------------------ */
   const year = $('#year');
@@ -216,7 +237,7 @@
       const words = q.split(/\s+/);
       const seen = new Set();
       const hits = dishes.filter(li => {
-        const t = norm(li.textContent);
+        const t = norm(li.textContent + ' ' + (li.dataset.keys || ''));
         if (!words.every(w => t.includes(w)) || seen.has(t)) return false;
         seen.add(t); return true;
       });
@@ -229,41 +250,245 @@
   }
 
   /* ================================================================
-     THE SHEET — book a table, or leave feedback.
-     Each writes a WhatsApp message to the branch. When a reservation
-     platform is chosen, set bookingUrl and "Book a table" opens it
-     instead (feedback stays on WhatsApp).
+     THE BRANCHES — one place for everything the page needs to know
+     about each one: the open-now badge, the booking sheet's times,
+     the WhatsApp message, the Google links and the parking note all
+     read from here. Hours: 0 = Sunday, "24:00" = midnight. Open till
+     midnight every night at both (the client, 5 Dec 2026); the cards
+     in index.html and the JSON-LD in its <head> say the same.
      ================================================================ */
+  const SITE = 'mydinersa.co.za';
+  const everyDay = h => ({ 0: h, 1: h, 2: h, 3: h, 4: h, 5: h, 6: h });
   const BRANCHES = {
     rosebank: {
-      name: 'MY Diners Rosebank', where: 'Rosebank, Johannesburg',
-      wa: '27797222048', tel: '+27102039572', telShown: '010 203 9572',
-      review: 'https://www.google.com/maps/search/?api=1&query=MY+Diners+Rosebank+The+Zone+Oxford+Road+Rosebank',
+      name: 'MY Diners Rosebank', where: 'Rosebank, Joburg',
+      wa: '27797222048', waShown: '+27 79 722 2048', tel: '+27102039572', telShown: '010 203 9572',
+      hours: everyDay(['10:00', '24:00']),
+      place: 'ChIJ845oJAMNlR4RMRTPZO3nCnE',
+      park: 'Park undercover at The Zone @ Rosebank (the entrances are on Oxford Road and Cradock Avenue), then head up to the first floor: we’re shop FF27.',
       bookingUrl: ''
     },
     claremont: {
       name: 'MY Diners on Main', where: 'Claremont, Cape Town',
-      wa: '27825675940', tel: '+27824902929', telShown: '082 490 2929',
-      review: 'https://www.google.com/maps/search/?api=1&query=MY+Diners+on+Main+91+Main+Road+Claremont+Cape+Town',
+      wa: '27825675940', waShown: '+27 82 567 5940', tel: '+27824902929', telShown: '082 490 2929',
+      hours: everyDay(['09:30', '24:00']),
+      place: 'ChIJRcz_qvZDzB0RZuteDaIWNN8',
+      park: 'Park undercover in the Stadium on Main parkade: the entrance is at 25 Stegman Road, off Main Road. Follow the ramps up to Level 1 and our door is straight off the parking deck (same building as Rush Trampolines).',
+      parkDir: 'https://www.google.com/maps/dir/?api=1&destination=Stadium+on+Main+Parkade%2C+25+Stegman+Road%2C+Claremont%2C+Cape+Town',
       bookingUrl: ''
     }
   };
-  const MODES = {
-    book:     { kicker: 'Your table’s waiting', title: 'Book a table',          send: 'Send on WhatsApp', name: 'Your name' },
-    feedback: { kicker: 'Straight to management',   title: 'How did we do?',        send: 'Send feedback on WhatsApp', name: 'Your name (optional)' }
-  };
+  Object.values(BRANCHES).forEach(b => {
+    b.review = `https://search.google.com/local/writereview?placeid=${b.place}`;
+    b.maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name)}&query_place_id=${b.place}`;
+  });
 
+  /* South African time, whatever the visitor's own clock says */
+  const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const hhmm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  const shown = s => (s === '24:00' ? 'midnight' : s);
+  const saParts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const saNow = () => {
+    const p = Object.fromEntries(saParts.formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { date: `${p.year}-${p.month}-${p.day}`, mins: (+p.hour % 24) * 60 + +p.minute };
+  };
+  const noon = iso => new Date(iso + 'T12:00:00Z');
+  const addDays = (iso, n) => { const d = noon(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const dow = iso => noon(iso).getUTCDay();
+  const fmtDay = (iso, o) => noon(iso).toLocaleDateString('en-ZA', { timeZone: 'UTC', ...o });
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  /* "Open now · closes midnight" on each branch card */
+  $$('[data-branch-card]').forEach(card => {
+    const b = BRANCHES[card.dataset.branchCard], out = $('.branch__open', card);
+    if (!b || !out) return;
+    const update = () => {
+      const { date, mins } = saNow(), day = dow(date), today = b.hours[day];
+      let text = '', open = false;
+      if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) {
+        open = true; text = `Open now · till ${shown(today[1])}`;
+      } else if (today && mins < toMin(today[0])) {
+        text = `Opens ${today[0]} today · till ${shown(today[1])}`;
+      } else {
+        for (let i = 1; i <= 7; i++) {
+          const d = (day + i) % 7;
+          if (b.hours[d]) { text = `Closed · opens ${b.hours[d][0]} ${i === 1 ? 'tomorrow' : DAYS[d]}`; break; }
+        }
+      }
+      out.textContent = text;
+      out.classList.toggle('is-open', open);
+    };
+    update();
+    setInterval(update, 60000);
+  });
+
+  /* ================================================================
+     THE SHEET — book a table, or leave feedback, on WhatsApp.
+     Fill it in, see the exact message, send it. On a computer the
+     preview sits beside the form and updates as you type; on a phone
+     "Preview message" shows it full size, with the real WhatsApp link
+     under it (a real link, so the app opens reliably on iOS and
+     Android). When a reservation platform is chosen, set bookingUrl
+     and "Book a table" opens it instead (feedback stays on WhatsApp).
+     ================================================================ */
   const sheet = $('#sheet'), form = $('#sheetForm');
   if (sheet && form && typeof sheet.showModal === 'function') {
+    const STEP = 30;            // a time every half hour
+    const LAST = 60;            // last booking an hour before closing
+    const LEAD = 30;            // today, nothing sooner than half an hour from now
+    const wide = matchMedia('(min-width: 960px)');
+    const F = form.elements;
+    const daysEl = $('#sheetDays'), dateWrap = $('#sheetDateWrap'), dateIn = $('#sheetDate');
+    const timeSel = $('#sheetTime'), waLink = $('#sheetWa'), doneEl = $('#sheetDone');
+    const cols = $('.sheet__cols', sheet), modes = $('.sheet__modes', sheet), notes = $('.field--more', sheet);
     let mode = 'book';
-    const today = new Date();
-    const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    $$('input[type="date"]', form).forEach(i => { i.min = iso(today); });
 
-    const branchOf = () => form.elements.branch.value;
-    const syncReview = () => {
-      const b = BRANCHES[branchOf()];
-      $('#sheetReview').href = b ? b.review : 'https://www.google.com/maps/search/?api=1&query=MY+Diners';
+    const MODES = {
+      book:     { kicker: 'Your table’s waiting', title: 'Book a table', send: 'Send on WhatsApp', name: 'Your name' },
+      feedback: { kicker: 'Straight to management', title: 'How did we do?', send: 'Send feedback on WhatsApp', name: 'Your name (optional)' }
+    };
+    const branch = () => BRANCHES[F.branch.value];
+    const val = n => ((F[n] && F[n].value) || '').trim();
+    const setRadio = (n, v) => { const r = form.querySelector(`input[name="${n}"][value="${CSS.escape(v)}"]`); if (r) r.checked = true; };
+
+    /* the guest's name and branch, kept in their own browser for next time */
+    const KEY = 'mydiners:guest';
+    const recall = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+    const remember = () => { try { localStorage.setItem(KEY, JSON.stringify({ name: val('name'), branch: F.branch.value })); } catch (e) {} };
+
+    /* --- days: today (while there's still a time left), tomorrow, the
+       five after, and any other date ------------------------------- */
+    function slots(b, iso) {
+      const h = b && iso && b.hours[dow(iso)];
+      if (!h) return [];
+      const open = Math.ceil(toMin(h[0]) / STEP) * STEP, last = toMin(h[1]) - LAST;
+      const now = saNow();
+      const from = iso === now.date ? Math.max(open, Math.ceil((now.mins + LEAD) / STEP) * STEP) : open;
+      const out = [];
+      for (let m = from; m <= last; m += STEP) out.push(m);
+      return out;
+    }
+    function buildDays() {
+      const today = saNow().date;
+      const late = !slots(branch() || BRANCHES.rosebank, today).length;
+      const list = [];
+      for (let i = late ? 1 : 0; list.length < 7; i++) list.push(addDays(today, i));
+      daysEl.innerHTML = list.map((iso, i) => {
+        const top = iso === today ? 'Today' : iso === addDays(today, 1) ? 'Tomorrow' : fmtDay(iso, { weekday: 'short' });
+        return `<label><input type="radio" name="day" value="${iso}"${i === 0 ? ' checked' : ''} /><span>${top}<small>${fmtDay(iso, { day: 'numeric', month: 'short' })}</small></span></label>`;
+      }).join('') + '<label><input type="radio" name="day" value="other" /><span>Other<small>date</small></span></label>';
+      dateIn.min = today;
+      dateIn.max = addDays(today, 120);
+      dateIn.value = '';
+      dateWrap.hidden = true;
+    }
+    const chosenDate = () => (F.day && F.day.value === 'other' ? dateIn.value : (F.day && F.day.value) || '');
+
+    /* --- times: the branch's hours for that day, grouped -------------- */
+    const GROUPS = [[0, 'Morning'], [720, 'Lunch'], [900, 'Afternoon'], [1080, 'Dinner'], [1320, 'Late night']];
+    function buildTimes() {
+      const b = branch(), iso = chosenDate(), keep = timeSel.value;
+      const note = $('#sheetHoursNote');
+      if (!b) {
+        timeSel.innerHTML = '<option value="">Pick a branch first</option>';
+        timeSel.disabled = true; note.textContent = '';
+        return;
+      }
+      timeSel.disabled = mode !== 'book';
+      const h = iso ? b.hours[dow(iso)] : null;
+      note.textContent = h ? `· open ${h[0]}–${shown(h[1])}` : '';
+      const list = slots(b, iso);
+      if (!iso) { timeSel.innerHTML = '<option value="">Choose a day first</option>'; return; }
+      if (!list.length) { timeSel.innerHTML = '<option value="">No times left that day</option>'; return; }
+      let html = '<option value="">Choose a time</option>', cur = '';
+      list.forEach(m => {
+        const g = GROUPS.filter(([at]) => m >= at).pop()[1];
+        if (g !== cur) { html += `${cur ? '</optgroup>' : ''}<optgroup label="${g}">`; cur = g; }
+        html += `<option value="${hhmm(m)}">${hhmm(m)}</option>`;
+      });
+      if (cur) html += '</optgroup>';
+      timeSel.innerHTML = html;
+      if (keep && list.some(m => hhmm(m) === keep)) timeSel.value = keep;
+    }
+
+    /* --- the message itself --------------------------------------------
+       Gaps (things not filled in yet) are marked ‹like this› so the
+       preview can show them as blanks; they never reach WhatsApp,
+       because nothing is sent until every gap is filled. */
+    const EMOJI = { 'Birthday': ' 🎂', 'Celebration': ' 🎉', 'Date night': ' 🌹', 'Family get-together': ' 👨‍👩‍👧‍👦' };
+    const gap = s => `‹${s}›`;
+    const clean = s => s.replace(/[‹›]/g, '');
+    const stars = v => (v ? `${'★'.repeat(+v)}${'☆'.repeat(5 - v)} ${v}/5` : 'not rated');
+    function message() {
+      const b = branch();
+      const to = b ? b.name : 'MY Diners';
+      const L = [];
+      if (mode === 'book') {
+        const iso = chosenDate();
+        const day = iso ? fmtDay(iso, { weekday: 'long', day: 'numeric', month: 'long' }) : gap('pick a day');
+        const occ = F.occasion.value;
+        L.push(`Hi ${to}! I'd like to book a table, please.`, '',
+          `*Name:* ${clean(val('name')) || gap('your name')}`,
+          `*Day:* ${day}`,
+          `*Time:* ${val('time') || gap('pick a time')}`,
+          `*Guests:* ${F.guests.value || gap('how many')}`);
+        if (occ && occ !== 'Just eating') L.push(`*Occasion:* ${occ}${EMOJI[occ] || ''}`);
+        if (val('notes')) L.push(`*Note:* ${clean(val('notes'))}`);
+        L.push('', 'Please confirm if that works. Thank you!');
+      } else {
+        L.push(`Hi ${to}, some feedback from my visit:`, '',
+          `*Food:* ${stars(F.food.value)}`,
+          `*Service:* ${stars(F.service.value)}`, '',
+          clean(val('comment')) || gap('tell us more'));
+        if (val('name')) L.push('', `— ${clean(val('name'))}`);
+      }
+      L.push(`_Sent from ${SITE}_`);
+      return L.join('\n');
+    }
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    /* WhatsApp's own formatting: *bold*, _italic_ */
+    const toHtml = t => esc(t)
+      .replace(/\*([^*\n]+)\*/g, '<b>$1</b>')
+      .replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g, '$1<i>$2</i>')
+      .replace(/‹([^›]*)›/g, '<span class="wa__gap">$1</span>')
+      .replace(/\n/g, '<br>');
+    const waUrl = () => `https://wa.me/${branch().wa}?text=${encodeURIComponent(message())}`;
+
+    function render() {
+      const b = branch();
+      $('#waName').textContent = b ? b.name : 'MY Diners';
+      $('#waNum').textContent = b ? `${b.waShown} · WhatsApp` : 'Pick a branch';
+      $('#waText').innerHTML = toHtml(message());
+      $('#waTime').textContent = new Date().toTimeString().slice(0, 5);
+      waLink.href = b ? (mode === 'book' && b.bookingUrl ? b.bookingUrl : waUrl()) : 'https://wa.me/';
+      if (b) $('#sheetReview').href = b.review;
+    }
+
+    /* --- checking: say exactly what's missing, beside it -------------- */
+    function check() {
+      const need = mode === 'book'
+        ? [['branch', !F.branch.value], ['day', !chosenDate()], ['time', !val('time')], ['guests', !F.guests.value], ['name', !val('name')]]
+        : [['branch', !F.branch.value], ['comment', !val('comment')]];
+      let first = null;
+      need.forEach(([k, bad]) => {
+        const err = $(`[data-err="${k}"]`, form), field = $(`[data-field="${k}"]`, form);
+        if (err) err.hidden = !bad;
+        if (field) field.classList.toggle('is-bad', bad);
+        if (bad && !first) first = field;
+      });
+      if (first) {
+        first.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+        const el = $('input:not([type=hidden]):not(:disabled),select:not(:disabled),textarea', first);
+        if (el) el.focus({ preventScroll: true });
+        return false;
+      }
+      return true;
+    }
+    const clearErr = el => {
+      const field = el && el.closest('[data-field]');
+      if (!field || !field.classList.contains('is-bad')) return;
+      field.classList.remove('is-bad');
+      const err = $(`[data-err="${field.dataset.field}"]`, form); if (err) err.hidden = true;
     };
 
     function setMode(m) {
@@ -271,30 +496,43 @@
       const t = MODES[mode];
       $('#sheetKicker').textContent = t.kicker;
       $('#sheetTitle').textContent = t.title;
-      $('#sheetSendText').textContent = t.send;
       $('#nameLabel').textContent = t.name;
-      form.elements.name.required = mode !== 'feedback';
+      $('#sheetWaText').textContent = t.send;
+      sendLabel();
       $$('.sheet__modes button', sheet).forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
       /* only the fields for this mode take part: the others are hidden
-         and disabled, so their "required" doesn't block sending */
+         and disabled */
       $$('[data-for]', form).forEach(g => {
         const on = g.dataset.for.split(' ').includes(mode);
         g.hidden = !on;
         $$('input,select,textarea', g).forEach(el => { el.disabled = !on; });
-        if (g.matches('input,select,textarea')) g.disabled = !on;
       });
-      syncReview();
+      $$('.field.is-bad', form).forEach(f => clearErr(f.querySelector('input,select,textarea') || f));
+      buildTimes();
+      render();
     }
+    const sendLabel = () => { $('#sheetSendText').textContent = wide.matches ? MODES[mode].send : 'Preview message'; };
+    wide.addEventListener('change', () => { sendLabel(); if (wide.matches) sheet.classList.remove('is-preview'); });
 
-    function openSheet(m, branch) {
+    const showPreview = () => { sheet.classList.add('is-preview'); sheet.scrollTop = 0; waLink.focus({ preventScroll: true }); };
+    const hidePreview = () => sheet.classList.remove('is-preview');
+    $('#sheetBack').addEventListener('click', () => { hidePreview(); sheet.scrollTop = 0; });
+
+    function openSheet(m, which) {
       form.reset();
-      $('#sheetDone').hidden = true;
-      $('#sheetBody').hidden = false; $('.sheet__foot', sheet).hidden = false; $('.sheet__modes', sheet).hidden = false;
-      if (branch && form.querySelector(`input[name="branch"][value="${branch}"]`)) {
-        form.querySelector(`input[name="branch"][value="${branch}"]`).checked = true;
-      }
+      hidePreview();
+      doneEl.hidden = true; cols.hidden = false; modes.hidden = false;
+      if (notes) notes.open = false;
+      const saved = recall();
+      const b = which || saved.branch;
+      if (b && BRANCHES[b]) setRadio('branch', b);
+      if (saved.name) F.name.value = saved.name;
+      setRadio('guests', '2');
+      buildDays();
       setMode(m || 'book');
       sheet.showModal();
+      $('#sheetTitle').focus({ preventScroll: true });
+      sheet.scrollTop = 0;
       document.documentElement.classList.add('is-locked');
       window.__lenis?.stop();
     }
@@ -304,11 +542,66 @@
       window.__lenis?.start();
       if (/^#(book|feedback)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     });
-    /* a click on the backdrop closes it */
-    sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+    sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });   // the backdrop
     $$('[data-close]', sheet).forEach(b => b.addEventListener('click', closeSheet));
     $$('.sheet__modes button', sheet).forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-    form.addEventListener('change', e => { if (e.target.name === 'branch') syncReview(); });
+
+    form.addEventListener('change', e => {
+      const n = e.target.name;
+      if (n === 'branch') { buildDays(); buildTimes(); }
+      if (n === 'day') {
+        dateWrap.hidden = F.day.value !== 'other';
+        if (!dateWrap.hidden) { dateIn.focus(); try { dateIn.showPicker(); } catch (err) {} }
+        buildTimes();
+      }
+      if (n === 'date') buildTimes();
+      clearErr(e.target);
+      render();
+    });
+    form.addEventListener('input', e => { clearErr(e.target); render(); });
+
+    function done() {
+      const b = branch();
+      remember();
+      $('#doneBig').textContent = mode === 'book' ? 'Check WhatsApp' : 'Thank you!';
+      $('#doneBranch').textContent = b.name;
+      const tel = $('#doneTel'); tel.href = 'tel:' + b.tel; tel.textContent = b.telShown;
+      $('#donePark').hidden = mode !== 'book';
+      $('#doneParkText').textContent = b.park;
+      $('#doneDir').href = b.parkDir || b.maps;
+      $('#doneDir').textContent = b.parkDir ? 'Directions to the parkade →' : 'Directions →';
+      /* happy feedback: ask for the same words on Google */
+      const happy = mode === 'feedback' && +F.food.value >= 4 && (!F.service.value || +F.service.value >= 4);
+      $('#doneGoogle').hidden = !happy;
+      $('#doneGoogleLink').href = b.review;
+      cols.hidden = true; modes.hidden = true; doneEl.hidden = false;
+      sheet.scrollTop = 0;
+    }
+
+    /* "Preview message" on a phone; on a computer the preview is already
+       on screen, so this sends */
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!check()) return;
+      render();
+      if (!wide.matches) return showPreview();
+      const w = window.open(waLink.href, '_blank');
+      if (w) { try { w.opener = null; } catch (err) {} } else { location.href = waLink.href; return; }
+      done();
+    });
+    /* Google needs to know which branch: ask for one first */
+    $('#sheetReview').addEventListener('click', e => {
+      if (branch()) return;
+      e.preventDefault();
+      const field = $('[data-field="branch"]', form);
+      field.classList.add('is-bad'); $('[data-err="branch"]', form).hidden = false;
+      field.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    });
+    /* the real link under the phone preview opens WhatsApp itself */
+    waLink.addEventListener('click', e => {
+      if (!branch() || !check()) { e.preventDefault(); hidePreview(); return; }
+      setTimeout(done, 250);
+    });
 
     /* every "Book a Table" on the page. Registered before Lenis's
        anchor handler, so it can stop that from scrolling the page. */
@@ -326,71 +619,7 @@
     };
     fromHash();
     addEventListener('hashchange', fromHash);
-
-    const nice = v => v ? new Date(v + 'T12:00').toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '';
-    const stars = v => v ? '★'.repeat(+v) + '☆'.repeat(5 - v) + ` (${v}/5)` : 'not rated';
-
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const f = form.elements, b = BRANCHES[branchOf()];
-      if (!b) return;
-      const val = n => (f[n] && f[n].value || '').trim();
-      const lines = [];
-      if (mode === 'book') {
-        lines.push(`Hi ${b.name}! I'd like to book a table.`, '',
-          `• Date: ${nice(val('date'))}`, `• Time: ${val('time')}`,
-          `• Guests: ${val('guests')}`, `• Occasion: ${val('occasion')}`, `• Name: ${val('name')}`);
-        if (val('notes')) lines.push(`• Notes: ${val('notes')}`);
-      } else {
-        lines.push(`Feedback for ${b.name}`, '',
-          `• Food: ${stars(val('food'))}`, `• Service: ${stars(val('service'))}`, '', val('comment'));
-        if (val('name')) lines.push('', `From: ${val('name')}`);
-      }
-      lines.push('', '(Sent from the MY Diners website)');
-
-      const url = mode === 'book' && b.bookingUrl
-        ? b.bookingUrl
-        : `https://wa.me/${b.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(url, '_blank', 'noopener');
-
-      $('#doneBranch').textContent = b.name;
-      const tel = $('#doneTel'); tel.href = 'tel:' + b.tel; tel.textContent = b.telShown;
-      $('#sheetBody').hidden = true; $('.sheet__foot', sheet).hidden = true; $('.sheet__modes', sheet).hidden = true;
-      $('#sheetDone').hidden = false;
-    });
   }
-
-  /* "Open now · closes 22:30" on each branch that lists its hours,
-     in South African time whatever the visitor's clock says */
-  const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
-  const shown = s => s === '24:00' ? 'midnight' : s;
-  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  $$('[data-hours]').forEach(card => {
-    const out = $('.branch__open', card);
-    let hours;
-    try { hours = JSON.parse(card.dataset.hours); } catch { return; }
-    if (!out) return;
-    const update = () => {
-      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Johannesburg' }));
-      const day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
-      const today = hours[day];
-      let text, open = false;
-      if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) {
-        open = true; text = `Open now · closes ${shown(today[1])}`;
-      } else if (today && mins < toMin(today[0])) {
-        text = `Closed · opens ${today[0]} today`;
-      } else {
-        for (let i = 1; i <= 7; i++) {
-          const d = (day + i) % 7;
-          if (hours[d]) { text = `Closed · opens ${hours[d][0]} ${i === 1 ? 'tomorrow' : DAYS[d]}`; break; }
-        }
-      }
-      out.textContent = text || '';
-      out.classList.toggle('is-open', open);
-    };
-    update();
-    setInterval(update, 60000);
-  });
 
   /* with no scroll effects, the floating Book button is simply on */
   if (!motion) $('#order')?.classList.add('is-on');
@@ -422,7 +651,7 @@
      SPECIALS — the 3D carousel
      ================================================================ */
   const car = $('#car');
-  let carousel = null;                      // what the biryani traveller needs to know (below)
+  let carousel = null;                      // what the palau traveller needs to know (below)
   if (car) {
     const items = $$('.car__item', car);
     const n = items.length;
@@ -454,7 +683,6 @@
         it.style.zIndex = o === 0 ? 3 : 1;
         it.style.transform = `translateX(${o * gap}px) rotateY(${-o * 24}deg) scale(${a ? 0.5 : 1})`;
         it.style.opacity = shown ? (a ? 0.3 : 1) : 0;
-        it.style.filter = a ? 'saturate(.5) blur(2px)' : 'none';
         it.style.pointerEvents = shown ? '' : 'none';
         it.setAttribute('aria-hidden', String(o !== 0));
       });
@@ -524,7 +752,7 @@
     layout();
     addEventListener('resize', layout);
 
-    /* the biryani traveller turns the carousel back to the biryani once
+    /* the palau traveller turns the carousel back to the palau once
        you are up in About and the dishes are out of sight, so the next
        trip down lands it in front. No sweep: the dishes just stand in
        their new places. */
@@ -550,14 +778,16 @@
      ================================================================ */
   const LEAD = 1560;                         // path length before it comes on screen
   const snakes = [
-    { text: $('#snakeText'), path: $('#snakePath'), speed: 70 }
+    { text: $('#snakeText'), path: $('#snakePath'), band: $('#snakeBand'), speed: 70 }
   ].filter(s => s.text && s.path);
 
   /* phones get their own route (data-sm-viewbox / data-sm-d in the
-     markup), so the whole band fits the screen instead of being cropped */
+     markup): a tighter copy of the laptop one, so the band keeps its
+     size instead of being cropped or shrunk */
   const smSnake = matchMedia('(max-width: 720px)');
   snakes.forEach(s => {
     const svg = s.path.ownerSVGElement;
+    s.svgs = [svg, s.band && s.band.ownerSVGElement].filter(Boolean);
     s.unitText = s.text.textContent;
     s.shapes = {
       lg: [svg.getAttribute('viewBox'), s.path.getAttribute('d')],
@@ -566,8 +796,9 @@
   });
   function shapeSnake(s) {
     const [viewBox, d] = s.shapes[smSnake.matches && s.shapes.sm[1] ? 'sm' : 'lg'];
-    s.path.ownerSVGElement.setAttribute('viewBox', viewBox);
+    s.svgs.forEach(svg => svg.setAttribute('viewBox', viewBox));
     s.path.setAttribute('d', d);
+    if (s.band) s.band.setAttribute('d', d);
   }
   snakes.forEach(shapeSnake);
 
@@ -591,7 +822,9 @@
     snakes.forEach(fillSnake);
     smSnake.addEventListener('change', () => snakes.forEach(fillSnake));
     if (reduced) return;
-    let last = performance.now();
+    /* the words only run while the panel is on screen: a loop that never
+       stopped kept the page busy (and the laptop warm) everywhere else */
+    let last = 0, raf = 0;
     const loop = now => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       const boost = 1 + Math.min(4, Math.abs(window.__lenisVelocity || 0) * 0.08);
@@ -599,28 +832,78 @@
         s.offset = (((s.offset + s.speed * boost * dt) % s.unit) + s.unit) % s.unit;
         s.text.setAttribute('startOffset', (s.base + s.offset).toFixed(1));
       });
-      requestAnimationFrame(loop);
+      raf = requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    live($('.snake'), '120px 0px', on => {
+      cancelAnimationFrame(raf);
+      if (on) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    });
   };
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(startSnakes);
 
-  /* the route on the map is revealed through a mask, so it can keep
-     its dotted stroke while it draws */
-  const route = $('#route');
-  let routeMask = null;
-  if (route) {
-    const ns = 'http://www.w3.org/2000/svg', svg = route.ownerSVGElement;
-    const defs = document.createElementNS(ns, 'defs');
-    const mask = document.createElementNS(ns, 'mask');
-    mask.setAttribute('id', 'routeMask');
-    mask.setAttribute('maskUnits', 'userSpaceOnUse');
-    routeMask = document.createElementNS(ns, 'path');
-    routeMask.setAttribute('d', route.getAttribute('d'));
-    Object.entries({ fill: 'none', stroke: '#fff', 'stroke-width': '24', 'stroke-linecap': 'round', pathLength: '1', 'stroke-dasharray': '1', 'stroke-dashoffset': reduced ? '0' : '1' })
-      .forEach(([k, v]) => routeMask.setAttribute(k, v));
-    mask.appendChild(routeMask); defs.appendChild(mask); svg.prepend(defs);
-    route.setAttribute('mask', 'url(#routeMask)');
+  /* visit: one quiet fade-up the first time the section comes into
+     view, then nothing. Nothing here follows the scroll: the scrubbed
+     letter-spacing, route mask and pin drops it used to have re-laid
+     out and repainted the section on every frame you scrolled it */
+  const visit = $('#visit');
+  if (visit && !reduced && 'IntersectionObserver' in window) {
+    visit.classList.add('is-pending');
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      visit.classList.replace('is-pending', 'is-shown');
+      setTimeout(() => visit.classList.remove('is-shown'), 1600);   // drop the transitions once they're done
+    }, { rootMargin: '0px 0px -12% 0px' });
+    io.observe(visit);
+  }
+
+  /* --- Google reviews: the bill ------------------------------------
+     The slip for the checked table is shown by the CSS alone; this
+     holds it in the slot until the till comes on screen, then lets
+     it print (the light blinks while it feeds). It stamps today's
+     date and the time in SA on the slips, and when a stub is clicked
+     (the link still opens Google) the stub tears off, the box gets
+     its tick and a fresh stub prints. */
+  const grv = $('#google-reviews');
+  const till = $('#till');
+  if (grv && till) {
+    live(grv);                                  // the slip sways only while it's on screen
+    const day = new Intl.DateTimeFormat('en-ZA', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Africa/Johannesburg' });
+    const stamp = () => {
+      const now = new Date();
+      $$('[data-slip-date]', grv).forEach(el => { el.textContent = day.format(now); });
+      $$('[data-slip-time]', grv).forEach(el => { el.textContent = fmt.format(now); });
+    };
+    stamp();
+    let feeding;
+    const print = () => {
+      stamp();
+      grv.classList.add('is-printed');
+      if (reduced) return;
+      till.classList.add('is-printing');
+      clearTimeout(feeding);
+      feeding = setTimeout(() => till.classList.remove('is-printing'), 2200);
+    };
+    if (!reduced && 'IntersectionObserver' in window) {
+      grv.classList.add('is-armed');
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        print();
+      }, { rootMargin: '0px 0px -25% 0px' });
+      io.observe(till);
+    }
+    $$('input[name="grvTable"]', grv).forEach(r => r.addEventListener('change', print));
+    $$('.slip__stub', grv).forEach(stub => stub.addEventListener('click', () => {
+      stub.closest('.slip').classList.add('is-done');
+      if (reduced) return;
+      stub.classList.remove('is-back');
+      stub.classList.add('is-torn');
+      setTimeout(() => {
+        stub.classList.remove('is-torn');
+        stub.classList.add('is-back');
+      }, 1300);
+    }));
   }
 
   if (!motion) return;
@@ -629,18 +912,23 @@
   gsap.registerPlugin(ScrollTrigger);
 
   if (window.Lenis) {
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, touchMultiplier: 1.3 });
+    /* lerp, not a fixed duration: the page follows the wheel closely and
+       settles quickly, where a 1.1s ease on every nudge read as lag */
+    const lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.3 });
     window.__lenis = lenis;           // the sheet pauses it while it is open
     lenis.on('scroll', e => { window.__lenisVelocity = e.velocity; ScrollTrigger.update(); });
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
     $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-      const id = a.getAttribute('href');
-      if (id.length < 2) return;
-      const target = $(id);
+      const id = a.getAttribute('href') || '';
+      if (id.length < 2 || id[0] !== '#') return;
+      let target = null;
+      try { target = $(id); } catch (err) { return; }
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: 0, duration: 1.4 });
+      // data-offset keeps a target that isn't a whole panel (the parking
+      // sign) clear of the nav instead of flush with the top
+      lenis.scrollTo(target, { offset: -(+target.dataset.offset || 0), duration: 1.1 });
     }));
   }
 
@@ -715,14 +1003,14 @@
     scrollTrigger: { trigger: '#pot', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 }
   });
 
-  /* --- the biryani travels from About into the carousel -------------
+  /* --- the palau travels from About into the carousel -------------
      The way naughtyberry's cup does: one dish, carried down the page
      between the two places it sits. It is a single image laid over the
      page in document coordinates, flown from the About slot to the
      carousel's first slot while the two real images stand hidden, so
-     there is only ever one biryani on screen. Its path is read off the
+     there is only ever one palau on screen. Its path is read off the
      two slots every frame, so it lands wherever the carousel has put
-     the biryani, and flies home again on the way back up.             */
+     the palau, and flies home again on the way back up.             */
   const potImg = $('#potImg'), carBir = $('#carBiryani');
   if (potImg && carBir) {
     const pot = $('#pot');
@@ -749,8 +1037,8 @@
          bowl stays in About and the carousel keeps the dish you chose
          (flying it to a side slot sent it off the edge of the screen).
          Back up in About, with the dishes out of sight, the carousel is
-         quietly turned back to the biryani, so the next trip down flies.
-         Turned back to the biryani part way, it waits for either end
+         quietly turned back to the palau, so the next trip down flies.
+         Turned back to the palau part way, it waits for either end
          before it flies again, rather than jump into the air. */
       if (carousel && !carousel.atHome()) {
         fly = false;
@@ -781,14 +1069,9 @@
       /* straight down it moves with the scroll, so it holds its place
          on screen; it swings out to the side and tips toward you on the
          way, and is square again by the time it lands. The swing never
-         takes it past the edge of the screen: tilted and tipped it is
-         wider than it is flat, so that is the width it is kept inside. */
-      const turn = arc * 9 * Math.PI / 180, tip = arc * 22 * Math.PI / 180;
-      const hw = w * a.h / a.w;
-      const half = (w * Math.cos(turn) + hw * Math.sin(turn)) / 2 * (900 / (900 - hw / 2 * Math.sin(tip)));
-      const mid = mix(a.x, b.x, p);
-      const room = Math.max(0, document.documentElement.clientWidth - 12 - (mid - scrollX) - half);
-      const x = mid + arc * Math.min(innerWidth * 0.2, 280, room);
+         takes it past the edge of the screen. */
+      const room = Math.max(0, (innerWidth - w) / 2 - 12);
+      const x = mix(a.x, b.x, p) + arc * Math.min(innerWidth * 0.2, 280, room);
       const y = mix(a.y, b.y, p);
       trav.style.transform = `translate(${(x - drawn / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px) perspective(900px) rotateX(${(arc * 22).toFixed(2)}deg) rotate(${(arc * -9).toFixed(2)}deg) scale(${(w / drawn).toFixed(4)})`;
     };
@@ -803,7 +1086,7 @@
   }
 
   /* --- specials: the controls rise in (the stage itself stays put, so
-     the biryani has somewhere to land) ------------------------------- */
+     the palau has somewhere to land) ------------------------------- */
   gsap.from('.car__foot', {
     y: 30, opacity: 0, duration: 0.9, ease: 'power3.out',
     scrollTrigger: { trigger: '#car', start: 'top 70%' }
@@ -844,6 +1127,7 @@
      swings up from flat into his hands. Transforms only. */
   const revIn = () => ({ trigger: '#reviews', start: 'top bottom', end: 'top top', scrub: 0.6 });
   gsap.fromTo('#revRoom', { yPercent: -5 }, { yPercent: 0, ease: 'none', scrollTrigger: revIn() });
+  gsap.set('#revHim', { xPercent: -53.5, x: 0 });
   gsap.fromTo('#revHim', { yPercent: 22 }, { yPercent: 0, ease: 'none', scrollTrigger: revIn() });
   const revWord = $('#revWord');
   if (revWord) {
@@ -914,20 +1198,6 @@
     gsap.timeline({ scrollTrigger: { trigger: '#footSign', start: 'top 95%', end: 'bottom bottom', scrub: 0.6 } })
       .fromTo('.foot__word .fl', { yPercent: 100 }, { yPercent: 0, ease: 'power3.out', stagger: 0.04, duration: 0.6 }, 0)
       .fromTo('#footBhai', { xPercent: -50, x: 0, yPercent: 70 }, { xPercent: -50, x: 0, yPercent: 12, ease: 'power2.out', duration: 1 }, 0.25);
-  }
-
-  /* --- visit: the line closes up, the route draws, the pins drop ---- */
-  $$('[data-track]').forEach(el => {
-    gsap.fromTo(el, { letterSpacing: '0.45em', opacity: 0.25 }, {
-      letterSpacing: '0em', opacity: 1, ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 55%', scrub: 0.5 }
-    });
-  });
-  if (routeMask) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: '#map', start: 'top 80%', end: 'bottom 60%', scrub: 0.6 } });
-    tl.from('#pinJhb', { scale: 0, y: -40, duration: 0.15, ease: 'back.out(2)' }, 0.08)
-      .to(routeMask, { attr: { 'stroke-dashoffset': 0 }, duration: 0.7, ease: 'none' }, 0.1)
-      .from('#pinCpt', { scale: 0, y: -40, duration: 0.15, ease: 'back.out(2)' }, 0.8);
   }
 
   /* fonts change every measurement above, so re-measure once they land */

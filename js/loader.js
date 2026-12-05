@@ -30,19 +30,23 @@
   if (!root.classList.contains('intro')) return loader.remove();
 
   const LIGHT = 700;      // ms the glow takes to flicker on (@keyframes lightup)
-  const HOLD = 450;       // ms the lit sign rests before it drops
+  const HOLD = 250;       // ms the lit sign rests before it drops
   const MAX = 6500;       // drop by then, whatever is still loading
   const wait = ms => new Promise(ok => setTimeout(ok, ms));
 
-  /* the page stays put under the card */
+  /* the page stays put under the card, but anyone who tries to scroll
+     (or taps) is in a hurry: the sign finishes at once and drops as soon
+     as the photo behind it is ready (see skip) */
   const KEYS = [' ', 'PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp'];
   const block = e => {
     if (e.type === 'keydown' && !KEYS.includes(e.key)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
+    skip();
   };
   const opts = { passive: false, capture: true };
   ['wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, block, opts));
+  window.addEventListener('pointerdown', () => skip(), { capture: true, once: true });
 
   /* --- cut ------------------------------------------------------------ */
   const NS = 'http://www.w3.org/2000/svg';
@@ -79,7 +83,7 @@
      so the writing runs left to right. Paths are only M / C / Z; on
      anything else (or no getTotalLength) we fall back to the blur-in. */
   const PEN = 44;            // mask pen width, in the logo's own units
-  const SPEED = 2.4;         // logo units of outline per ms (~1.8s for the name)
+  const SPEED = 3.2;         // logo units of outline per ms (~1.35s for the name)
   const REACH = .56;         // share of the outline that writes the letter
   function subpaths(d) {
     const out = [];
@@ -149,6 +153,7 @@
     });
   }
 
+  const anims = [];
   function write() {
     loader.classList.add('is-writing');
     let t = 0;
@@ -159,6 +164,7 @@
         { strokeDashoffset: len * (1 - REACH), offset: .9 },
         { strokeDashoffset: 0 }
       ], { duration: dur / .9, delay: t, easing: 'linear', fill: 'forwards' });
+      anims.push(a);
       t += dur;                      // the next stroke starts as this one is written
       return a.finished.catch(() => {});
     });
@@ -184,6 +190,19 @@
     loader.classList.add('is-signed', 'is-lit');
     return wait(LIGHT + HOLD);
   });
+
+  /* --- skip -----------------------------------------------------------
+     A scroll, swipe, scroll key or tap: ink every letter now, light the
+     glow, and stop waiting for the slow write-and-hold */
+  let skipNow;
+  const skipped = new Promise(ok => { skipNow = ok; });
+  function skip() {
+    if (!skipNow) return;
+    anims.forEach(a => { try { a.finish(); } catch (e) {} });
+    loader.classList.add('is-signed', 'is-lit');
+    skipNow();
+    skipNow = null;
+  }
 
   /* --- hold ----------------------------------------------------------- */
   const img = document.getElementById('heroImg');
@@ -219,5 +238,5 @@
     setTimeout(land, 2000);
   }
 
-  Promise.race([Promise.all([signed, drawn]), wait(MAX)]).then(drop);
+  Promise.race([Promise.all([Promise.race([signed, skipped]), drawn]), wait(MAX)]).then(drop);
 })();

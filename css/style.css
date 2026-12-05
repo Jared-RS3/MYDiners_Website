@@ -32,6 +32,10 @@
   --ink:#5A1634;
   --ink-2:#8C2752;       /* the glow in the middle of a dark panel */
 
+  /* road-sign blue: parking only, so it reads as "P" at a glance */
+  --park:#2D5FA8;
+  --park-dk:#1F4683;
+
   /* type */
   --sign:#35383B;        /* the sign's letters: dark grey metal (title.webp) */
   --cocoa:#3A312C;
@@ -80,7 +84,7 @@ button{font:inherit;color:inherit}
 /* "● Label" — the small section marker */
 .label{
   display:inline-flex;align-items:center;gap:.5rem;
-  font-family:var(--display);font-size:1.1rem;letter-spacing:.04em;
+  font-family:var(--display);font-weight:400;font-size:1.1rem;letter-spacing:.04em;
   text-transform:uppercase;color:var(--rose);
 }
 .label i{width:.6rem;height:.6rem;border-radius:50%;background:var(--rose)}
@@ -94,7 +98,7 @@ button{font:inherit;color:inherit}
   text-transform:uppercase;text-align:center;color:var(--cocoa);
 }
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
-.w > span{display:inline-block;will-change:transform}
+.w > span{display:inline-block}
 .fw{transition:color .2s linear}
 
 .btn{
@@ -107,6 +111,9 @@ button{font:inherit;color:inherit}
 .btn--solid:hover{background:var(--rose-dk)}
 .btn--line{border:1.5px solid rgba(58,49,44,.28);color:var(--cocoa)}
 .btn--line:hover{border-color:var(--rose);color:var(--rose)}
+/* the PDF menus: a download arrow, and the file size so nobody is surprised */
+.btn--pdf svg{width:1rem;height:1rem;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn--pdf small{font-weight:500;font-size:.72rem;letter-spacing:.02em;text-transform:none;opacity:.6}
 
 /* ============================================================
    Nav + the floating order pill
@@ -171,7 +178,9 @@ button{font:inherit;color:inherit}
    ============================================================ */
 :root{--vh:100vh;--mw:min(78vw,136vh);--mb:-.018;--s0:.72}
 @supports (height:100svh){ :root{--vh:100svh;--mw:min(78vw,136svh)} }
-@media (max-aspect-ratio:1/1){ :root{--mw:94vw;--mb:-.03;--s0:.8} }
+/* upright: lifted clear of the bottom edge (a negative --mb ran the
+   tail of the y off it, under the phone's home bar) */
+@media (max-aspect-ratio:1/1){ :root{--mw:94vw;--mb:.06;--s0:.8} }
 @media (min-aspect-ratio:1/1) and (max-height:560px){ :root{--mw:min(62vw,120vh)} }
 
 /* ============================================================
@@ -293,6 +302,7 @@ button{font:inherit;color:inherit}
   background:#2B1D1A;
 }
 .hero__media{position:absolute;inset:0;z-index:0;transform-origin:52% 45%;will-change:transform}
+.stage.is-off .hero__media{will-change:auto}      /* covered by About: let its layer go */
 .hero__media img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 /* dark at the top for the nav and up from the floor for the logo: a
    warm berry dark, so the shadow reads pink rather than grey */
@@ -410,7 +420,7 @@ button{font:inherit;color:inherit}
 @media (max-aspect-ratio:1/1){
   .hero__media img{object-position:50% 50%}
   .hero__pills{
-    bottom:calc(var(--mw) * .34 + .4rem);
+    bottom:calc(var(--mw) * (var(--mb) + .37) + .4rem);   /* just over the logo's top, wherever it sits */
     justify-content:center;flex-wrap:wrap;gap:.5rem;
     padding:0 .75rem;
   }
@@ -481,7 +491,9 @@ button{font:inherit;color:inherit}
   max-width:36rem;font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.65;
   text-align:center;color:var(--cocoa-soft);
 }
-.ch{display:inline-block;will-change:transform,opacity}
+/* no will-change here: there are ~260 letters, and a layer each made
+   every frame of the whole page slower, wherever you were on it */
+.ch{display:inline-block}
 .wd{display:inline-block;white-space:nowrap}
 
 /* the same cut-out the Specials carousel opens on: the traveller in
@@ -498,13 +510,14 @@ button{font:inherit;color:inherit}
 }
 .about__steam path{opacity:0;animation:steam 4.2s ease-in-out infinite}
 .about__pot.is-away .about__steam{display:none}
+.about__pot:not(.is-live) .about__steam path{animation-play-state:paused}
 
-/* the biryani in flight: one image, laid over the page in document
+/* the palau in flight: one image, laid over the page in document
    coordinates so native scrolling carries it without a frame of lag */
 .traveller{
   position:absolute;left:0;top:0;z-index:40;margin:0;
   pointer-events:none;visibility:hidden;
-  transform-origin:50% 50%;will-change:transform,width;
+  transform-origin:50% 50%;will-change:transform;
   filter:drop-shadow(0 34px 34px rgba(58,49,44,.4));
 }
 .about__steam path:nth-child(2){animation-delay:1.4s}
@@ -534,7 +547,7 @@ button{font:inherit;color:inherit}
   font-size:min(19vw,34vh);line-height:.9;letter-spacing:-.005em;color:var(--pink);
   pointer-events:none;
 }
-.car__word .cw{display:inline-block;will-change:transform}
+.car__word .cw{display:inline-block}
 /* perspective, not preserve-3d: each dish is projected on its own, so
    z-index still decides what passes in front of what */
 .car__stage{position:absolute;inset:0;perspective:1400px}
@@ -543,7 +556,7 @@ button{font:inherit;color:inherit}
   width:min(38vw,540px);
   translate:-50% -50%;
   transform-style:preserve-3d;
-  transition:transform 1s var(--swing),opacity 1s var(--swing),filter 1s var(--swing);
+  transition:transform 1s var(--swing),opacity 1s var(--swing);
   cursor:grab;
 }
 .car__item[data-pos="0"]{z-index:3}
@@ -557,6 +570,7 @@ button{font:inherit;color:inherit}
   animation:bob 5s ease-in-out infinite;
 }
 @keyframes bob{50%{transform:translateY(-10px)}}
+.car:not(.is-live) .car__item img,.car__item:not([data-pos="0"]) img{animation-play-state:paused}
 
 /* caption and controls share one band along the bottom */
 .car__foot{
@@ -598,6 +612,26 @@ button{font:inherit;color:inherit}
 .menu{padding:clamp(2.5rem,6vw,5rem) var(--pad)}
 .menu__head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-bottom:1.2rem}
 .menu__tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:clamp(1.5rem,4vw,3rem)}
+
+/* the full printed menus, right under the heading so they're found fast */
+.menu__pdfs{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;
+  margin:0 0 1.4rem;padding:.6rem .6rem .6rem 1.1rem;width:fit-content;max-width:100%;
+  border-radius:999px;background:var(--paper);border:1.5px dashed rgba(202,47,96,.35);
+}
+.menu__pdfs-label{
+  margin-right:.2rem;font-family:var(--display);font-size:1.05rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--cocoa);
+}
+.menu__pdfs .btn{padding:.62rem 1.15rem}
+.menu__pdfs .btn--pdf small{opacity:.8}
+@media (max-width:560px){
+  /* a phone: the label on its own line, the two buttons side by side, full width */
+  .menu__pdfs{display:grid;grid-template-columns:1fr 1fr;width:100%;padding:.85rem;border-radius:20px}
+  .menu__pdfs-label{grid-column:1/-1;margin:0 0 .1rem .2rem}
+  .menu__pdfs .btn{justify-content:center;padding:.7rem .6rem;font-size:.78rem;letter-spacing:.04em}
+  .menu__pdfs .btn--pdf small{display:none}
+}
 
 /* search across every tab */
 .menu__search{
@@ -658,7 +692,6 @@ button{font:inherit;color:inherit}
   background:
     radial-gradient(90% 60% at 30% 20%,rgba(255,255,255,.6),transparent 60%),
     linear-gradient(165deg,var(--pink-lt) 0%,var(--pink) 100%);
-  will-change:transform;
   transition:transform .6s var(--ease),opacity .4s var(--ease);
 }
 .menu__card img{
@@ -682,6 +715,7 @@ button{font:inherit;color:inherit}
 .menu__sticker circle{fill:var(--ink)}
 .menu__sticker text{font-family:var(--display);font-size:12.6px;letter-spacing:.06em;fill:var(--pink)}
 @keyframes spin{to{transform:rotate(360deg)}}
+.menu:not(.is-live) .menu__sticker{animation-play-state:paused}
 
 @media (max-width:820px){
   .menu__body{grid-template-columns:1fr}
@@ -701,12 +735,15 @@ button{font:inherit;color:inherit}
 }
 .snake__band{fill:none;stroke:var(--rose);stroke-width:74;stroke-linejoin:round;filter:drop-shadow(0 14px 18px rgba(58,49,44,.25))}
 .snake__text{font-family:var(--display);font-size:38px;letter-spacing:.03em;fill:var(--paper)}
-/* on a phone the band takes its own three-row route (main.js swaps it
-   in), drawn to the panel's width, so the whole of it shows. The
-   panel takes that route's shape (600 x 620) */
+.snake__svg--words{will-change:transform}
+/* on a phone the band takes a tighter copy of the laptop route
+   (main.js swaps it in): the same S and the same three waves, drawn
+   to the panel's width. The panel takes the photo's own shape
+   (836 x 470), so the whole table shows, glass and plate on the left
+   and the pot plant top right, as it does on a laptop */
 @media (max-width:720px){
-  .snake{height:auto;aspect-ratio:600/620;max-height:600px}
-  .snake__svg{width:min(100%,560px)}
+  .snake{height:auto;aspect-ratio:836/470}
+  .snake__svg{width:100%}
 }
 
 /* ============================================================
@@ -718,15 +755,24 @@ button{font:inherit;color:inherit}
    real space behind him rather than a flat backdrop.
    ============================================================ */
 .reviews{background:var(--cocoa)}
+/* the frame is the screen as it is right now (dvh): on a phone the
+   address bar slides away as you scroll, and a frame the height of
+   the screen with the bar showing (svh) left a strip of the section's
+   brown under it for the whole pinned stretch. Everything in it hangs
+   from the top or the bottom edge, so it simply follows that edge */
 .reviews__pin{
-  position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;
 }
 .reviews__stage{position:absolute;inset:0;overflow:hidden}
 /* the room: a little bigger than the screen on every side, so it can
    drift with the scroll and the pointer without showing an edge. The
    aisle's vanishing point (48% across, 53% down the image) is kept
    behind his chin */
-.reviews__room{position:absolute;inset:-7% -3%;will-change:transform}
+.reviews__room{position:absolute;inset:-7% -3%}
+/* the moving pieces get their own layers only while the section is near
+   (main.js: .is-near); held all the time, they slowed every frame of the page */
+.reviews.is-near .reviews__room,.reviews.is-near .reviews__him,.reviews.is-near .reviews__word,
+.reviews.is-near .review,.reviews.is-live .drop{will-change:transform}
 .reviews__room img{width:100%;height:100%;object-fit:cover;object-position:48% 53%}
 /* him: standing at the bottom edge, his face on the centre line (it
    is 53.5% across the cut-out). The box is the cut-out's own shape,
@@ -734,9 +780,8 @@ button{font:inherit;color:inherit}
 .reviews__him{
   position:absolute;bottom:0;left:50%;
   height:min(74vh,52vw);height:min(74svh,52vw);aspect-ratio:1380/1110;
-  translate:-53.5% 0;
+  translate:-53.5% 0;            /* main.js takes this over as GSAP's xPercent */
   container-type:inline-size;
-  will-change:transform;
 }
 .reviews__owner{
   position:absolute;inset:0;z-index:1;width:100%;height:100%;
@@ -759,7 +804,6 @@ button{font:inherit;color:inherit}
   text-shadow:
     0 .012em 0 #E04B75,0 .024em 0 #D24369,0 .036em 0 #C33B5F,0 .048em 0 #B33356,
     0 .09em .12em rgba(58,22,40,.35);
-  will-change:transform;
 }
 /* comments falling from his hands. Each starts at a fingertip (left
    hand 28% across / 12% down the cut-out, right hand 69% / 14%),
@@ -772,7 +816,6 @@ button{font:inherit;color:inherit}
   opacity:0;
   animation:dropFall var(--t) var(--d) infinite;
   animation-play-state:paused;
-  will-change:transform,opacity;
 }
 .drop--r{left:69%;top:14%}
 .drop > span{
@@ -822,7 +865,6 @@ button{font:inherit;color:inherit}
   position:relative;pointer-events:auto;padding:1rem 1.15rem 1.05rem;border-radius:18px;
   background:var(--paper);color:var(--cocoa);
   box-shadow:0 26px 44px -26px rgba(58,49,44,.55);
-  will-change:transform;
 }
 .review header{display:flex;align-items:center;gap:.7rem}
 .review__av{
@@ -885,12 +927,208 @@ button{font:inherit;color:inherit}
      falling comments stay on screen */
   .reviews__drops{--k:.35}
   /* the card pile starts just under his chin (51% up his 112.6vw-tall
-     box), but never so low that it runs under the Book button */
+     box), but never so low that it runs under the Book button. In dvh,
+     like the frame: he stands on its bottom edge, so the pile is
+     measured up from there and stays under his chin when the address
+     bar comes and goes */
   .reviews__cards{
     align-content:start;padding-bottom:0;
     padding-top:min(calc(100vh - 57.4vw + .5rem),calc(100vh - 13.2rem));
-    padding-top:min(calc(100svh - 57.4vw + .5rem),calc(100svh - 13.2rem));
+    padding-top:min(calc(100dvh - 57.4vw + .5rem),calc(100dvh - 13.2rem));
   }
+}
+
+/* ============================================================
+   Google reviews — the bill. A slip prints out of the card
+   machine for the table you pick. Everything on it is ticked but
+   "Your review", which is circled in pen, and the stub at the
+   bottom is the button.
+     .is-armed     (section) main.js holds the slips in the slot...
+     .is-printed   (section) ...until the till comes on screen
+     .is-printing  (till)    while paper feeds: the light blinks
+     .is-done      (slip)    its stub was torn: the box is ticked
+   ============================================================ */
+.greviews{
+  /* a receipt printer feeds in jerks, not in one smooth slide */
+  --feed:cubic-bezier(.3,.1,.3,1);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem);
+  padding:clamp(3rem,7vw,5.5rem) var(--pad) clamp(3.5rem,8vw,6rem);
+  background:
+    radial-gradient(70% 90% at 0% 0%,var(--pink-lt) 0%,rgba(251,228,234,0) 62%),
+    radial-gradient(40% 55% at 76% 58%,rgba(246,195,210,.5) 0%,rgba(246,195,210,0) 70%),
+    var(--cream);
+}
+@supports (transition-timing-function:linear(0,1)){
+  .greviews{--feed:linear(0,.09 7%,.1 10%,.22 17%,.23 20%,.36 27%,.37 30%,.5 37%,.51 40%,.63 47%,.64 50%,.76 57%,.77 60%,.87 67%,.88 70%,.96 78%,.97 82%,1)}
+}
+.greviews__title{
+  margin-top:.7rem;font-family:var(--display);font-weight:400;
+  font-size:clamp(2.4rem,5vw,4.6rem);line-height:.95;text-transform:uppercase;color:var(--cocoa);
+}
+.greviews__title em{display:block;font-style:normal;color:var(--rose)}
+.greviews__sub{max-width:29rem;margin-top:1rem;font-size:.95rem;line-height:1.6;color:var(--cocoa-soft)}
+.greviews__pick{min-width:0;max-width:27rem;margin:1.9rem 0 0;padding:0;border:0}
+.greviews__pick legend{padding:0;margin-bottom:.65rem;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.greviews .seg span{min-height:3.8rem;font-size:1.4rem;background:var(--paper)}
+
+/* --- the card machine ------------------------------------------- */
+.till{display:grid;justify-items:center;justify-self:center;width:min(100%,25rem)}
+.till__top{
+  position:relative;z-index:1;display:flex;align-items:center;width:100%;height:3.5rem;padding:0 1.15rem .8rem;
+  border-radius:18px 18px 12px 12px;
+  background:linear-gradient(180deg,var(--ink-2) 0%,var(--ink) 78%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.2),0 24px 34px -22px rgba(90,22,52,.8);
+}
+.till__brand{font-family:var(--display);font-size:.78rem;letter-spacing:.26em;text-transform:uppercase;color:var(--pink);opacity:.8}
+.till__led{
+  margin-left:auto;width:.5rem;height:.5rem;border-radius:50%;
+  background:#FF9EBC;box-shadow:0 0 0 2px rgba(0,0,0,.2),0 0 10px 2px rgba(255,158,188,.55);
+}
+.till.is-printing .till__led{animation:till-led .3s linear infinite}
+@keyframes till-led{50%,100%{opacity:.2}}
+.till__slot{
+  position:absolute;left:1.1rem;right:1.1rem;bottom:.5rem;height:.36rem;border-radius:99px;
+  background:#26091A;box-shadow:inset 0 2px 3px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.1);
+}
+/* the paper leaves through the slot: the feed starts at the slot,
+   over the machine's lip, and is clipped only along its top edge,
+   so the shadow, the pen note and a falling stub can leave it */
+.till__feed{
+  position:relative;z-index:2;display:grid;width:calc(100% - 2.2rem);margin-top:-.68rem;
+  clip-path:inset(0 -100vw -100vh);
+}
+
+/* --- the slip --------------------------------------------------- */
+.slip{grid-area:1/1;min-width:0}
+.slip__paper{
+  position:relative;transform-origin:50% 0;
+  filter:drop-shadow(0 16px 14px rgba(58,49,44,.17)) drop-shadow(0 2px 2px rgba(58,49,44,.1));
+  font-family:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+  font-size:.74rem;line-height:1.6;letter-spacing:.02em;text-transform:uppercase;color:#4A3E35;
+}
+/* it hangs from the slot and moves a little in the air */
+.greviews.is-live .slip__paper{animation:slip-sway 5.5s ease-in-out infinite alternate}
+@keyframes slip-sway{from{rotate:-.45deg}to{rotate:.55deg}}
+.slip__body{
+  padding:1.5rem 1.35rem 1.2rem;text-align:center;
+  /* the slot's shadow, where the paper comes out */
+  background:linear-gradient(rgba(58,49,44,.16),rgba(58,49,44,0) 1.3rem),var(--paper);
+}
+.slip__copy{font-size:.6rem;letter-spacing:.2em;opacity:.6}
+.slip__logo{
+  display:block;width:2.5rem;height:2.5rem;margin:.65rem auto .35rem;background:var(--rose);
+  -webkit-mask:url(../img/logo-icon.svg) center/contain no-repeat;mask:url(../img/logo-icon.svg) center/contain no-repeat;
+}
+.slip__name{font-family:var(--display);font-weight:400;font-size:1.65rem;line-height:1;letter-spacing:.02em;color:var(--cocoa)}
+.slip__addr{margin-top:.45rem;font-size:.62rem;line-height:1.55;opacity:.8}
+.slip__meta,.slip__items,.slip__sum{margin:.95rem 0 0;padding:.85rem 0 0;border-top:1.5px dashed rgba(58,49,44,.3);text-align:left}
+.slip__meta{display:grid;grid-template-columns:1fr auto;gap:0 1rem}
+.slip__meta div{display:flex;gap:.6em}
+.slip__meta dt{opacity:.55}
+.slip__meta dd,.slip__sum dd{margin:0}
+.slip__items{list-style:none}
+.slip__items li{position:relative;display:grid;grid-template-columns:2ch 1fr auto;gap:.6em;align-items:center}
+.slip__items li + li{margin-top:.15rem}
+.slip__items li.slip__todo{margin-top:.75rem;font-weight:700;color:var(--cocoa)}
+.slip__box{position:relative;width:1.1em;height:1.1em;border:1.5px solid currentColor;border-radius:2px}
+.slip__box svg{position:absolute;left:-.1em;top:-.6em;width:1.55em;height:1.55em;overflow:visible}
+.slip__box path,.slip__ring path{fill:none;stroke:var(--rose);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.slip__box path{stroke-width:3;stroke-dashoffset:1;transition:stroke-dashoffset .4s var(--ease) .45s}
+.slip.is-done .slip__box path{stroke-dashoffset:0}
+/* the waiter's pen: a loop round the one line left, then a note */
+.slip__ring{
+  position:absolute;left:-1.1rem;top:-.7rem;width:calc(100% + 2rem);height:calc(100% + 1.35rem);
+  overflow:visible;pointer-events:none;
+}
+.slip__ring path{
+  stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-dashoffset:var(--ring,0);
+  transition:stroke-dashoffset .9s cubic-bezier(.6,.05,.3,1) var(--ring-at,0s);
+}
+.slip__note{
+  margin:.4rem -.3rem -.2rem 0;text-align:right;rotate:-4deg;
+  font-family:Caveat,cursive;font-weight:600;font-size:1.4rem;line-height:1;letter-spacing:0;text-transform:none;color:var(--rose);
+  opacity:calc(1 - var(--ring,0));transition:opacity .4s var(--ease) calc(var(--ring-at,0s) + .7s);
+}
+.slip__note span + span,.slip.is-done .slip__note span:first-child{display:none}
+.slip.is-done .slip__note span + span{display:inline}
+.slip__sum div{display:flex;align-items:baseline}
+.slip__sum dt{display:flex;flex:1;align-items:baseline}
+.slip__sum dt::after{content:"";flex:1;margin:0 .55em;border-bottom:1.5px dotted rgba(58,49,44,.35);translate:0 -.3em}
+.slip__stars{color:var(--rose);letter-spacing:.04em}
+.slip__sum a{font-weight:700;color:var(--rose);text-decoration:underline dotted;text-underline-offset:3px}
+.slip__sum a:hover{color:var(--rose-dk)}
+.slip__thanks{margin-top:1rem;padding-top:.85rem;border-top:1.5px dashed rgba(58,49,44,.3);font-weight:700;letter-spacing:.16em}
+.slip__bars{
+  display:block;width:72%;height:2.1rem;margin:.6rem auto 0;opacity:.85;
+  background:repeating-linear-gradient(90deg,
+    #3A312C 0 2px,transparent 2px 4px,#3A312C 4px 5px,transparent 5px 8px,#3A312C 8px 11px,transparent 11px 12px,
+    #3A312C 12px 13px,transparent 13px 16px,#3A312C 16px 17px,transparent 17px 19px,#3A312C 19px 22px,transparent 22px 25px);
+}
+
+/* --- the stub: the button. Hover lifts its corner as if to tear;
+   a click opens Google and it falls away, then a fresh one prints */
+.slip__stub{
+  position:relative;display:block;padding:1.05rem 1rem 1.1rem;text-align:center;
+  background:var(--paper);border-top:1.5px dashed rgba(58,49,44,.4);
+  transform-origin:0 0;transition:rotate .35s var(--ease);
+}
+.slip__stub::before{                       /* scissors on the perforation */
+  content:"\2702\FE0E";position:absolute;left:.75rem;top:0;translate:0 -55%;
+  padding:0 .2rem;background:var(--paper);font-size:1rem;line-height:1;color:rgba(58,49,44,.6);
+}
+.slip__stub::after{                        /* the torn edge, off the roll */
+  content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:.5rem;
+  background:conic-gradient(from -45deg at 50% 100%,var(--paper) 90deg,transparent 0) 50% 0/.9rem 100% repeat-x;
+}
+.slip__stub b{
+  font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.1;letter-spacing:.03em;
+  color:var(--rose);transition:color .2s;
+}
+.slip__stub small{display:block;margin-top:.35rem;font-size:.58rem;letter-spacing:.14em;opacity:.65}
+.slip__stub:hover b{color:var(--rose-dk)}
+.slip__stub:focus-visible{outline:3px solid rgba(202,47,96,.45);outline-offset:-7px}
+@media (hover:hover){ .slip__stub:hover{rotate:2deg} }
+.slip__stub:active{rotate:3.5deg}
+.slip__stub.is-torn{pointer-events:none;animation:slip-tear .95s cubic-bezier(.45,0,.8,.45) forwards}
+.slip__stub.is-back{animation:slip-back .55s var(--ease) both}
+@keyframes slip-tear{
+  18%{transform:rotate(6deg)}
+  100%{transform:translate(1.5rem,24rem) rotate(32deg);opacity:0}
+}
+@keyframes slip-back{from{opacity:0;transform:translateY(-.5rem)}}
+
+/* --- which slip is out --------------------------------------------
+   The checked table's slip feeds down out of the slot (after the
+   other one has gone back up), then the pen circles the line left.
+   Browsers without :has() just show Rosebank's. */
+.slip--cpt{display:none}
+@supports selector(:has(*)){
+  .slip--cpt{display:block}
+  .slip{
+    translate:0 -101%;visibility:hidden;--ring:1;--ring-at:0s;
+    transition:translate .32s cubic-bezier(.5,0,.75,0),visibility 0s .32s;
+  }
+  .greviews:has([value="rosebank"]:checked) .slip--jhb,
+  .greviews:has([value="claremont"]:checked) .slip--cpt{
+    translate:none;visibility:visible;--ring:0;--ring-at:2.3s;
+    transition:translate 1.9s var(--feed) .3s,visibility 0s .3s;
+  }
+  /* held in the slot until the till is on screen */
+  .greviews.is-armed:not(.is-printed) .till .till__feed .slip{translate:0 -101%;visibility:hidden;--ring:1;transition:none}
+}
+
+@media (max-width:820px){
+  .greviews{grid-template-columns:1fr;text-align:center}
+  .greviews .label{justify-content:center}
+  .greviews__sub,.greviews__pick,.greviews__pick legend{margin-inline:auto}
+}
+@media (max-width:400px){
+  .slip__paper{font-size:.69rem}
+  .slip__body{padding-inline:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .slip,.slip__ring path,.slip__note,.slip__box path{transition:none !important}
+  .greviews.is-live .slip__paper{animation:none}
 }
 
 /* ============================================================
@@ -901,7 +1139,7 @@ button{font:inherit;color:inherit}
 .occasions__acts{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;margin-top:1.8rem;padding:0 var(--pad)}
 .rail{margin-top:clamp(2.5rem,6vw,4.5rem);overflow:hidden}
 .rail__track{display:flex;gap:1.5rem;width:max-content;animation:rail 48s linear infinite}
-.rail:hover .rail__track{animation-play-state:paused}
+.rail:hover .rail__track,.rail:not(.is-live) .rail__track{animation-play-state:paused}
 @keyframes rail{to{transform:translateX(calc(-50% - .75rem))}}
 .occ{
   flex:0 0 auto;width:clamp(240px,22vw,320px);
@@ -919,8 +1157,17 @@ button{font:inherit;color:inherit}
 .occ p{margin-top:.4rem;font-size:.82rem;line-height:1.45;color:var(--cocoa-soft)}
 
 /* ============================================================
-   Visit — the route between the two tables
+   Visit — the two guest checks and the route between the tables.
+   Kept still on purpose: its only motion is one fade-up the first
+   time it comes into view (main.js). Opacity and translate only, so
+   it runs on the compositor and lays nothing out again.
    ============================================================ */
+.visit.is-pending .visit__copy > *,.visit.is-pending .map{opacity:0;translate:0 1.25rem}
+.visit.is-shown .visit__copy > *,.visit.is-shown .map{transition:opacity .7s var(--ease),translate .7s var(--ease)}
+.visit.is-shown .visit__line{transition-delay:.05s}
+.visit.is-shown .visit__sub{transition-delay:.1s}
+.visit.is-shown .branches{transition-delay:.18s}
+.visit.is-shown .map{transition-delay:.26s}
 .visit{
   display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;
   padding:clamp(3.5rem,8vw,6rem) var(--pad);
@@ -1007,7 +1254,7 @@ button{font:inherit;color:inherit}
   width:4.7rem;aspect-ratio:1;border-radius:50%;
   border:2px solid var(--rose);box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4.5px var(--rose);
   color:var(--rose);text-transform:uppercase;line-height:1;text-align:center;
-  rotate:-14deg;opacity:.88;mix-blend-mode:multiply;
+  rotate:-14deg;opacity:.88;  /* no mix-blend-mode: on a tilted card it cost a blend pass every frame */
 }
 .branch__halal span{font-size:.46rem;font-weight:800;letter-spacing:.16em}
 .branch__halal b{margin:.12rem 0 .1rem;font-family:var(--display);font-weight:400;font-size:1.2rem;letter-spacing:.04em}
@@ -1033,6 +1280,99 @@ button{font:inherit;color:inherit}
   font-family:"Caveat",cursive;font-weight:600;font-size:1.12rem;line-height:1.6rem;color:var(--rose-dk);
 }
 .branch__how::before{content:"\2192";position:absolute;left:0;top:0}
+/* parking: a little blue P, then the waiter's note */
+.branch__park{margin-top:.6rem}
+.branch__park-head{
+  display:flex;align-items:center;gap:.45rem;
+  font-size:.64rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cocoa);
+}
+.branch__park-head::before{
+  content:"P";display:grid;place-items:center;width:1.15rem;height:1.15rem;border-radius:4px;
+  background:var(--park);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:0;
+}
+.branch__park .branch__how{margin-top:.1rem}
+
+/* Claremont parking: a blue road sign taped onto the check. Guests
+   kept missing the undercover parkade, so it's the loudest thing on
+   the card: the building's name, the entrance, three steps, and a
+   button that navigates straight to the parkade */
+.park-sign{
+  position:relative;margin:1.1rem -.4rem .35rem;padding:1rem 1rem 1.05rem;
+  border-radius:10px;background:var(--park);color:#fff;
+  box-shadow:inset 0 0 0 4px var(--park),inset 0 0 0 6px rgba(255,255,255,.92),0 18px 28px -18px rgba(22,44,82,.85);
+  rotate:-1.2deg;
+}
+/* a strip of tape holding the sign on */
+.park-sign::before{
+  content:"";position:absolute;top:-.6rem;right:1.4rem;width:4.2rem;height:1.25rem;rotate:5deg;
+  background:rgba(246,195,210,.78);box-shadow:0 2px 6px -3px rgba(58,49,44,.3);
+  -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent calc(100% - 2px));
+}
+.park-sign__top{display:flex;align-items:center;gap:.75rem}
+.park-sign__p{
+  flex:0 0 auto;display:grid;place-items:center;width:3rem;height:3rem;border-radius:7px;
+  background:#fff;color:var(--park);font-size:2.1rem;font-weight:800;line-height:1;
+}
+.park-sign__kicker{font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+.park-sign__name{
+  margin:.15rem 0 0;font-family:var(--display);font-weight:400;
+  font-size:clamp(1.35rem,2vw,1.65rem);line-height:.98;letter-spacing:.02em;text-transform:uppercase;
+}
+.park-sign__in{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .5rem;margin-top:.8rem;padding:.45rem .65rem;
+  border-radius:6px;background:var(--park-dk);font-size:.86rem;font-weight:600;line-height:1.35;
+}
+.park-sign__in span{font-size:.58rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.park-sign__steps{display:grid;gap:.4rem;margin:.8rem 0 0;padding:0;list-style:none;counter-reset:park}
+.park-sign__steps li{
+  position:relative;padding-left:1.75rem;counter-increment:park;
+  font-size:.8rem;line-height:1.45;
+}
+.park-sign__steps li::before{
+  content:counter(park);position:absolute;left:0;top:.05rem;
+  display:grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;
+  background:#fff;color:var(--park);font-size:.68rem;font-weight:800;
+}
+.park-sign__late{
+  display:flex;align-items:center;gap:.55rem;margin-top:.85rem;padding:.35rem .65rem;
+  border:1.5px solid rgba(255,255,255,.7);border-radius:4px;
+  font-size:.64rem;font-weight:800;line-height:1.45;letter-spacing:.12em;text-transform:uppercase;
+}
+.park-sign__late::before{  /* a crescent moon: a white disc with a bite out of it */
+  content:"";flex:0 0 auto;width:.8rem;height:.8rem;border-radius:50%;
+  background:radial-gradient(circle at 75% 28%,transparent 0 .3rem,#fff .32rem);
+}
+.park-sign__acts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
+.park-sign__acts a{
+  display:inline-flex;align-items:center;padding:.6rem .9rem;border-radius:6px;
+  font-size:.78rem;font-weight:700;
+  transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.park-sign__go{background:#fff;color:var(--park)}
+.park-sign__go::after{content:"\2192";margin-left:.45rem;transition:translate .3s var(--ease)}
+.park-sign__go:hover{background:var(--paper);color:var(--park-dk)}
+.park-sign__go:hover::after{translate:3px 0}
+.park-sign__waze{border:1.5px solid rgba(255,255,255,.65);color:#fff}
+.park-sign__waze:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.park-sign a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* the same sign in miniature under the Visit intro, jumping to it */
+.park-pill{
+  display:inline-flex;align-items:center;gap:.6rem;margin:-.5rem 0 1.8rem;padding:.4rem .9rem .4rem .4rem;
+  border-radius:999px;background:var(--park);color:#fff;
+  font-size:.8rem;line-height:1.3;text-align:left;
+  box-shadow:0 12px 22px -16px rgba(22,44,82,.9);
+  transition:background-color .25s var(--ease),transform .3s var(--ease);
+}
+.park-pill b{font-weight:700}
+.park-pill__p{
+  flex:0 0 auto;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:5px;
+  background:#fff;color:var(--park);font-size:1.05rem;font-weight:800;
+}
+.park-pill__arrow{font-weight:700;transition:translate .3s var(--ease)}
+.park-pill:hover{background:var(--park-dk)}
+.park-pill:hover .park-pill__arrow{translate:0 3px}
+.park-pill:focus-visible{outline:2px solid var(--park);outline-offset:3px}
 /* the tear-off stub: perforation with a punched notch either side */
 .branch__stub{
   position:relative;margin:auto -1.25rem 0;padding:1.05rem 1.25rem 0;
@@ -1101,6 +1441,8 @@ button{font:inherit;color:inherit}
 .qa summary i::after{transform:rotate(90deg)}
 .qa[open] summary i{transform:rotate(45deg)}
 .qa__a{padding:0 1.1rem 1.1rem;font-size:.92rem;line-height:1.6;color:var(--cocoa-soft)}
+.qa__a p + p{margin-top:.6rem}
+.qa__a b{color:var(--cocoa)}
 
 /* ============================================================
    Footer — a deep berry panel: oak slats along the top, the ask,
@@ -1199,6 +1541,10 @@ button{font:inherit;color:inherit}
 .foot__word .fl:hover > span{transform:translateY(-12%) rotate(-4deg);color:var(--paper)}
 .foot__word .fl--gap{width:.28em}
 
+.foot__seo{
+  max-width:46rem;margin:clamp(1.4rem,3vw,2rem) auto 0;padding:0 var(--pad) 1.2rem;
+  font-size:.78rem;line-height:1.6;text-align:center;color:rgba(246,195,210,.62);
+}
 .foot__base{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;
   padding:1.1rem var(--pad) 0;border-top:1px solid rgba(246,195,210,.18);
@@ -1272,17 +1618,25 @@ button{font:inherit;color:inherit}
 .field legend{margin-bottom:.4rem}
 .field small{font-weight:500;letter-spacing:.04em;text-transform:none}
 .field input,.field select,.field textarea{
-  width:100%;padding:.7rem .85rem;border:1.5px solid rgba(58,49,44,.18);border-radius:12px;
+  display:block;width:100%;min-width:0;max-width:100%;
+  padding:.7rem .85rem;border:1.5px solid rgba(58,49,44,.18);border-radius:12px;
   background:#fff;font:inherit;font-size:1rem;color:var(--cocoa);
   transition:border-color .2s,box-shadow .2s;
 }
+/* one look for the time list on every phone: a plain box with a chevron */
+.field select{
+  -webkit-appearance:none;appearance:none;padding-right:2.6rem;cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CA2F60' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .9rem center/1rem;
+}
+.field select:disabled{cursor:not-allowed;color:var(--cocoa-soft);background-color:rgba(255,255,255,.55)}
 .field textarea{resize:vertical;min-height:3.2rem}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(202,47,96,.14)}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 
 /* radio buttons drawn as buttons */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.seg--chips{grid-template-columns:repeat(4,1fr)}
+.seg--chips{grid-template-columns:repeat(8,1fr);gap:.35rem}
+.seg--chips span{min-height:2.7rem;padding:.4rem .2rem;font-size:1.05rem}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
 .seg span{
@@ -1291,7 +1645,7 @@ button{font:inherit;color:inherit}
   font-family:var(--display);font-size:1.15rem;letter-spacing:.03em;text-transform:uppercase;color:var(--cocoa);text-align:center;
   transition:background-color .2s,border-color .2s,color .2s;
 }
-.seg small{font-family:var(--body);font-size:.66rem;letter-spacing:.08em;color:var(--cocoa-soft)}
+.seg small{font-family:var(--body);font-size:.66rem;line-height:1.25;letter-spacing:.06em;text-transform:none;color:var(--cocoa-soft)}
 .seg label:hover span{border-color:var(--rose)}
 .seg input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--pink)}
 .seg input:checked + span small{color:rgba(246,195,210,.75)}
@@ -1327,6 +1681,11 @@ button{font:inherit;color:inherit}
 .sheet__small{margin-top:.65rem;font-size:.75rem;line-height:1.45;text-align:center;color:var(--cocoa-soft)}
 
 .sheet__done{display:grid;justify-items:start;gap:1rem;padding:1rem 1.5rem 2rem;font-size:.95rem;line-height:1.6;color:var(--cocoa-soft)}
+.sheet__done-park{width:100%;padding:.9rem 1rem;border-radius:14px;background:var(--cream)}
+.sheet__done-park p:not(.branch__park-head){margin-top:.3rem;font-size:.9rem;line-height:1.55;color:var(--cocoa)}
+.sheet__done-park a{display:inline-block;margin-top:.4rem;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.sheet__done-google{display:grid;justify-items:start;gap:.6rem;color:var(--cocoa)}
+.sheet__done .sheet__done-google a{text-decoration:none;color:#fff}
 .sheet__done-big{font-family:var(--display);font-size:clamp(2rem,5vw,2.8rem);line-height:1;text-transform:uppercase;color:var(--rose)}
 .sheet__done a{color:var(--rose);font-weight:600;text-decoration:underline}
 
@@ -1342,6 +1701,99 @@ button{font:inherit;color:inherit}
   .sheet__foot{padding-left:1.1rem;padding-right:1.1rem}
 }
 
+/* --- the booking form, made quick --------------------------------- */
+.sheet:focus,.sheet__title:focus{outline:none}
+/* days: tap one. A row of chips (it scrolls sideways on a phone) */
+.days{
+  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:.35rem;
+  overflow-x:auto;scrollbar-width:none;margin:0 -.1rem;padding:.1rem .1rem .2rem;
+  scroll-snap-type:x proximity;
+}
+.days::-webkit-scrollbar{display:none}
+.days label,.tags label{position:relative;cursor:pointer;scroll-snap-align:start}
+.days input,.tags input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.days span{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;
+  min-width:4.2rem;min-height:3.15rem;padding:.4rem .5rem;border:1.5px solid rgba(58,49,44,.18);border-radius:12px;background:#fff;
+  font-family:var(--display);font-size:1rem;letter-spacing:.03em;text-transform:uppercase;color:var(--cocoa);white-space:nowrap;
+  transition:background-color .2s,border-color .2s,color .2s;
+}
+.days small{font-family:var(--body);font-size:.68rem;letter-spacing:.02em;text-transform:none;color:var(--cocoa-soft)}
+.days label:hover span,.tags label:hover span{border-color:var(--rose)}
+.days input:checked + span,.tags input:checked + span{background:var(--ink);border-color:var(--ink);color:var(--pink)}
+.days input:checked + span small{color:rgba(246,195,210,.8)}
+.days input:focus-visible + span,.tags input:focus-visible + span{box-shadow:0 0 0 3px rgba(202,47,96,.35)}
+.field__other{display:block;margin-top:.5rem}
+/* occasion: optional, so small pills that wrap */
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags span{
+  display:inline-flex;align-items:center;padding:.5rem .85rem;border:1.5px solid rgba(58,49,44,.18);border-radius:999px;background:#fff;
+  font-size:.85rem;font-weight:500;color:var(--cocoa);transition:background-color .2s,border-color .2s,color .2s;
+}
+/* the note stays out of the way until it's wanted */
+.field--more{display:block}
+.field--more summary{cursor:pointer;list-style:none;font-weight:600;font-size:.88rem;color:var(--rose)}
+.field--more summary::-webkit-details-marker{display:none}
+.field--more summary small{margin-left:.3rem;font-weight:500;font-size:.78rem;color:var(--cocoa-soft)}
+.field--more[open] summary{margin-bottom:.5rem}
+/* what's missing, said beside it */
+.field__err{margin:0;font-size:.82rem;font-weight:600;color:var(--rose)}
+.field.is-bad .seg span,.field.is-bad .days span,.field.is-bad input,.field.is-bad select,.field.is-bad textarea{border-color:var(--rose)}
+.field.is-bad{animation:nudge .4s var(--ease)}
+@keyframes nudge{20%{transform:translateX(-6px)}50%{transform:translateX(5px)}80%{transform:translateX(-2px)}}
+
+/* the preview: the message as it will look in WhatsApp */
+.sheet__preview{display:none;padding:.4rem 1.5rem 1.5rem}
+.sheet__preview-label{
+  display:flex;align-items:center;gap:.55rem;margin-bottom:.7rem;
+  font-weight:600;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cocoa-soft);
+}
+.sheet__preview-label span{padding:.22rem .55rem;border-radius:999px;background:var(--ink);color:var(--pink);letter-spacing:.12em}
+.wa{border-radius:18px;overflow:hidden;border:1px solid rgba(58,49,44,.1);box-shadow:0 18px 40px -24px rgba(58,49,44,.6)}
+.wa__bar{display:flex;align-items:center;gap:.65rem;padding:.65rem .85rem;background:#075E54;color:#fff}
+.wa__av{
+  display:grid;place-items:center;flex:0 0 2.2rem;height:2.2rem;border-radius:50%;
+  background:var(--rose);font:900 .78rem/1 "Arial Black",Impact,sans-serif;color:var(--paper);
+}
+.wa__who{display:grid;line-height:1.25}
+.wa__who b{font-weight:600;font-size:.92rem}
+.wa__who small{font-size:.72rem;opacity:.82}
+.wa__chat{
+  display:flex;flex-direction:column;justify-content:flex-end;min-height:14rem;padding:1rem .9rem 1.1rem;
+  background:#EFE7DD radial-gradient(rgba(58,49,44,.07) 1px,transparent 1.3px) 0 0/14px 14px;
+}
+.wa__bubble{
+  position:relative;align-self:flex-end;max-width:94%;padding:.5rem .65rem .35rem .7rem;
+  border-radius:10px 0 10px 10px;background:#D9FDD3;color:#111B21;box-shadow:0 1px .5px rgba(11,20,26,.13);
+}
+.wa__bubble::after{content:"";position:absolute;right:-8px;top:0;width:8px;height:11px;background:#D9FDD3;clip-path:polygon(0 0,100% 0,0 100%)}
+.wa__text{font-size:.86rem;line-height:1.45;overflow-wrap:anywhere}
+.wa__text b{font-weight:600}
+.wa__gap{display:inline-block;padding:0 .35em;border-radius:4px;background:rgba(202,47,96,.12);color:var(--rose);font-style:italic}
+.wa__meta{display:flex;justify-content:flex-end;align-items:center;gap:.25rem;margin-top:.15rem;font-size:.66rem;color:#667781}
+.wa__meta svg{width:1.05rem;height:.65rem;fill:none;stroke:#53BDEB;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sheet__preview-acts{display:grid;gap:.55rem;margin-top:1.1rem}
+.sheet__back{
+  justify-self:center;padding:.5rem .9rem;border:0;background:none;cursor:pointer;
+  font-weight:600;font-size:.88rem;color:var(--cocoa-soft);text-decoration:underline;text-underline-offset:3px;
+}
+.sheet__back:hover{color:var(--rose)}
+/* a phone: "Preview message" swaps the form for the preview */
+.sheet.is-preview .sheet__main,.sheet.is-preview .sheet__modes{display:none}
+.sheet.is-preview .sheet__preview{display:block}
+
+/* a computer: the form and, beside it, the preview, updating as you type */
+@media (min-width:960px){
+  .sheet{width:min(62rem,calc(100% - 3rem))}
+  .sheet__cols{display:grid;grid-template-columns:minmax(0,1fr) 21.5rem;align-items:start}
+  .sheet__preview{display:block;position:sticky;top:0;padding:1.2rem 1.5rem 1.5rem .25rem}
+  .sheet__preview-acts{display:none}
+}
+@media (max-width:720px){
+  .seg--chips{grid-template-columns:repeat(4,1fr)}
+  .sheet__preview{padding:.2rem 1.1rem calc(1.4rem + env(safe-area-inset-bottom))}
+}
+
 /* ============================================================
    Reduced motion: everything is shown in its final state and
    nothing is scrubbed.
@@ -1355,4 +1807,5 @@ button{font:inherit;color:inherit}
   .about__steam{display:none}
   .rail{overflow-x:auto}
   .car__item{transition:none}
+  .field.is-bad{animation:none}
 }
