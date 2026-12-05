@@ -1,19 +1,22 @@
 /* =====================================================================
-   MY Diners — the loader
+   MY Diners — the loader, and its handoff to the hero
    ---------------------------------------------------------------------
    A card over the whole page is the sign on the wall at the
-   restaurant (title.webp). It signs "my diners", lights up, and
-   slides up off the hero (after vesperat.framer.website).
+   restaurant (title.webp). That sign is the client's logo, so the
+   loader signs the logo itself (#wordmark), lights it, and then hands
+   it to the hero:
 
-     sign   each letter rises out of a blur, one after another. It
-            starts once the script font is in, so no letter lands in
-            a stand-in face
-     light  the halo behind the letters flickers on
-     hold   the card waits for the hero to be drawn: the still and
-            the cut-out, or with WebGL the first frame of hero.js
-            (it sends "hero:ready")
-     slide  the card slides up and away, the hero copy rises in
-            underneath, and the page can scroll
+     cut    each letter of #wordmark becomes its own small svg, so each
+            can sign in alone and the blur stays letter-sized
+     sign   the letters rise out of a blur, one after another
+     light  the glow behind them flickers on
+     hold   the card waits for the room photo to be decoded
+     land   the stone lifts away like a curtain (the glow, which is
+            light on the wall, goes with it) while the sign drops into
+            the room, growing and turning blossom pink. It lands exactly
+            on the hero's logo (both read --mw / --mb in the CSS), and
+            .is-landed swaps one for the other. The hero's copy rises in
+            while the stone is still uncovering it (.is-in)
 
    With reduced motion <html> never gets .intro (see the <head>), and
    the card never shows.
@@ -26,9 +29,9 @@
   if (!loader) return;
   if (!root.classList.contains('intro')) return loader.remove();
 
-  const LIGHT = 700;      // ms the halo takes to flicker on (@keyframes lightup)
-  const HOLD = 350;       // ms the lit sign rests before it slides
-  const MAX = 6500;       // slide by then, whatever is still loading
+  const LIGHT = 700;      // ms the glow takes to flicker on (@keyframes lightup)
+  const HOLD = 450;       // ms the lit sign rests before it drops
+  const MAX = 6500;       // drop by then, whatever is still loading
   const wait = ms => new Promise(ok => setTimeout(ok, ms));
 
   /* the page stays put under the card */
@@ -41,45 +44,180 @@
   const opts = { passive: false, capture: true };
   ['wheel', 'touchmove', 'keydown'].forEach(t => window.addEventListener(t, block, opts));
 
-  /* --- sign ----------------------------------------------------------- */
-  const letters = loader.querySelectorAll('.loader__sig span');
-  const last = letters[letters.length - 1];
-  const font = document.fonts
-    ? Promise.race([document.fonts.load('1em "Mr Dafoe"', 'my diners'), wait(2500)]).catch(() => {})
-    : Promise.resolve();
-  const signed = font.then(() => {
+  /* --- cut ------------------------------------------------------------ */
+  const NS = 'http://www.w3.org/2000/svg';
+  const VB = [37.1, 51.0, 1116.3, 386.6];          // #wordmark's viewBox
+  const mark = loader.querySelector('.loader__mark');
+  const ink = loader.querySelector('.loader__ink');
+  const letters = Array.from(document.querySelectorAll('#wordmark path')).map((p, i) => {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', VB.join(' '));
+    svg.style.cssText = `left:0;top:0;width:100%;height:100%;--i:${i}`;
+    const path = p.cloneNode(true);
+    svg.appendChild(path);
+    ink.appendChild(svg);
+    return { svg, path };
+  });
+  /* read every box first, then shrink each svg to its own letter */
+  letters.forEach(l => { try { l.box = l.path.getBBox(); } catch (e) {} });
+  letters.forEach(({ svg, box: b }) => {
+    if (!b || !b.width) return;
+    svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.width} ${b.height}`);
+    svg.style.left   = (b.x - VB[0]) / VB[2] * 100 + '%';
+    svg.style.top    = (b.y - VB[1]) / VB[3] * 100 + '%';
+    svg.style.width  = b.width / VB[2] * 100 + '%';
+    svg.style.height = b.height / VB[3] * 100 + '%';
+  });
+
+  /* --- write ---------------------------------------------------------
+     The logo is filled script, not strokes, so each letter is written
+     through a mask: a fat round pen (white, in the mask) runs along the
+     letter's own outline, starting from its leftmost point. Script
+     strokes are thin, so by the time the pen is halfway round the
+     outline it has covered the whole letter, in the order a hand would
+     have laid it down. Each subpath is re-started at its leftmost point
+     so the writing runs left to right. Paths are only M / C / Z; on
+     anything else (or no getTotalLength) we fall back to the blur-in. */
+  const PEN = 44;            // mask pen width, in the logo's own units
+  const SPEED = 2.4;         // logo units of outline per ms (~1.8s for the name)
+  const REACH = .56;         // share of the outline that writes the letter
+  function subpaths(d) {
+    const out = [];
+    const re = /([MCZ])([^MCZ]*)/g;
+    let m, cur = null;
+    if (/[^MCZ0-9.,\s-]/i.test(d.replace(/[MCZ]/g, ''))) return null;
+    while ((m = re.exec(d))) {
+      const n = (m[2].match(/-?\d*\.?\d+/g) || []).map(Number);
+      if (m[1] === 'M') { cur = { start: n.slice(0, 2), segs: [] }; out.push(cur); }
+      else if (m[1] === 'C' && cur) for (let i = 0; i + 5 < n.length; i += 6) cur.segs.push(n.slice(i, i + 6));
+    }
+    return out.filter(s => s.segs.length);
+  }
+  /* the same closed outline, begun at the segment end furthest left */
+  function fromLeft({ start, segs }) {
+    const pts = [start, ...segs.map(s => [s[4], s[5]])];
+    let k = 0;
+    pts.forEach((p, i) => { if (p[0] < pts[k][0]) k = i; });
+    if (k === pts.length - 1) k = 0;          // the last end is (nearly) the start
+    const c = s => `C${s.join(' ')}`;
+    const p0 = pts[k];
+    return `M${p0[0]} ${p0[1]}` + segs.slice(k).map(c).join('') +
+      `L${start[0]} ${start[1]}` + segs.slice(0, k).map(c).join('') + 'Z';
+  }
+  const strokes = [];        // { el, len } in writing order
+  let writable = letters.length > 0;
+  letters.forEach(({ svg, path }, li) => {
+    if (!writable) return;
+    const subs = subpaths(path.getAttribute('d'));
+    if (!subs || !subs.length) { writable = false; return; }
+    const mask = document.createElementNS(NS, 'mask');
+    const id = `pen${li}`;
+    mask.id = id;
+    mask.setAttribute('maskUnits', 'userSpaceOnUse');
+    mask.setAttribute('x', VB[0] - 100); mask.setAttribute('y', VB[1] - 100);
+    mask.setAttribute('width', VB[2] + 200); mask.setAttribute('height', VB[3] + 200);
+    svg.insertBefore(mask, path);              // in the page, so it can be measured
+    const pens = subs.map(s => {
+      const pen = document.createElementNS(NS, 'path');
+      pen.setAttribute('d', fromLeft(s));
+      pen.setAttribute('fill', 'none');
+      pen.setAttribute('stroke', '#fff');
+      pen.setAttribute('stroke-width', PEN);
+      pen.setAttribute('stroke-linecap', 'round');
+      pen.setAttribute('stroke-linejoin', 'round');
+      mask.appendChild(pen);
+      let len = 0, area = 0;
+      try { len = pen.getTotalLength(); } catch (e) {}
+      const xs = s.segs.map(g => g[4]), ys = s.segs.map(g => g[5]);
+      area = (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys));
+      return { el: pen, len, area };
+    });
+    if (pens.some(p => !p.len)) { writable = false; return; }
+    /* the body of the letter first, then its dot / counters */
+    pens.sort((a, b) => b.area - a.area);
+    pens.forEach(p => {
+      p.el.style.strokeDasharray = `${p.len} ${p.len}`;
+      p.el.style.strokeDashoffset = p.len;
+      strokes.push(p);
+    });
+    path.setAttribute('mask', `url(#${id})`);
+  });
+  if (!writable) {
+    letters.forEach(({ svg, path }) => {
+      path.removeAttribute('mask');
+      const m = svg.querySelector('mask'); m && m.remove();
+    });
+  }
+
+  function write() {
+    loader.classList.add('is-writing');
+    let t = 0;
+    const runs = strokes.map(({ el, len }) => {
+      const dur = Math.max(90, len * REACH / SPEED);
+      const a = el.animate([
+        { strokeDashoffset: len },
+        { strokeDashoffset: len * (1 - REACH), offset: .9 },
+        { strokeDashoffset: 0 }
+      ], { duration: dur / .9, delay: t, easing: 'linear', fill: 'forwards' });
+      t += dur;                      // the next stroke starts as this one is written
+      return a.finished.catch(() => {});
+    });
+    return Promise.race([Promise.all(runs), wait(t + 1200)]).then(() => {
+      /* fully inked: let the masks go, so nothing that flies carries one */
+      letters.forEach(({ svg, path }) => {
+        path.removeAttribute('mask');
+        const m = svg.querySelector('mask'); m && m.remove();
+      });
+    });
+  }
+
+  /* --- sign, light ---------------------------------------------------- */
+  const last = letters.length ? letters[letters.length - 1].svg : null;
+  const signed = wait(80).then(() => {          // a beat of bare stone first
+    if (writable) return write();
     loader.classList.add('is-signing');
     return Promise.race([
-      new Promise(ok => last.addEventListener('animationend', ok, { once: true })),
-      wait(2500)
+      last ? new Promise(ok => last.addEventListener('animationend', ok, { once: true })) : null,
+      wait(2200)
     ]);
   }).then(() => {
-    loader.classList.add('is-lit');
+    loader.classList.add('is-signed', 'is-lit');
     return wait(LIGHT + HOLD);
   });
 
   /* --- hold ----------------------------------------------------------- */
-  const decoded = img => !img ? Promise.resolve() : (img.complete ? Promise.resolve() : new Promise(ok => {
+  const img = document.getElementById('heroImg');
+  const drawn = !img ? Promise.resolve() : (img.complete ? Promise.resolve() : new Promise(ok => {
     img.addEventListener('load', ok, { once: true });
     img.addEventListener('error', ok, { once: true });
   })).then(() => img.decode ? img.decode().catch(() => {}) : null);
-  const drawn = root.classList.contains('gl')
-    ? new Promise(ok => document.addEventListener('hero:ready', ok, { once: true }))
-    : Promise.all([decoded(document.getElementById('heroImg')), decoded(document.getElementById('heroCut'))]);
 
-  /* --- slide ---------------------------------------------------------- */
-  let gone = false;
-  function slide() {
+  /* --- land ----------------------------------------------------------- */
+  let gone = false, landed = false;
+  function land() {
+    if (landed) return;
+    landed = true;
+    stage && stage.classList.add('is-landed');
+    loader.remove();
+  }
+  function drop() {
     if (gone) return;
     gone = true;
-    loader.classList.add('is-out');
     ['wheel', 'touchmove', 'keydown'].forEach(t => window.removeEventListener(t, block, opts));
-    setTimeout(() => stage && stage.classList.add('is-in'), 200);
-    const card = loader.firstElementChild;
-    const done = () => loader.remove();
-    card.addEventListener('transitionend', e => { if (e.target === card) done(); });
-    setTimeout(done, 1500);
+    /* the stone still covers the page: back to the top (if anything
+       moved it) so the sign lands on the hero. Only a link to a
+       #section opens further down, with no hero to land on */
+    if (!location.hash && window.scrollY > 4) {
+      window.__lenis ? window.__lenis.scrollTo(0, { immediate: true, force: true }) : window.scrollTo(0, 0);
+    }
+    if (window.scrollY > 4) loader.classList.add('is-away');
+    loader.classList.add('is-signed', 'is-out');
+    stage && stage.classList.add('is-in');
+    mark.addEventListener('transitionend', e => {
+      if (e.target === mark && e.propertyName === 'transform') land();
+    });
+    setTimeout(land, 2000);
   }
 
-  Promise.race([Promise.all([signed, drawn]), wait(MAX)]).then(slide);
+  Promise.race([Promise.all([signed, drawn]), wait(MAX)]).then(drop);
 })();

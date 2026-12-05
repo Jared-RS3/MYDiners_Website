@@ -3,43 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MY Diners — Flavour First</title>
-<meta name="description" content="MY Diners, Rosebank &amp; Cape Town. Flavour first — grills, biryanis, curries and platters.">
+<title>MY Diners | Halal Indo-Pak Fusion · Rosebank &amp; Claremont · Home of Masala Bhai</title>
+<meta name="description" content="MY Diners, 100% halal Indo-Pak fusion since 1996. Chicken tikka off the open fire, karahis, biryani, bunny chows and shakes at The Zone @ Rosebank, Johannesburg and MY Diners on Main, Claremont, Cape Town. Book a table on WhatsApp.">
 <meta name="theme-color" content="#F6C3D2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23CA2F60'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Impact,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23FBF3E3'%3EMY%3C/text%3E%3C/svg%3E">
+
+<!-- sharing previews (WhatsApp, Instagram DMs, Facebook).
+     TODO at launch: make og:image an absolute URL on the live domain. -->
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="MY Diners">
+<meta property="og:title" content="MY Diners | Flavour First. Home of Masala Bhai.">
+<meta property="og:description" content="100% halal Indo-Pak fusion in Rosebank, Johannesburg and Claremont, Cape Town. Book a table on WhatsApp.">
+<meta property="og:image" content="img/hero-claremont2-w1440.webp">
+<meta property="og:locale" content="en_ZA">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- both branches, for Google's local results -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Restaurant",
+      "name": "MY Diners Rosebank",
+      "slogan": "Flavour First",
+      "servesCuisine": ["Pakistani", "Indian", "Halal", "Fusion", "Grill"],
+      "priceRange": "R",
+      "telephone": "+27102039572",
+      "acceptsReservations": "True",
+      "menu": "https://drive.google.com/file/d/1cE6JYrQPUWI5tcXxiWu3k_nsPAku5i2G/view",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Shop FF27, The Zone @ Rosebank, Oxford Road",
+        "addressLocality": "Rosebank, Johannesburg",
+        "addressRegion": "Gauteng",
+        "addressCountry": "ZA"
+      },
+      "sameAs": ["https://www.instagram.com/my_diners_rosebank/"]
+    },
+    {
+      "@type": "Restaurant",
+      "name": "MY Diners on Main",
+      "alternateName": "MY Diners on Main (Halal)",
+      "slogan": "Flavour First",
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:30", "closes": "22:30" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Sunday"], "opens": "09:30", "closes": "23:30" },
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:30", "closes": "23:59" }
+      ],
+      "servesCuisine": ["Pakistani", "Indian", "Halal", "Fusion", "Grill"],
+      "priceRange": "R",
+      "telephone": "+27824902929",
+      "acceptsReservations": "True",
+      "menu": "https://drive.google.com/file/d/1rbMtBsPlqCSmPMzI9p0IdKlUvHm2cspl/view",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "First Floor, 91 Main Road",
+        "addressLocality": "Claremont, Cape Town",
+        "postalCode": "7708",
+        "addressRegion": "Western Cape",
+        "addressCountry": "ZA"
+      },
+      "sameAs": ["https://www.instagram.com/my_diners_cape_town/"]
+    }
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
-<!-- the loader's signature: only the letters it signs -->
-<link href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&text=my%20diners&display=block" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 
 <link rel="preload" as="image" href="assets/stone.webp">
-<link rel="preload" as="image" href="assets/hero-still.webp" media="(min-width: 821px)">
-<link rel="preload" as="image" href="assets/hero-still-sm.webp" media="(max-width: 820px)">
+<!-- the hero photo, same sizes as its <picture> below -->
+<link rel="preload" as="image" media="(max-aspect-ratio: 1/1)" imagesrcset="img/hero-claremont2-t1200.webp 1200w, img/hero-claremont2-t1800.webp 1800w" imagesizes="(max-aspect-ratio: 31/50) 62vh, 100vw">
+<link rel="preload" as="image" media="(min-aspect-ratio: 1001/1000)" imagesrcset="img/hero-claremont2-w1440.webp 1440w, img/hero-claremont2-w1920.webp 1920w, img/hero-claremont2-w2880.webp 2880w, img/hero-claremont2-w3780.webp 3780w" imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw">
 
-<!-- .intro puts up the loader (js/loader.js); .gl lets js/hero.js draw
-     the hero in WebGL. With reduced motion there is neither. If the
-     loader never runs, the bail takes it down. -->
+<!-- .intro puts up the loader (js/loader.js); as it lifts, the hero
+     opens (the room settles, the sign's letters drop in as its logo).
+     With reduced motion there is neither. If the loader never runs,
+     the bail takes it down. A reload opens at the top again (not where
+     the browser was scrolled to), so the sign always has the hero to
+     land on; a link to a #section still opens there. -->
 <script>
   (function (root) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!location.hash && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
     root.classList.add('intro');
-    if (window.WebGLRenderingContext) root.classList.add('gl');
     window.__introBail = setTimeout(function () { root.classList.remove('intro'); }, 8000);
   })(document.documentElement);
 </script>
 </head>
 <body>
 
+<!-- the client's own logo (MYDiners_logo.ai), and a blossom -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wordmark" viewBox="37.1 51.0 1116.3 386.6"><path d="M139.92 303.89C142.45 304.25 146.21 299.22 148.35 296.91C171.24 270.70 189.81 240.07 214.73 216.03C224.17 207.83 238.93 205.06 242.83 219.96C248.63 239.90 235.10 262.12 227.67 280.75C215.27 313.14 287.18 235.68 275.96 261.15C263.83 274.28 250.48 283.67 236.35 296.62C232.83 299.49 228.85 302.03 224.39 303.00C213.86 305.87 205.69 297.34 204.94 287.35C201.97 268.84 211.01 252.46 216.38 236.56C219.94 222.36 202.49 244.04 199.57 246.75C177.82 269.28 164.49 296.84 142.42 318.76C130.01 331.28 116.98 323.60 117.22 307.01C118.84 270.95 136.04 237.07 148.56 204.34C149.46 201.44 151.34 195.63 146.85 197.46C123.56 218.38 111.22 250.81 96.78 278.43C82.12 306.11 71.61 338.00 53.44 363.91C18.39 385.23 53.75 277.09 57.97 267.59C71.38 227.63 89.64 188.28 111.45 152.59C125.38 137.55 137.35 155.22 130.40 169.98C119.50 195.97 104.73 220.04 92.55 246.47C83.43 268.19 72.22 291.25 67.27 313.93C68.19 314.83 71.00 309.86 71.87 308.36C89.86 275.39 106.70 241.41 126.08 208.07C132.84 197.12 139.33 185.18 149.94 177.70C159.92 170.41 173.58 175.84 175.81 188.06C180.79 209.95 167.99 229.90 159.90 249.40C153.44 264.78 146.86 280.65 140.82 296.11C140.04 298.26 138.64 302.34 139.63 303.66Z"/><path d="M320.11 329.08C299.08 348.26 251.41 371.05 259.44 404.61C274.40 429.57 307.22 385.64 316.03 372.92C327.83 353.86 333.61 333.37 339.97 312.32M363.33 220.34C356.63 223.17 352.05 232.32 346.99 237.77C324.20 264.43 303.51 296.96 273.09 316.40C263.69 320.42 257.67 311.15 256.13 302.63C253.78 290.74 257.54 279.50 260.72 267.93C264.31 251.70 308.35 125.37 328.14 173.24C328.87 182.64 322.54 191.48 317.96 199.33C299.41 228.98 277.85 258.93 271.54 294.22C271.46 312.96 295.82 283.40 300.27 279.03C317.63 258.60 335.35 238.16 350.78 216.35C356.16 209.23 361.52 201.28 368.88 196.33C397.48 183.80 387.36 239.31 384.71 253.90C384.20 258.51 380.30 268.75 387.95 268.42C398.23 267.16 442.56 243.41 445.59 258.66C445.24 262.88 438.69 265.33 432.49 266.50C371.79 279.57 377.60 283.33 356.00 337.47C340.61 374.60 316.59 420.90 277.24 434.40C264.49 438.91 248.11 437.11 240.94 424.50C229.35 401.64 245.29 375.39 262.55 360.12C285.46 338.92 313.31 324.16 337.14 304.03C348.81 294.27 352.15 279.01 356.21 264.74C359.36 253.08 362.05 240.89 364.08 229.00C364.88 224.47 365.02 220.99 363.74 220.44Z"/><path d="M566.65 240.68C564.91 233.33 554.00 209.83 544.04 219.56C536.24 227.14 532.54 238.13 527.39 247.30C522.95 258.79 516.62 273.24 519.96 285.09C522.74 287.04 527.40 283.44 529.88 281.46C543.60 270.18 556.78 256.61 566.49 241.66ZM573.21 230.13C574.35 230.40 576.08 229.05 578.08 226.73C589.32 212.68 599.90 198.38 609.54 183.47C635.05 142.33 655.53 100.59 679.26 59.01C683.66 50.13 694.75 48.43 694.53 61.27C686.95 95.05 670.35 126.76 659.83 159.20C648.14 192.19 636.82 225.29 627.66 258.25C624.01 273.30 621.04 288.36 617.65 303.63C616.79 308.99 615.28 318.02 620.32 320.76C639.22 323.63 646.46 296.19 657.70 286.05C659.85 283.68 664.21 280.52 665.76 285.05C668.05 293.15 660.41 303.34 654.98 309.72C641.58 323.82 631.79 341.48 611.88 342.69C570.64 332.87 601.96 234.07 612.36 207.37C613.07 205.36 614.83 200.88 614.09 199.86C613.72 199.50 612.76 200.27 611.47 201.87C600.49 217.25 590.83 233.83 580.15 249.49C565.52 268.78 553.11 291.55 532.63 305.33C506.14 321.13 487.15 294.75 491.27 269.18C494.38 240.18 512.67 188.80 547.92 191.44C559.64 193.11 568.42 203.92 569.99 215.35C571.21 220.93 570.62 228.73 572.75 229.94Z"/><path d="M724.11 198.29C721.76 207.82 714.11 220.04 704.54 223.42C685.94 221.45 701.07 195.62 709.68 189.40C715.67 185.28 724.59 190.03 724.17 197.29ZM681.19 302.14C693.57 303.91 705.65 297.76 716.21 291.12C727.26 285.19 736.17 276.55 747.51 272.69C751.78 272.38 750.53 276.13 747.95 278.55C742.41 283.50 735.19 287.33 728.94 291.56C710.93 300.62 681.07 331.13 662.99 311.18C646.87 297.19 667.62 233.11 689.39 233.78C708.39 237.27 697.89 258.85 690.11 269.11C685.60 276.42 668.94 296.75 680.19 301.90Z"/><path d="M758.02 271.71C762.90 269.77 766.93 262.85 770.25 258.40C780.81 241.67 792.82 226.72 807.84 213.33C820.09 200.65 839.71 192.65 842.50 217.14C842.68 245.22 819.69 267.21 813.23 293.79C807.72 328.86 866.17 262.42 872.71 257.84C875.13 255.41 881.33 250.78 882.96 255.68C883.58 258.90 879.63 263.33 876.95 265.85C861.10 280.98 845.82 296.75 829.69 310.98C805.93 332.33 789.06 319.94 794.36 289.93C797.20 272.03 803.32 255.65 810.77 239.92C812.58 234.93 824.99 213.94 810.98 222.98C790.48 238.33 776.88 260.48 762.49 281.57C753.57 295.07 745.59 309.26 740.77 323.05C739.41 326.56 737.81 330.33 735.06 332.85C728.64 339.06 718.81 333.78 719.35 325.03C722.70 301.05 735.09 278.14 743.65 254.93C752.47 233.03 761.30 210.54 771.59 188.79C774.66 181.96 781.65 173.11 789.51 176.97C794.78 179.64 795.31 186.62 793.40 191.88C782.93 218.60 764.21 244.00 757.70 271.61Z"/><path d="M918.95 231.37C911.27 232.21 905.69 243.47 902.63 249.57C902.06 251.48 900.47 254.78 901.70 254.84C909.70 250.79 919.38 241.90 919.23 231.80ZM897.23 268.62C889.13 282.47 892.59 294.09 910.30 287.19C925.80 282.54 940.25 270.71 953.88 263.26C956.44 261.80 961.19 261.66 959.03 265.53C954.54 272.09 943.73 277.98 937.19 283.42C919.09 297.13 886.67 320.28 868.66 294.56C857.06 268.08 872.69 233.08 894.88 217.24C906.54 209.30 932.65 210.78 932.39 228.94C930.22 248.45 911.02 257.27 897.92 267.75Z"/><path d="M973.25 265.39C986.51 244.84 997.90 222.17 1014.90 204.06C1017.43 201.22 1021.21 198.33 1024.93 199.16C1036.78 204.11 1024.87 221.65 1022.45 230.23C1017.02 243.53 998.12 275.51 1030.06 257.40C1036.29 254.00 1045.79 248.63 1053.25 246.18C1054.55 245.86 1055.07 246.06 1054.69 246.83C1049.04 253.86 1011.01 283.56 1002.42 267.57C999.38 260.30 1003.76 251.19 1002.96 244.01C997.28 230.80 985.43 257.31 982.54 262.34C976.14 274.47 967.89 286.36 961.89 298.38C955.47 309.40 957.15 324.39 947.35 333.11C937.47 339.16 931.79 327.29 936.19 318.86C945.00 298.38 950.87 276.19 957.92 255.93C960.56 247.39 963.89 239.16 965.38 230.32C966.38 223.40 963.34 218.05 966.35 211.96C969.76 204.67 978.12 197.67 984.06 204.47C986.48 207.30 987.16 211.43 986.97 215.15C985.65 232.39 976.97 248.87 973.15 265.28Z"/><path d="M1064.43 296.48C1054.83 295.39 974.73 375.03 1007.64 371.36C1031.43 362.06 1070.04 324.71 1064.91 296.91ZM1061.09 284.53C1062.81 273.00 1049.92 264.50 1045.60 254.67C1035.57 234.57 1050.69 212.27 1068.67 201.84C1075.47 197.54 1086.58 196.43 1090.99 204.36C1097.65 218.65 1081.10 227.46 1071.40 234.38C1060.27 242.45 1070.20 254.74 1075.68 263.07C1078.90 268.18 1082.46 270.98 1087.49 268.29C1095.57 263.23 1104.22 256.62 1112.60 251.61C1118.84 248.21 1151.50 225.95 1152.44 238.53C1148.34 245.40 1139.08 248.13 1132.29 251.85C1118.17 258.57 1105.18 267.92 1091.85 276.67C1083.41 281.29 1085.27 291.02 1085.54 299.14C1085.67 312.24 1080.74 324.29 1073.03 335.24C1059.28 353.33 1041.03 368.59 1019.79 376.72C997.48 385.41 983.59 376.85 996.00 353.09C1011.56 324.56 1040.00 309.17 1060.68 285.44Z"/></symbol>
+  <symbol id="blossom" viewBox="-24 -24 48 48">
+    <ellipse rx="6.2" ry="10.5" transform="translate(0 -10)"/>
+    <ellipse rx="6.2" ry="10.5" transform="rotate(72) translate(0 -10)"/>
+    <ellipse rx="6.2" ry="10.5" transform="rotate(144) translate(0 -10)"/>
+    <ellipse rx="6.2" ry="10.5" transform="rotate(216) translate(0 -10)"/>
+    <ellipse rx="6.2" ry="10.5" transform="rotate(288) translate(0 -10)"/>
+  </symbol>
+</svg>
+
 <!-- ============================================================
-     LOADER — the sign on the wall at the restaurant (title.webp)
-     signs itself, lights up, and slides off the hero.
-     js/loader.js runs it; it only shows with html.intro.
+     LOADER — the sign on the wall at the restaurant (title.webp),
+     which is the client's logo: it signs itself and lights up. Then
+     the stone lifts off the hero while the sign drops into the room
+     and becomes the hero's logo.
+     js/loader.js runs it (and cuts the letters from #wordmark into
+     .loader__ink); it only shows with html.intro.
      ============================================================ -->
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader__card">
-    <p class="loader__sig" data-text="my diners"><span style="--i:0">m</span><span style="--i:1">y</span> <span style="--i:2">d</span><span style="--i:3">i</span><span style="--i:4">n</span><span style="--i:5">e</span><span style="--i:6">r</span><span style="--i:7">s</span></p>
+    <div class="loader__glow"><svg viewBox="0 0 1116.3 386.6"><use href="#wordmark"/></svg></div>
+  </div>
+  <div class="loader__mark" id="loaderMark">
+    <div class="loader__ink"></div>
+    <svg class="loader__pink" viewBox="0 0 1116.3 386.6"><use href="#wordmark"/></svg>
   </div>
 </div>
 
@@ -53,50 +137,87 @@
   </nav>
 </header>
 
-<!-- floats in once the hero is covered -->
-<!-- <a class="order" id="order" href="#visit"><i></i>Book a Table</a> -->
+<!-- floats in once the hero is covered (bottom of the screen on a phone) -->
+<a class="order" id="order" href="#visit" data-book><i></i>Book a Table</a>
 
 <main>
 
 <!-- ============================================================
      HERO + ABOUT
-     The hero is pinned, and the About panel slides up over it as
-     you scroll. Three layers share one frame: the still, the
-     headline, and Masala Bhai cut out of that same still, so the
-     headline sits behind his head. js/hero.js redraws all three in
-     WebGL to add the goo; without it, CSS stacks them as they are.
+     The hero is the restaurant itself: the long room at MY Diners on
+     Main, Claremont, the blossom tree against the uplit wood wall and
+     the banquette running down the room, full bleed, with their logo
+     written across the bottom of it (after the reference they sent),
+     and Masala Bhai's pick. Pinned; the About panel slides up over it.
+     PHOTO: a guest's photo from their Google reviews (Azraa Samodien,
+     5 stars, Aug 2026), 24MP, cropped so no guests show and warmed
+     slightly. Get the reviewer's OK, or swap in the client's own shot
+     of the same view, before launch.
+     The previous angle (down the wall to the white bird light, from
+     Noordien Dyers' review) is img/hero-claremont-{tall,wide-md,wide}.webp:
+     to go back, point the <picture> below and the preloads/og:image
+     above at those. img/room-*.webp (their Rosebank interior) is still
+     in img/ too.
+     SHARPNESS: the photo comes in sizes (w1440..w3780 wide, t1200/t1800
+     upright) and the browser picks by screen width AND pixel density,
+     so a retina MacBook gets the 2880 one rather than a 1440 stretched
+     2x. They're cut and sharpened from the original by a script; the
+     largest is the full-resolution crop, so there's no more detail to
+     be had from this photo. Re-exported 4 Dec with a stronger multi-scale
+     sharpen; the softer exports are in backup-pre-hero-hd-2026-12-04/.
+     A properly clearer hero needs an AI upscale or a new photo.
+     Earlier heroes are kept exactly as they were, each with a
+     RESTORE.txt: backup-pre-slogan-cut-2026-12-04/ (with the FLAVOUR
+     FIRST slogan top left), backup-pre-ig-hero-2026-12-03/ (the Rosebank photo
+     alone, with petals, and the studio tikka on the card),
+     backup-pre-intro-handoff-2026-12-03/ (photo, logo and pills only),
+     backup-pre-real-photos-2026-12-03/ (the arch window),
+     backup-hero-masala-bhai-2026-11-25/ (Masala Bhai) and
+     backup-hero-blossom-room-2026-11-26/ (the empty room).
      ============================================================ -->
 <div class="curtain">
-  <section class="stage" id="top">
-    <picture>
-      <source media="(max-width: 820px)" srcset="assets/hero-still-sm.webp">
-      <img class="stage__img" id="heroImg" src="assets/hero-still.webp" alt="Masala Bhai in his red jacket at MY Diners, hands out" fetchpriority="high">
-    </picture>
+  <section class="stage" id="top" aria-label="MY Diners">
+    <!-- the room itself, still (the loader waits for it): an upright
+         crop for phones, a wide one for everything else -->
+    <div class="hero__media"><picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="img/hero-claremont2-t1200.webp 1200w, img/hero-claremont2-t1800.webp 1800w" sizes="(max-aspect-ratio: 31/50) 62vh, 100vw">
+      <img id="heroImg" src="img/hero-claremont2-w1920.webp" srcset="img/hero-claremont2-w1440.webp 1440w, img/hero-claremont2-w1920.webp 1920w, img/hero-claremont2-w2880.webp 2880w, img/hero-claremont2-w3780.webp 3780w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="Inside MY Diners on Main in Claremont: a cherry blossom tree against the uplit wood wall, the banquette and laid tables with pink flowers running down the long room" fetchpriority="high">
+    </picture></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <!-- filled by main.js: a few petals off the blossom tree -->
+    <div class="hero__petals" id="petals" aria-hidden="true"></div>
 
-    <h1 class="hero__title" id="heroTitle"><span class="hw">Flavour</span> <span class="hw">First</span></h1>
+    <!-- Masala Bhai's pick: the dish (and price) from the Specials -->
+    <a class="hero__card" href="#specials">
+      <svg class="hero__sticker" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="heroStickerPath" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+        <circle cx="60" cy="60" r="58"/>
+        <text><textPath href="#heroStickerPath">OFF THE OPEN FIRE &bull; OFF THE OPEN FIRE &bull;</textPath></text>
+      </svg>
+      <span class="hero__card-img"><img src="img/card-tikka.webp" alt="MY Diners chicken tikka in its red masala, with roti and a basket of masala chips"></span>
+      <span class="hero__card-tag">Masala Bhai&rsquo;s pick</span>
+      <span class="hero__card-name">Chicken Tikka</span>
+      <span class="hero__card-desc">The one that started it all in 1996, in the Diner&rsquo;s Special masala.</span>
+      <span class="hero__card-foot"><b>From R134.95</b><i>See specials &rarr;</i></span>
+    </a>
 
-    <picture>
-      <source media="(max-width: 820px)" srcset="assets/hero-cutout-sm.webp">
-      <img class="stage__cut" id="heroCut" src="assets/hero-cutout.webp" alt="" aria-hidden="true">
-    </picture>
-
-    <canvas class="stage__gl" id="heroGl" aria-hidden="true"></canvas>
-    <canvas class="stage__air" id="heroAir" aria-hidden="true"></canvas>
-
-    <div class="hero" id="hero">
-      <p class="hero__script">Masala
-Bhai</p>
-      <a class="hero__cta" href="#visit">Book a Table <span aria-hidden="true">&rarr;</span></a>
-    </div>
-
-    <div class="stage__foot">
-      <p class="stage__where">Rosebank &middot; Cape Town</p>
-      <!-- <p class="stage__cue" aria-hidden="true"><i></i>Scroll</p> -->
+    <h1 class="hero__mark">
+      <span class="hero__mark-in"><svg viewBox="0 0 1116.3 386.6" aria-hidden="true"><use href="#wordmark"/></svg></span>
+      <span class="sr">MY Diners: halal Indo-Pak fusion since 1996, in Johannesburg and Cape Town</span>
+    </h1>
+    <div class="hero__pills">
+      <p class="pill"><svg class="pill__flower" viewBox="0 0 48 48" aria-hidden="true"><use href="#blossom"/></svg>100% Halal &middot; Since 1996</p>
+      <a class="pill pill--act" href="#visit" data-book>Book a table <span aria-hidden="true">&rarr;</span></a>
     </div>
   </section>
 
   <section class="panel about" id="about">
-    <h2 class="about__text" data-chars>We serve good food. The family meet-ups, birthday dinners, late night cravings, random catch-ups, new friendships, crazy ideas and life updates that happen around our tables &mdash; that&rsquo;s what <em>MY Diners is all about.</em></h2>
+    <div class="about__copy">
+      <p class="label"><i></i>Since 1996 &middot; 100% Halal</p>
+      <h2 class="about__text" data-chars>We serve good food. The family meet-ups, birthday dinners, late night cravings, random catch-ups, new friendships, crazy ideas and life updates that happen around our tables &mdash; that&rsquo;s what <em>MY Diners is all about.</em></h2>
+      <!-- from the story on the first page of their own menu -->
+      <p class="about__story">It started in 1996 as a small takeaway built on tikka and family recipes. From Joburg to the Mother City, it&rsquo;s the same bold flavours, warm hospitality and affordable prices, with a little more Masala Bhai and some controlled kitchen chaos.</p>
+    </div>
 
     <div class="about__pot" id="pot">
       <svg class="about__steam" viewBox="0 0 200 160" aria-hidden="true">
@@ -104,7 +225,7 @@ Bhai</p>
         <path d="M100 150 C 80 115, 120 95, 100 60 S 110 15, 100 0"/>
         <path d="M140 150 C 120 115, 160 95, 140 60 S 150 15, 140 0"/>
       </svg>
-      <img id="potImg" src="assets/biryani-travel.webp" srcset="assets/biryani-travel-sm.webp 627w, assets/biryani-travel.webp 1254w" sizes="(max-width: 720px) 80vw, 560px" alt="Chicken biryani in a hammered copper handi with a bowl of onion raita" loading="lazy">
+      <img id="potImg" src="img/special-biryani.webp" srcset="img/special-biryani-sm.webp 600w, img/special-biryani.webp 1200w" sizes="(max-width: 720px) 80vw, 560px" alt="A bowl of biryani with peas, fried onions and curry leaves" loading="lazy">
     </div>
   </section>
 </div>
@@ -115,7 +236,8 @@ Bhai</p>
      at the edges. One row of controls sits under the caption.
      To add a special: copy a .car__item, give it a transparent PNG
      or WebP cut-out, and fill in the data- attributes.
-     PLACEHOLDER: prices are sample values.
+     Names, descriptions and prices are from the Rosebank /
+     Claremont menu (the PDF linked in their Instagram bios).
      ============================================================ -->
 <section class="panel specials" id="specials">
   <p class="label label--center"><i></i>Masala Bhai&rsquo;s specials</p>
@@ -126,43 +248,46 @@ Bhai</p>
     <div class="car__stage" id="carStage">
       <!-- first, because it arrives here from About (see the traveller in main.js) -->
       <figure class="car__item"
-        data-name="Chicken Biryani"
-        data-desc="Dum-cooked basmati layered with spiced chicken, crispy onions, mint and coriander. Served in the handi with onion raita."
-        data-price="R155">
-        <div class="car__tilt"><img id="carBiryani" src="assets/biryani-travel.webp" alt="Chicken biryani in a hammered copper handi with a bowl of onion raita"></div>
+        data-name="Biryani"
+        data-desc="Pakistani basmati with peas and fried onions, served with raita and salad. Chicken, lamb, beef, seafood or veg."
+        data-price="From R127.95">
+        <div class="car__tilt"><img id="carBiryani" src="img/special-biryani.webp" srcset="img/special-biryani-sm.webp 600w, img/special-biryani.webp 1200w" sizes="(max-width: 720px) 78vw, 540px" alt="A bowl of biryani with peas, fried onions and curry leaves"></div>
       </figure>
+      <!-- the cut-outs below are the client's own studio photos
+           (WeTransfer, MyDiners-20260512): Food-10, Food-8, Food-38,
+           Food-41; the biryani is from the Food-16 table spread -->
       <figure class="car__item"
-        data-name="The Tikka Board"
-        data-desc="Flame-grilled chicken tikka, garlic naan, masala chips, mint raita and pickled onions. Built to share."
-        data-price="R189">
-        <div class="car__tilt"><img src="assets/special-tikka.webp" alt="The Tikka Board: grilled chicken tikka, garlic naan, masala chips, raita and pickled onions on a wooden board"></div>
+        data-name="Chicken Tikka"
+        data-desc="The one that started it all in 1996. Chicken marinated in the Diner&rsquo;s Special masala, straight off the open fire. Quarter, half or full."
+        data-price="From R134.95">
+        <div class="car__tilt"><img src="img/special-tikka.webp" srcset="img/special-tikka-sm.webp 560w, img/special-tikka.webp 1080w" sizes="(max-width: 720px) 78vw, 540px" alt="Chicken tikka on a white plate with chips, roti, red onion, tomato, a cup of salad and a pot of chilli sauce"></div>
       </figure>
 
       <figure class="car__item"
-        data-name="Butter Chicken"
-        data-desc="Charred chicken in a silky tomato and butter gravy, finished with cream. With jeera rice and garlic naan."
-        data-price="R159">
-        <div class="car__tilt"><img src="assets/special-butter-chicken.webp" alt="Butter chicken in a copper karahi with jeera rice and garlic naan on a wooden board" loading="lazy"></div>
+        data-name="Chicken Peshawari Karahi"
+        data-desc="Chicken in a spicy tomato-based sauce, in the black karahi. Lamb Peshawari too. Add a Kandhari giant naan to mop it up."
+        data-price="From R184.95">
+        <div class="car__tilt"><img src="img/special-karahi.webp" srcset="img/special-karahi-sm.webp 560w, img/special-karahi.webp 1080w" sizes="(max-width: 720px) 78vw, 540px" alt="Chicken Peshawari karahi in a black karahi pan on a wooden board, with a tomato rose and curry leaves" loading="lazy"></div>
       </figure>
       <figure class="car__item"
-        data-name="The Diner Burger"
-        data-desc="A thick grilled beef patty, melted cheddar, caramelised onions and house sauce on a toasted brioche bun. With masala chips."
-        data-price="R139">
-        <div class="car__tilt"><img src="assets/special-burger.webp" alt="A cheeseburger on a brioche bun with a basket of chips and a pot of sauce on a wooden board" loading="lazy"></div>
+        data-name="Diners Special Burger"
+        data-desc="Triple pattie, cheese, double polony and egg. Not a light lunch."
+        data-price="R146.95">
+        <div class="car__tilt"><img src="img/special-burger.webp" srcset="img/special-burger-sm.webp 560w, img/special-burger.webp 1080w" sizes="(max-width: 720px) 78vw, 540px" alt="The Diners Special burger: stacked patties, cheese, polony and a fried egg with the yolk running, pink sauce and lettuce" loading="lazy"></div>
       </figure>
       <figure class="car__item"
-        data-name="Strawberry Shake"
-        data-desc="Thick strawberry milkshake under whipped cream and fresh strawberries, with pink sauce running down the glass."
-        data-price="R65">
-        <div class="car__tilt"><img src="assets/special-shake.webp" alt="A strawberry milkshake topped with whipped cream and strawberries, pink sauce running down the glass" loading="lazy"></div>
+        data-name="Bombay Crush"
+        data-desc="The pink one. A gourmet shake with rose syrup and basil seeds, piled high and running down the glass. Classic shakes from R69.95."
+        data-price="R87.95">
+        <div class="car__tilt"><img src="img/special-bombay-crush.webp" srcset="img/special-bombay-crush-sm.webp 380w, img/special-bombay-crush.webp 700w" sizes="(max-width: 720px) 40vw, 260px" alt="The Bombay Crush: a pink rose shake in a sundae glass, topped high with cream and nuts, pink syrup running down the glass" loading="lazy"></div>
       </figure>
     </div>
 
     <div class="car__foot">
       <div class="car__info" aria-live="polite">
-        <p class="car__name" id="carName">Chicken Biryani</p>
-        <p class="car__desc" id="carDesc">Dum-cooked basmati layered with spiced chicken, crispy onions, mint and coriander. Served in the handi with onion raita.</p>
-        <p class="car__price" id="carPrice">R155</p>
+        <p class="car__name" id="carName">Biryani</p>
+        <p class="car__desc" id="carDesc">Pakistani basmati with peas and fried onions, served with raita and salad. Chicken, lamb, beef, seafood or veg.</p>
+        <p class="car__price" id="carPrice">From R127.95</p>
       </div>
 
       <div class="car__controls">
@@ -176,57 +301,126 @@ Bhai</p>
 
 <!-- ============================================================
      MENU
-     PLACEHOLDER: dishes and prices are sample content. Replace them
-     with the real menu before launch.
+     The favourites from the Rosebank / Claremont menu (the PDF
+     linked in their Instagram bios), with search across all of
+     them. The full menu stays one tap away as the PDF.
+     To change a dish: edit its <li>. Search picks it up on its own.
+     PHOTOS: from the MY Diners food shoot (img/menu/). Each list's
+     data-img is the photo for that tab; a dish with its own data-img
+     swaps the card to that dish on hover / tap. data-cap names what is
+     in the picture, so only give a dish a photo of that exact dish.
+     Names follow the client's printed menu (Menu_9.pdf in the WeTransfer),
+     which prints these same photos with the dish under each, e.g. the
+     yellow bowl is Butter Chicken, the orange one Prawn & Chicken Chaat,
+     the red one Manchurian. The brekkie photo comes from that PDF.
+     A tab without data-img makes the card step aside.
      ============================================================ -->
 <section class="panel menu" id="menu">
   <div class="menu__head">
     <p class="label"><i></i>Menu</p>
-    <div class="menu__tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="grills">Grills</button>
-      <button role="tab" aria-selected="false" data-tab="biryanis">Biryanis</button>
-      <button role="tab" aria-selected="false" data-tab="curries">Curries</button>
-      <button role="tab" aria-selected="false" data-tab="sides">Sides &amp; Sweet</button>
-    </div>
+    <label class="menu__search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="menuSearch" placeholder="Search: tikka, karahi, bunny, shake&hellip;" aria-label="Search the menu" autocomplete="off">
+    </label>
+  </div>
+  <div class="menu__tabs" role="tablist" aria-label="Menu sections">
+    <button role="tab" aria-selected="true" data-tab="grills">Open Fire Grills</button>
+    <button role="tab" aria-selected="false" data-tab="curries">Curries &amp; Karahis</button>
+    <button role="tab" aria-selected="false" data-tab="biryani">Biryani &amp; Rice</button>
+    <button role="tab" aria-selected="false" data-tab="platters">Family Platters</button>
+    <button role="tab" aria-selected="false" data-tab="street">Bunnies, Burgers &amp; Rolls</button>
+    <button role="tab" aria-selected="false" data-tab="asian">Asian</button>
+    <button role="tab" aria-selected="false" data-tab="breakfast">Breakfast</button>
+    <button role="tab" aria-selected="false" data-tab="drinks">Shakes, Drinks &amp; Sweet</button>
   </div>
 
   <div class="menu__body">
     <div class="menu__lists">
-      <ul class="menu__list is-on" data-list="grills">
-        <li><span>Chicken Tikka Board</span><b>R189</b></li>
-        <li><span>Lamb Chops (4)</span><b>R245</b></li>
-        <li><span>Seekh Kebab Platter</span><b>R165</b></li>
-        <li><span>Tandoori Half Chicken</span><b>R149</b></li>
-        <li><span>Peri-Peri Wings</span><b>R119</b></li>
-        <li><span>Mixed Grill for Two</span><b>R399</b></li>
+      <ul class="menu__list is-on" data-list="grills" data-img="img/menu/grills.webp" data-cap="Chicken tikka &amp; grills" data-alt="Two plates off the open fire: chicken tikka with chips, salad and naan, and grilled meat with onions, tomato and sauce">
+        <li data-img="img/menu/tikka.webp" data-cap="Chicken Tikka" data-alt="Chicken tikka with chips, salad, pickled onions, naan and a pot of sauce"><span>Chicken Tikka <small>Quarter</small></span><b>R134.95</b></li>
+        <li data-img="img/menu/tikka.webp" data-cap="Chicken Tikka" data-alt="Chicken tikka with chips, salad, pickled onions, naan and a pot of sauce"><span>Chicken Tikka <small>Half</small></span><b>R207.95</b></li>
+        <li data-img="img/menu/tikka.webp" data-cap="Chicken Tikka" data-alt="Chicken tikka with chips, salad, pickled onions, naan and a pot of sauce"><span>Chicken Tikka <small>Full</small></span><b>R377.95</b></li>
+        <li><span>Lamb Chops <small>4 per portion</small></span><b>R234.95</b></li>
+        <li><span>Steak Behari Bhoti <small>6 per portion</small></span><b>R150.95</b></li>
+        <li><span>Mixed Grill <small>Tikka, chicken &amp; steak bhoti, seekh kebab</small></span><b>R244.95</b></li>
+        <li><span>Diner&rsquo;s Special Mix Grill <small>With roghni or garlic naan</small></span><b>R260.95</b></li>
+        <li><span>Boneless Pack <small>Behari, chicken bhoti, kebabs</small></span><b>R234.95</b></li>
+        <li><span>Family Pack <small>3 quarter tikkas, bhoti, kebabs, chops &amp; 4 roti</small></span><b>R629.95</b></li>
       </ul>
-      <ul class="menu__list" data-list="biryanis">
-        <li><span>Lamb Dum Biryani</span><b>R185</b></li>
-        <li><span>Chicken Biryani</span><b>R155</b></li>
-        <li><span>Mutton Akhni</span><b>R175</b></li>
-        <li><span>Prawn Biryani</span><b>R210</b></li>
-        <li><span>Veg Biryani</span><b>R125</b></li>
+      <ul class="menu__list" data-list="curries" data-img="img/menu/butter-chicken.webp" data-cap="Butter Chicken" data-alt="A bowl of butter chicken in its creamy yellow butter sauce, topped with fresh coriander">
+        <li data-img="img/menu/butter-chicken.webp" data-cap="Butter Chicken" data-alt="A bowl of butter chicken in its creamy yellow butter sauce, topped with fresh coriander"><span>Butter Chicken <small>Chicken fillet, creamy butter sauce</small></span><b>R174.95</b></li>
+        <li><span>Chicken Tikka Masala</span><b>R174.95</b></li>
+        <li><span>Chicken Korma</span><b>R174.95</b></li>
+        <li data-img="img/menu/karahi.webp" data-cap="Chicken Peshawari Karahi" data-alt="Chicken Peshawari karahi in a black karahi pan on a wooden board, topped with fresh tomato"><span>Chicken Peshawari Karahi <small>Quarter, spicy tomato</small></span><b>R184.95</b></li>
+        <li><span>Lamb Peshawari Karahi <small>Quarter</small></span><b>R230.95</b></li>
+        <li data-img="img/menu/white-karahi.webp" data-cap="Chicken White Karahi" data-alt="A bowl of creamy chicken white karahi with green chillies and coriander"><span>Chicken White Karahi <small>Quarter, creamy</small></span><b>R184.95</b></li>
+        <li><span>Nihari Beef</span><b>R181.95</b></li>
+        <li data-img="img/menu/paneer.webp" data-cap="Paneer Green Masala" data-alt="A bowl of paneer green masala: paneer cubes in a mint and coriander gravy"><span>Paneer Green Masala <small>Mint &amp; coriander gravy</small></span><b>R151.95</b></li>
+        <li data-img="img/menu/chaat.webp" data-cap="Prawn &amp; Chicken Chaat" data-alt="A bowl of prawn and chicken chaat in an orange tandoori masala sauce, topped with curry leaves"><span>Prawn &amp; Chicken Chaat <small>Tandoori masala sauce</small></span><b>R247.95</b></li>
       </ul>
-      <ul class="menu__list" data-list="curries">
-        <li><span>Butter Chicken</span><b>R159</b></li>
-        <li><span>Lamb Rogan Josh</span><b>R189</b></li>
-        <li><span>Mutton Curry</span><b>R179</b></li>
-        <li><span>Prawn Masala</span><b>R199</b></li>
-        <li><span>Paneer Makhani</span><b>R139</b></li>
-        <li><span>Dhal Tadka</span><b>R99</b></li>
+      <ul class="menu__list" data-list="biryani" data-img="img/menu/biryani.webp" data-cap="Biryani" data-alt="A bowl of biryani with peas, fried onions and curry leaves, with naan behind it">
+        <li><span>Chicken Biryani <small>With raita &amp; salad</small></span><b>R143.95</b></li>
+        <li><span>Lamb Biryani</span><b>R187.95</b></li>
+        <li><span>Beef Biryani</span><b>R143.95</b></li>
+        <li><span>Seafood Biryani</span><b>R210.95</b></li>
+        <li><span>Vegetarian Biryani</span><b>R127.95</b></li>
+        <li><span>Chicken Palau</span><b>R134.95</b></li>
+        <li><span>Lamb Palau</span><b>R173.95</b></li>
+        <li><span>Savoury Rice</span><b>R69.95</b></li>
       </ul>
-      <ul class="menu__list" data-list="sides">
-        <li><span>Garlic Naan</span><b>R35</b></li>
-        <li><span>Butter Roti</span><b>R25</b></li>
-        <li><span>Masala Chips</span><b>R45</b></li>
-        <li><span>Mint Raita</span><b>R30</b></li>
-        <li><span>Mango Lassi</span><b>R55</b></li>
-        <li><span>Falooda</span><b>R69</b></li>
+      <ul class="menu__list" data-list="platters" data-img="img/menu/platters.webp" data-cap="Diner&rsquo;s United &middot; for 10" data-alt="The Diner's United platter for 10: chicken tikka, seekh kebabs, naan, chips, salads, curry, biryani and chow mein">
+        <li><span>The Duet <small>For 2</small></span><b>R401.95</b></li>
+        <li><span>Doo Gana <small>For 2</small></span><b>R440.95</b></li>
+        <li><span>Cozi Jozi <small>For 4</small></span><b>R871.95</b></li>
+        <li><span>Full Family Feast <small>For 4: karahi, butter chicken, family pack, naan</small></span><b>R1,045.95</b></li>
+        <li><span>Ensemble <small>For 4</small></span><b>R1,306.95</b></li>
+        <li><span>Mazaydar <small>For 6</small></span><b>R1,568.95</b></li>
+        <li data-img="img/menu/platters.webp" data-cap="Diner&rsquo;s United &middot; for 10" data-alt="The Diner's United platter for 10: chicken tikka, seekh kebabs, naan, chips, salads, curry, biryani and chow mein"><span>Diner&rsquo;s United <small>For 10</small></span><b>R2,264.95</b></li>
       </ul>
+      <ul class="menu__list" data-list="street" data-img="img/menu/bunny.webp" data-cap="Bunny Chow" data-alt="A bunny chow: a hollowed loaf filled with curry, with the bread plug and a carrot salad on a yellow plate">
+        <li><span>Chicken Bunny Chow <small>Quarter</small></span><b>R124.95</b></li>
+        <li><span>Mutton Bunny Chow <small>Quarter</small></span><b>R156.95</b></li>
+        <li data-img="img/menu/burger.webp" data-cap="Diners Special Burger" data-alt="The Diners Special burger: stacked patties, cheese, polony and a fried egg with a runny yolk"><span>Diners Special Burger <small>Triple pattie, cheese, double polony, egg</small></span><b>R146.95</b></li>
+        <li><span>Jive Burger <small>Cheese, polony, steak, pattie, chips, salad</small></span><b>R130.95</b></li>
+        <li><span>Chicken Tikka Burger</span><b>R116.95</b></li>
+        <li><span>Razzle Dazzle <small>Steak, chips, polony, salad &amp; sauce</small></span><b>R136.95</b></li>
+        <li><span>Tandoori Chicken Wrap <small>Roti or naan, with chips</small></span><b>R139.95</b></li>
+        <li><span>Masala Bhai Wings</span><b>R140.95</b></li>
+        <li><span>Cheesy Chips <small>Regular</small></span><b>R49.95</b></li>
+      </ul>
+      <ul class="menu__list" data-list="asian" data-img="img/menu/chow-mein.webp" data-cap="Chicken Chow Mein" data-alt="Chicken chow mein with peppers in a black skillet on a MY Diners wooden board">
+        <li data-img="img/menu/chow-mein.webp" data-cap="Chicken Chow Mein" data-alt="Chicken chow mein with peppers in a black skillet on a MY Diners wooden board"><span>Chicken Chow Mein</span><b>R175.95</b></li>
+        <li><span>Prawn Chow Mein</span><b>R244.95</b></li>
+        <li data-img="img/menu/manchurian.webp" data-cap="Chicken Manchurian" data-alt="A bowl of chicken Manchurian in a red hot and sour sauce, topped with fresh coriander"><span>Chicken Manchurian <small>Hot &amp; sour</small></span><b>R175.95</b></li>
+        <li><span>Chicken Fried Rice</span><b>R175.95</b></li>
+        <li><span>Chicken Chilli Dry <small>With rice</small></span><b>R184.95</b></li>
+        <li><span>Garlic Chicken</span><b>R195.95</b></li>
+      </ul>
+      <ul class="menu__list" data-list="breakfast" data-img="img/menu/brekkie.webp" data-cap="Full House Brekkie" data-alt="The Full House Brekkie on a board: two fried eggs, a vienna, a sausage, a pattie, garlic polony, avo, toast and chips">
+        <li><span>Pakistani Special <small>Masala omelette, mince fry, paratha</small></span><b>R146.95</b></li>
+        <li data-img="img/menu/brekkie.webp" data-cap="Full House Brekkie" data-alt="The Full House Brekkie on a board: two fried eggs, a vienna, a sausage, a pattie, garlic polony, avo, toast and chips"><span>Full House Brekkie</span><b>R87.95</b></li>
+        <li><span>On the Go <small>Egg, mushroom, cheese, avo on toast</small></span><b>R41.95</b></li>
+        <li><span>Karak Chai</span><b>R51.95</b></li>
+        <li><span>Saffron Karak Tea</span><b>R51.95</b></li>
+      </ul>
+      <ul class="menu__list" data-list="drinks" data-img="img/menu/drinks.webp" data-cap="Shakes &amp; mocktails" data-alt="Three loaded milkshakes on pedestals, with a blue mocktail in a mason jar and a layered red one">
+        <li><span>Bombay Crush <small>Rose syrup &amp; basil seeds</small></span><b>R87.95</b></li>
+        <li><span>Pakistani Crush</span><b>R105.95</b></li>
+        <li><span>Cloud Nine <small>Raspberry, coconut, boba, sparkler</small></span><b>R104.95</b></li>
+        <li><span>Mango Lassi</span><b>R87.95</b></li>
+        <li><span>Oreo Shake</span><b>R99.95</b></li>
+        <li><span>Strawberry Shake</span><b>R69.95</b></li>
+        <li><span>Tiramisu</span><b>R130.95</b></li>
+        <li><span>Kheer</span><b>R81.95</b></li>
+      </ul>
+      <!-- filled by the search box in main.js -->
+      <ul class="menu__list" data-list="search" id="menuResults" aria-live="polite"></ul>
     </div>
 
     <figure class="menu__card" id="menuCard">
-      <img src="assets/platter.webp" alt="" loading="lazy">
+      <img class="is-shown" src="img/menu/grills.webp" alt="Two plates off the open fire: chicken tikka with chips, salad and naan, and grilled meat with onions, tomato and sauce" loading="lazy" decoding="async" width="1000" height="1000">
+      <img alt="" aria-hidden="true" decoding="async" width="1000" height="1000">
+      <figcaption class="menu__cap" id="menuCap">Chicken tikka &amp; grills</figcaption>
       <svg class="menu__sticker" viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="stickerPath" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
         <circle cx="60" cy="60" r="58"/>
@@ -234,13 +428,22 @@ Bhai</p>
       </svg>
     </figure>
   </div>
+
+  <div class="menu__foot">
+    <p class="menu__note">These are the favourites. There&rsquo;s plenty more: soups, parathas, steak sizzlers, seafood, veg, kiddies meals and mocktails. Meals take 20&ndash;30 minutes to prepare, and prices may change without notice.</p>
+    <div class="menu__acts">
+      <a class="btn btn--solid" href="#visit" data-book>Book a Table <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn--line" href="https://drive.google.com/file/d/1cE6JYrQPUWI5tcXxiWu3k_nsPAku5i2G/view" target="_blank" rel="noopener">Full menu &middot; Rosebank</a>
+      <a class="btn btn--line" href="https://drive.google.com/file/d/1rbMtBsPlqCSmPMzI9p0IdKlUvHm2cspl/view" target="_blank" rel="noopener">Full menu &middot; Claremont</a>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================================
      THE SPIRAL — a line of type running along a band laid over
      the marble tabletop (table.png)
      ============================================================ -->
-<section class="panel snake" aria-label="Flavour first. The best nights start at our table.">
+<section class="panel snake" aria-label="Relax. Eat. Connect. The best nights start at our table.">
   <picture>
     <source media="(max-width: 820px)" srcset="assets/spiral-table-sm.webp">
     <img class="snake__bg" src="assets/spiral-table.webp" alt="" loading="lazy">
@@ -250,61 +453,93 @@ Bhai</p>
          along it with a positive offset in every browser -->
     <path id="snakePath" class="snake__band"
       d="M -1600 470 H 330 A 90 90 0 0 0 330 290 H 160 A 90 90 0 0 1 160 110 H 560 A 110 110 0 0 1 670 220 V 400 A 100 100 0 0 0 870 400 V 190 A 100 100 0 0 1 1070 190 V 400 A 100 100 0 0 0 1270 400 V 250 A 100 100 0 0 1 1470 250 V 700"/>
-    <text class="snake__text" dy="13"><textPath id="snakeText" href="#snakePath">FLAVOUR FIRST. THE BEST NIGHTS START AT OUR TABLE. &#8195;</textPath></text>
+    <text class="snake__text" dy="13"><textPath id="snakeText" href="#snakePath">RELAX. EAT. CONNECT. THE BEST NIGHTS START AT OUR TABLE. &#8195;</textPath></text>
   </svg>
 </section>
 
 <!-- ============================================================
-     REVIEWS — after reviews.png. Three layers in one frame: the
-     photo (reviews-person.png), the word, and Masala Bhai cut out
-     of that same photo laid exactly over it, so the word sits
-     behind his head. The star cards travel over all three.
-     PLACEHOLDER: these quotes are sample copy, not real reviews.
-     Swap in real guest reviews (e.g. from Google) before launch.
+     REVIEWS — the owner holds the word up, in his own restaurant.
+     Four depths, back to front, each moving at its own rate as you
+     scroll in, so the room reads as a real space behind him:
+       room   the client's 8000px shoot of the Rosebank room
+              (Interior-1), so the background is as sharp as he is.
+              The aisle's vanishing point sits behind his chin, the
+              blossom tree above his hands
+       word   REVIEWS, held up over his head and tilted back, the way
+              a sign held overhead looks from below. It swings up into
+              his hands as the section arrives
+       him    the footer's arms-up cut-out (MY Diners' own reel
+              DdquMRyOLLl @116.1s) at the reel's full resolution
+       cards  the quotes, on top
+     Was: Interior-3 zoomed in, and the reel still on phones;
+     backup-pre-reviews-perspective-2026-12-04/.
+     These are real, public things people have posted about MY
+     Diners on Instagram (Nov 2025 to Nov 2026), not invented
+     reviews. Before launch: ask the posters if their words can be
+     used (and credit their handles), or swap in Google reviews.
      ============================================================ -->
 <section class="panel reviews" id="reviews">
   <div class="reviews__pin">
-    <div class="reviews__frame" id="revFrame">
-      <img class="reviews__photo" src="assets/reviews-bg.webp" alt="Masala Bhai biting into a chicken tikka skewer in the restaurant" loading="lazy">
-      <h2 class="reviews__word" id="revWord">Reviews</h2>
-      <img class="reviews__person" src="assets/reviews-person.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="reviews__stage" id="revStage">
+      <picture class="reviews__room" id="revRoom">
+        <source media="(max-aspect-ratio: 4/5)" srcset="img/rev-room-tall.webp">
+        <source media="(max-width: 1100px)" srcset="img/rev-room-md.webp">
+        <img src="img/rev-room.webp" alt="" loading="lazy">
+      </picture>
+      <div class="reviews__him" id="revHim">
+        <h2 class="reviews__word" id="revWord">Reviews</h2>
+        <img class="reviews__owner" src="img/rev-owner.webp" alt="The owner of MY Diners in a pink hoodie, arms up, holding the word Reviews over his head in the restaurant" loading="lazy">
+        <!-- a few comments slipping out of his fingers and drifting
+             down, outward, clear of his face. Snippets of the real
+             quotes on the cards below. Decorative, so hidden from
+             screen readers; CSS loops them while the section is on
+             screen (main.js toggles .is-live). One 6s loop for all, starts
+             spaced so no two leave the same hand together -->
+        <div class="reviews__drops" aria-hidden="true">
+          <span class="drop drop--l" style="--d:0s;--t:6s;--dx:-9cqw;--r:-22deg"><span>&ldquo;9.95/10&rdquo;</span></span>
+          <span class="drop drop--r" style="--d:-1s;--t:6s;--dx:13cqw;--r:18deg"><span>&ldquo;Best in Joburg&rdquo;</span></span>
+          <span class="drop drop--l" style="--d:-2s;--t:6s;--dx:-13cqw;--r:14deg"><span>&ldquo;Hands down&rdquo;</span></span>
+          <span class="drop drop--r" style="--d:-4s;--t:6s;--dx:11cqw;--r:-16deg"><span>&ldquo;Evening therapy&rdquo;</span></span>
+          <span class="drop drop--l" style="--d:-4s;--t:6s;--dx:-6cqw;--r:24deg"><span>&#10084;</span></span>
+        </div>
+      </div>
     </div>
-    <p class="label label--center reviews__label"><i></i>What our tables say</p>
+    <p class="label label--center reviews__label"><i></i>What people are posting</p>
     <div class="reviews__cards">
       <article class="review" data-speed="1.2" data-tilt="-4">
-        <header><span class="review__av">T</span><span class="review__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></header>
-        <p>&ldquo;Came for the tikka board, stayed three hours. The naan alone is worth the drive.&rdquo;</p>
-        <h3>Thandi M.</h3>
+        <header><span class="review__av" aria-hidden="true">&ldquo;</span><span class="review__src">On Instagram</span></header>
+        <p>&ldquo;One of the best chicken tikka spots yet, right in the heart of Rosebank.&rdquo;</p>
+        <h3>Food reel &middot; Rosebank</h3>
         <i class="review__spark" aria-hidden="true"></i>
       </article>
       <article class="review" data-speed="0.8" data-tilt="3">
-        <header><span class="review__av">Y</span><span class="review__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></header>
-        <p>&ldquo;Proper biryani, the kind my gran would approve of. Highest compliment I&rsquo;ve got.&rdquo;</p>
-        <h3>Yusuf K.</h3>
+        <header><span class="review__av" aria-hidden="true">&ldquo;</span><span class="review__src">On Instagram</span></header>
+        <p>&ldquo;Best food in Johannesburg, hands down. 9.95/10.&rdquo;</p>
+        <h3>Food reel &middot; Rosebank</h3>
         <i class="review__spark" aria-hidden="true"></i>
       </article>
       <article class="review" data-speed="1.0" data-tilt="5">
-        <header><span class="review__av">L</span><span class="review__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></header>
-        <p>&ldquo;Our family&rsquo;s new Friday spot. The kids love the chips, we love everything else.&rdquo;</p>
-        <h3>Lerato D.</h3>
+        <header><span class="review__av" aria-hidden="true">&ldquo;</span><span class="review__src">On Instagram</span></header>
+        <p>&ldquo;Some places serve a meal and others serve up an entire experience!&rdquo;</p>
+        <h3>Food blogger &middot; Claremont</h3>
         <i class="review__spark" aria-hidden="true"></i>
       </article>
       <article class="review" data-speed="1.3" data-tilt="-3">
-        <header><span class="review__av">A</span><span class="review__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></header>
-        <p>&ldquo;Late-night cravings, sorted. The lamb chops are unreal and the vibe is always warm.&rdquo;</p>
-        <h3>Amir S.</h3>
+        <header><span class="review__av" aria-hidden="true">&ldquo;</span><span class="review__src">On Instagram</span></header>
+        <p>&ldquo;Our farewell dinner was an incredible culinary experience!&rdquo;</p>
+        <h3>Farewell dinner &middot; Rosebank</h3>
         <i class="review__spark" aria-hidden="true"></i>
       </article>
       <article class="review" data-speed="0.9" data-tilt="-5">
-        <header><span class="review__av">C</span><span class="review__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></header>
-        <p>&ldquo;Booked for a birthday, left with a new favourite restaurant.&rdquo;</p>
-        <h3>Chloe V.</h3>
+        <header><span class="review__av" aria-hidden="true">&ldquo;</span><span class="review__src">On Instagram</span></header>
+        <p>&ldquo;Excellent value for top quality food.&rdquo;</p>
+        <h3>Travel creator</h3>
         <i class="review__spark" aria-hidden="true"></i>
       </article>
       <article class="review" data-speed="1.15" data-tilt="4">
-        <header><span class="review__av">S</span><span class="review__stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></header>
-        <p>&ldquo;Masala Bhai does not play about flavour. Every plate comes out loaded.&rdquo;</p>
-        <h3>Sipho N.</h3>
+        <header><span class="review__av" aria-hidden="true">&ldquo;</span><span class="review__src">On Instagram</span></header>
+        <p>&ldquo;My kind of evening therapy: food from My Diners on Main.&rdquo;</p>
+        <h3>Regular &middot; Claremont</h3>
         <i class="review__spark" aria-hidden="true"></i>
       </article>
     </div>
@@ -317,26 +552,33 @@ Bhai</p>
 <section class="panel occasions" id="occasions">
   <p class="label label--center"><i></i>Around our tables</p>
   <h2 class="statement" data-fill>Birthdays, family feasts, late-night cravings. Whatever the reason, we&rsquo;ll set the table.</h2>
+  <div class="occasions__acts">
+    <a class="btn btn--solid" href="#visit" data-book>Book a Table <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn btn--line" href="#menu" data-menu-tab="platters">See the family platters</a>
+  </div>
 
+  <!-- the clips are real moments from MY Diners' own Instagram reels (silent loops, 640x480 H.264,
+       with a VP9 WebM after it for browsers without H.264, such as VS Code's preview);
+       js/main.js plays only the ones on screen. Late-night and catch-up keep the original phone photos. -->
   <div class="rail" id="rail">
     <div class="rail__track">
       <article class="occ">
         <p class="occ__tag">Occasion</p>
-        <div class="occ__img"><img src="assets/tables-feast.webp" alt="" loading="lazy"></div>
+        <div class="occ__img"><video muted loop playsinline preload="none" disablepictureinpicture poster="img/occ-feast-poster.webp" aria-hidden="true"><source src="img/occ-feast.mp4" type="video/mp4"><source src="img/occ-feast.webm" type="video/webm"></video></div>
         <h3>Family Feasts</h3>
         <p>Push the tables together. Platters in the middle, everyone reaching.</p>
       </article>
       <article class="occ">
         <p class="occ__tag">Occasion</p>
-        <div class="occ__img"><img src="assets/tables-birthday.webp" alt="" loading="lazy"></div>
-        <h3>Birthday Dinners</h3>
-        <p>Tell us when you book, and we&rsquo;ll make a thing of it.</p>
+        <div class="occ__img"><video muted loop playsinline preload="none" disablepictureinpicture poster="img/occ-celebrate-poster.webp" aria-hidden="true"><source src="img/occ-celebrate.mp4" type="video/mp4"><source src="img/occ-celebrate.webm" type="video/webm"></video></div>
+        <h3>Celebrations</h3>
+        <p>Birthdays, weddings, big news. Tell us when you book, and we&rsquo;ll make a thing of it.</p>
       </article>
       <article class="occ">
         <p class="occ__tag">Occasion</p>
         <div class="occ__img"><img src="assets/tables-late.webp" alt="" loading="lazy"></div>
         <h3>Late-Night Cravings</h3>
-        <p>When only a biryani will do.</p>
+        <p>When only chicken, naan and chips will do.</p>
       </article>
       <article class="occ">
         <p class="occ__tag">Occasion</p>
@@ -346,31 +588,87 @@ Bhai</p>
       </article>
       <article class="occ">
         <p class="occ__tag">Occasion</p>
-        <div class="occ__img occ__img--food"><img src="assets/food-top.webp" alt="" loading="lazy"></div>
+        <div class="occ__img"><video muted loop playsinline preload="none" disablepictureinpicture poster="img/occ-takeaway-poster.webp" aria-hidden="true"><source src="img/occ-takeaway.mp4" type="video/mp4"><source src="img/occ-takeaway.webm" type="video/webm"></video></div>
         <h3>Takeaway</h3>
-        <p>Every dish on the menu travels. Take the table home.</p>
+        <p>Call or WhatsApp your branch ahead and take the table home.</p>
       </article>
       <article class="occ">
         <p class="occ__tag">Occasion</p>
-        <div class="occ__img"><img src="assets/tables-room.webp" alt="" loading="lazy"></div>
+        <div class="occ__img"><video muted loop playsinline preload="none" disablepictureinpicture poster="img/occ-group-poster.webp" aria-hidden="true"><source src="img/occ-group.mp4" type="video/mp4"><source src="img/occ-group.webm" type="video/webm"></video></div>
         <h3>Group Bookings</h3>
-        <p>Teams, clubs, the whole cousins group chat. Bring them all.</p>
+        <p>Teams, clubs, the whole cousins group chat. Our platters feed up to ten.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ============================================================
-     VISIT — a route drawn between the two tables
-     PLACEHOLDER: add street addresses and a real booking link.
+     VISIT — a route drawn between the two tables, and everything
+     you need for each one: address, call, WhatsApp, directions,
+     the full menu, and a way to review it on Google.
+     TODO with the client: trading hours for each branch, and the
+     Google "write a review" links (need each listing's Place ID:
+     https://search.google.com/local/writereview?placeid=...).
      ============================================================ -->
 <section class="panel visit" id="visit">
   <div class="visit__copy">
     <p class="label"><i></i>Find us</p>
     <h2 class="visit__line">Rosebank heat, Cape Town soul,</h2>
     <p class="visit__line visit__line--track" data-track>Flavour first, every time.</p>
-    <p class="visit__sub">Two tables, one kitchen attitude. Walk in, or book ahead for the weekend.</p>
-    <!-- <a class="btn btn--solid" href="#visit">Book a Table <span aria-hidden="true">&rarr;</span></a> -->
+    <p class="visit__sub">Rosebank in Joburg, and Claremont in Cape Town. One kitchen attitude at every table. Walk in, or book ahead for the weekend.</p>
+
+    <div class="branches">
+      <article class="branch" style="--tilt:-1.4deg">
+        <p class="branch__head" aria-hidden="true"><span>Guest check</span><span>No.&nbsp;01 &middot; JHB</span></p>
+        <p class="branch__halal"><span>SANHA</span><b>Halal</b><span>certified</span></p>
+        <p class="branch__tag">Johannesburg</p>
+        <h3 class="branch__name">MY Diners Rosebank</h3>
+        <p class="branch__addr">Shop FF27, The Zone @ Rosebank,<br>Oxford Road, Rosebank</p>
+        <div class="branch__stub">
+        <div class="branch__acts">
+          <a class="chip chip--solid" href="#visit" data-book data-branch="rosebank">Book</a>
+          <a class="chip" href="tel:+27102039572">Call 010 203 9572</a>
+          <a class="chip" href="https://wa.me/27797222048" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="branch__links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Rosebank+The+Zone+Oxford+Road+Rosebank" target="_blank" rel="noopener">Directions</a>
+          <a href="https://drive.google.com/file/d/1cE6JYrQPUWI5tcXxiWu3k_nsPAku5i2G/view" target="_blank" rel="noopener">Full menu</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Rosebank+The+Zone+Oxford+Road+Rosebank" target="_blank" rel="noopener">Review us on Google</a>
+          <a href="https://www.instagram.com/my_diners_rosebank/" target="_blank" rel="noopener">@my_diners_rosebank</a>
+        </p>
+        </div>
+      </article>
+      <!-- hours: Hungry for Halaal listing, updated 16 Oct 2026.
+           Days: 0 = Sunday. "24:00" = midnight. Check against the
+           Google listing ("MY Diners on Main (Halal)") before launch. -->
+      <article class="branch" style="--tilt:1.1deg" data-hours='{"0":["09:30","23:30"],"1":["09:30","22:30"],"2":["09:30","22:30"],"3":["09:30","22:30"],"4":["09:30","22:30"],"5":["09:30","23:30"],"6":["09:30","24:00"]}'>
+        <p class="branch__head" aria-hidden="true"><span>Guest check</span><span>No.&nbsp;02 &middot; CPT</span></p>
+        <p class="branch__halal"><span>100%</span><b>Halal</b><span>kitchen</span></p>
+        <p class="branch__tag">Cape Town</p>
+        <h3 class="branch__name">MY Diners on Main</h3>
+        <p class="branch__addr">First Floor, 91 Main Road,<br>Claremont</p>
+        <p class="branch__open" aria-live="polite"></p>
+        <dl class="branch__hours">
+          <div><dt>Mon&ndash;Thu</dt><dd>09:30&ndash;22:30</dd></div>
+          <div><dt>Fri &amp; Sun</dt><dd>09:30&ndash;23:30</dd></div>
+          <div><dt>Sat</dt><dd>09:30&ndash;midnight</dd></div>
+        </dl>
+        <p class="branch__how">Level 1 of 91 on Main (the Rush Trampolines building). Park in the building&rsquo;s car park and walk straight in from the parking level.</p>
+        <div class="branch__stub">
+        <div class="branch__acts">
+          <a class="chip chip--solid" href="#visit" data-book data-branch="claremont">Book</a>
+          <a class="chip" href="tel:+27824902929">Call 082 490 2929</a>
+          <a class="chip" href="https://wa.me/27825675940" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="branch__links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+on+Main+91+Main+Road+Claremont+Cape+Town" target="_blank" rel="noopener">Directions</a>
+          <a href="https://drive.google.com/file/d/1rbMtBsPlqCSmPMzI9p0IdKlUvHm2cspl/view" target="_blank" rel="noopener">Full menu</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+on+Main+91+Main+Road+Claremont+Cape+Town" target="_blank" rel="noopener">Review us on Google</a>
+          <a href="https://www.instagram.com/my_diners_cape_town/" target="_blank" rel="noopener">@my_diners_cape_town</a>
+        </p>
+        </div>
+      </article>
+    </div>
   </div>
 
   <div class="map" id="map">
@@ -382,16 +680,16 @@ Bhai</p>
       <span class="pin__dot"></span>
       <div class="pin__card">
         <p class="pin__city">Rosebank</p>
-        <p class="pin__area">Johannesburg, Gauteng</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Rosebank" target="_blank" rel="noopener">open in maps &rarr;</a>
+        <p class="pin__area">The Zone @ Rosebank, Johannesburg</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Rosebank+The+Zone+Oxford+Road+Rosebank" target="_blank" rel="noopener">directions &rarr;</a>
       </div>
     </div>
     <div class="pin pin--cpt" id="pinCpt">
       <span class="pin__dot"></span>
       <div class="pin__card">
-        <p class="pin__city">Cape Town</p>
-        <p class="pin__area">Western Cape</p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Cape+Town" target="_blank" rel="noopener">open in maps &rarr;</a>
+        <p class="pin__city">Claremont</p>
+        <p class="pin__area">MY Diners on Main, Cape Town</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+on+Main+91+Main+Road+Claremont+Cape+Town" target="_blank" rel="noopener">directions &rarr;</a>
       </div>
     </div>
   </div>
@@ -399,8 +697,8 @@ Bhai</p>
 
 <!-- ============================================================
      FAQ — on pink
-     PLACEHOLDER: check every answer against how the restaurants
-     actually run before launch.
+     Answers come from their menu and Instagram. Confirm the
+     takeaway answer with each branch before launch.
      ============================================================ -->
 <section class="panel panel--pink faq" id="faq">
   <p class="label label--center"><i></i>FAQs</p>
@@ -408,20 +706,32 @@ Bhai</p>
 
   <div class="faq__list">
     <details class="qa">
+      <summary>Is it halal?<i></i></summary>
+      <div class="qa__a"><p>Yes, 100%. The whole menu at both branches is halal, and MY Diners Rosebank is SANHA-certified.</p></div>
+    </details>
+    <details class="qa">
       <summary>Do I need to book?<i></i></summary>
-      <div class="qa__a"><p>Walk-ins are welcome, but weekend nights fill up fast. Booking ahead keeps your table.</p></div>
+      <div class="qa__a"><p>Walk-ins are welcome, but weekend nights fill up fast. Book on WhatsApp in under a minute and the branch will confirm your table.</p></div>
     </details>
     <details class="qa">
       <summary>Can you take a big group?<i></i></summary>
-      <div class="qa__a"><p>Yes. Tell us how many are coming and we&rsquo;ll put the tables together.</p></div>
+      <div class="qa__a"><p>Yes. Our family platters feed from two to ten people. Pick 7&ndash;10 or 10+ when you book and we&rsquo;ll put the tables together.</p></div>
+    </details>
+    <details class="qa">
+      <summary>Where do I park in Claremont?<i></i></summary>
+      <div class="qa__a"><p>MY Diners on Main is on Level 1 of 91 on Main, the Rush Trampolines building. Drive into the building&rsquo;s car park, and the entrance is straight off the parking level.</p></div>
+    </details>
+    <details class="qa">
+      <summary>How long does the food take?<i></i></summary>
+      <div class="qa__a"><p>Everything is made to order, so meals take an average of 20&ndash;30 minutes. Good time to order a Bombay Crush.</p></div>
     </details>
     <details class="qa">
       <summary>Can I get it as takeaway?<i></i></summary>
-      <div class="qa__a"><p>Everything on the menu travels. Order at the counter or call ahead.</p></div>
+      <div class="qa__a"><p>Yes. Call or WhatsApp your branch ahead and it&rsquo;ll be ready when you get there.</p></div>
     </details>
     <details class="qa">
       <summary>Is there anything for vegetarians?<i></i></summary>
-      <div class="qa__a"><p>Plenty: paneer makhani, dhal tadka, veg biryani and all the sides.</p></div>
+      <div class="qa__a"><p>Plenty: paneer tikka, paneer makhani, mushroom karahi, dhall fry, chana masala, veg biryani, veg chow mein and veg bunny chow.</p></div>
     </details>
     <details class="qa">
       <summary>Do you do birthdays?<i></i></summary>
@@ -438,58 +748,169 @@ Bhai</p>
 
 <!-- ============================================================
      FOOTER
-     PLACEHOLDER: point the social links at the real accounts.
      ============================================================ -->
 <footer class="foot" id="contact">
   <div class="slats" aria-hidden="true"></div>
 
   <div class="foot__cta">
     <p class="label"><i></i>Your table&rsquo;s waiting</p>
-    <a class="foot__book" href="#visit">Book a Table <span aria-hidden="true">&rarr;</span></a>
+    <a class="foot__book" href="#visit" data-book>Book a Table <span aria-hidden="true">&rarr;</span></a>
   </div>
 
   <div class="foot__cols">
     <div class="foot__col">
       <p class="foot__head">Visit</p>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Rosebank" target="_blank" rel="noopener">Rosebank, Johannesburg</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Cape+Town" target="_blank" rel="noopener">Cape Town, Western Cape</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Rosebank+The+Zone+Oxford+Road+Rosebank" target="_blank" rel="noopener">Rosebank, JHB</a>
+      <p class="foot__addr">The Zone @ Rosebank &middot; <a href="tel:+27102039572">010 203 9572</a></p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+on+Main+91+Main+Road+Claremont+Cape+Town" target="_blank" rel="noopener">Claremont, CT</a>
+      <p class="foot__addr">91 Main Road &middot; <a href="tel:+27824902929">082 490 2929</a></p>
       <p class="foot__time">Kitchen time <b id="footClock">--:--</b></p>
     </div>
     <nav class="foot__col" aria-label="Footer">
       <p class="foot__head">Explore</p>
-      <a href="#about">About</a>
-      <a href="#specials">Specials</a>
       <a href="#menu">Menu</a>
-      <a href="#reviews">Reviews</a>
+      <a href="#visit" data-book>Book a table</a>
+      <a href="#visit" data-book data-mode="feedback">Tell us how we did</a>
     </nav>
     <div class="foot__col">
       <p class="foot__head">Say hello</p>
-      <!-- PLACEHOLDER: point these at the real accounts -->
       <div class="foot__social">
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" class="fill"/></svg></a>
-        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg></a>
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14.5 21v-8h2.7l.4-3.2h-3.1V7.9c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.2H8.4V13h2.8v8"/></svg></a>
+        <a href="https://www.instagram.com/my_diners_rosebank/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" class="fill"/></svg>@my_diners_rosebank</a>
+        <a href="https://www.instagram.com/my_diners_cape_town/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" class="fill"/></svg>@my_diners_cape_town</a>
       </div>
-      <p class="foot__small">Tag us in your plates and we&rsquo;ll reshare the best ones.</p>
+      <p class="foot__small">Tag us in your plates and Masala Bhai might reshare the best ones.</p>
     </div>
   </div>
 
-  <!-- the sign-off: Masala Bhai rises from behind the words as you arrive -->
+  <!-- the sign-off: the owner rises from behind the words as you arrive,
+       arms up (cut from MY Diners' own Instagram reel; the old AI figure
+       is still at assets/bhai.webp) -->
   <div class="foot__sign" id="footSign">
-    <img class="foot__bhai" id="footBhai" src="assets/bhai.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="foot__bhai" id="footBhai" src="img/owner-foot.webp" alt="" aria-hidden="true" loading="lazy">
     <p class="foot__word" aria-label="Come hungry">Come Hungry</p>
   </div>
 
   <div class="foot__base">
     <p>&copy; <span id="year">2026</span> MY Diners &middot; Flavour First</p>
-    <p><a href="#">Terms</a> <span>|</span> <a href="#">Privacy Policy</a></p>
+    <p>100% Halal <span>|</span> Home of Masala Bhai</p>
     <a class="foot__top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
   </div>
 </footer>
 
+<!-- ============================================================
+     THE SHEET — book a table, or leave feedback.
+     Each one writes a WhatsApp message to the chosen branch, so it
+     works today with no new software: the restaurant replies to
+     confirm, exactly as it already does on WhatsApp.
+     Opened by anything with [data-book] (data-mode / data-branch
+     pick the tab and branch), or by a link ending in #book or
+     #feedback (for the Instagram bio and the QR codes on the tables).
+     Catering & functions isn't offered yet; it would be a third tab.
+     When a reservation platform is chosen, put its link in
+     BRANCHES[...].bookingUrl in js/main.js and "Book" goes there.
+     ============================================================ -->
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle" data-lenis-prevent>
+  <form class="sheet__form" id="sheetForm">
+    <header class="sheet__head">
+      <p class="label"><i></i><span id="sheetKicker">Your table&rsquo;s waiting</span></p>
+      <h2 class="sheet__title" id="sheetTitle">Book a table</h2>
+      <button class="sheet__x" type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="sheet__modes" role="tablist" aria-label="What would you like to do?">
+      <button type="button" role="tab" data-mode="book" aria-selected="true">Book a table</button>
+      <button type="button" role="tab" data-mode="feedback" aria-selected="false">Feedback</button>
+    </div>
+
+    <div class="sheet__body" id="sheetBody">
+      <fieldset class="field">
+        <legend>Which MY Diners?</legend>
+        <div class="seg">
+          <label><input type="radio" name="branch" value="rosebank" required><span>Rosebank <small>Johannesburg</small></span></label>
+          <label><input type="radio" name="branch" value="claremont" required><span>Claremont <small>Cape Town</small></span></label>
+        </div>
+      </fieldset>
+
+      <!-- book a table -->
+      <div class="sheet__group" data-for="book">
+        <div class="field-row">
+          <label class="field"><span>Date</span><input type="date" name="date" required></label>
+          <label class="field"><span>Time</span><input type="time" name="time" step="900" required></label>
+        </div>
+        <fieldset class="field">
+          <legend>Guests</legend>
+          <div class="seg seg--chips">
+            <label><input type="radio" name="guests" value="1" required><span>1</span></label>
+            <label><input type="radio" name="guests" value="2" required><span>2</span></label>
+            <label><input type="radio" name="guests" value="3" required><span>3</span></label>
+            <label><input type="radio" name="guests" value="4" required><span>4</span></label>
+            <label><input type="radio" name="guests" value="5" required><span>5</span></label>
+            <label><input type="radio" name="guests" value="6" required><span>6</span></label>
+            <label><input type="radio" name="guests" value="7–10" required><span>7&ndash;10</span></label>
+            <label><input type="radio" name="guests" value="10+" required><span>10+</span></label>
+          </div>
+        </fieldset>
+        <label class="field"><span>Occasion</span>
+          <select name="occasion">
+            <option>Just eating</option>
+            <option>Birthday</option>
+            <option>Family get-together</option>
+            <option>Date night</option>
+            <option>Work lunch</option>
+            <option>Something else</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- feedback -->
+      <div class="sheet__group" data-for="feedback" hidden>
+        <fieldset class="field">
+          <legend>Food</legend>
+          <div class="stars">
+            <input type="radio" name="food" value="5" id="f5"><label for="f5" title="5">&#9733;</label>
+            <input type="radio" name="food" value="4" id="f4"><label for="f4" title="4">&#9733;</label>
+            <input type="radio" name="food" value="3" id="f3"><label for="f3" title="3">&#9733;</label>
+            <input type="radio" name="food" value="2" id="f2"><label for="f2" title="2">&#9733;</label>
+            <input type="radio" name="food" value="1" id="f1"><label for="f1" title="1">&#9733;</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Service</legend>
+          <div class="stars">
+            <input type="radio" name="service" value="5" id="s5"><label for="s5" title="5">&#9733;</label>
+            <input type="radio" name="service" value="4" id="s4"><label for="s4" title="4">&#9733;</label>
+            <input type="radio" name="service" value="3" id="s3"><label for="s3" title="3">&#9733;</label>
+            <input type="radio" name="service" value="2" id="s2"><label for="s2" title="2">&#9733;</label>
+            <input type="radio" name="service" value="1" id="s1"><label for="s1" title="1">&#9733;</label>
+          </div>
+        </fieldset>
+        <label class="field"><span>Tell us more</span><textarea name="comment" rows="3" placeholder="What was great, what wasn't?" required></textarea></label>
+        <p class="sheet__aside">Rather say it in public? <a href="#" id="sheetReview" target="_blank" rel="noopener">Review us on Google</a>. Both are always welcome.</p>
+      </div>
+
+      <label class="field"><span id="nameLabel">Your name</span><input type="text" name="name" autocomplete="name" required></label>
+      <label class="field" data-for="book"><span>Anything we should know? <small>(optional)</small></span><textarea name="notes" rows="2" placeholder="High chair, a birthday surprise, dietary needs&hellip;"></textarea></label>
+    </div>
+
+    <footer class="sheet__foot">
+      <button class="sheet__send" type="submit" id="sheetSend">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.6c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.1-.2.3 0 .5.5.8 1.2 1.5 2 2 .2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.4.8-.6.4-1.5.6-2.4.3-1.8-.6-3.7-2.5-4.3-4.3-.3-.9-.1-1.8.3-2.4z" class="fill"/></svg>
+        <span id="sheetSendText">Send on WhatsApp</span>
+      </button>
+      <p class="sheet__small" id="sheetSmall">This opens WhatsApp with your request filled in. Your table is booked once the branch replies to confirm. Nothing is stored on this website.</p>
+    </footer>
+
+    <div class="sheet__done" id="sheetDone" hidden>
+      <p class="sheet__done-big">Check WhatsApp</p>
+      <p>Your message to <b id="doneBranch">the branch</b> is ready. Just hit send. If WhatsApp didn&rsquo;t open, call <a id="doneTel" href="#">the branch</a>.</p>
+      <button class="btn btn--solid" type="button" data-close>Done</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="js/loader.js"></script>
-<script src="js/hero.js"></script>
-<script src="js/ambience.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>

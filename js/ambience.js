@@ -4,12 +4,18 @@
    The still already has sun coming in through a window on the top
    left (its shadows run down to the right). This layer puts that light
    in the air: shafts fanning out from the same corner, slowly
-   breathing, and dust drifting through the room that glints where it
-   crosses a shaft. The pointer stirs the dust. (After daybreaktech.)
+   breathing, dust drifting through the room that glints where it
+   crosses a shaft, and cherry blossom petals tumbling down from the
+   tree. The pointer stirs the dust and the petals. (After daybreaktech.)
 
-   It is its own canvas over the goo (js/hero.js), so it never touches
-   the goo, the headline or the loader. With reduced motion or no WebGL it simply isn't drawn, and
-   it stops whenever the hero is out of sight.
+   It moves with the camera in js/blossom.js (window.__heroCam): as
+   the shot comes down through the tree, the petals and the dust
+   stream up past the lens, the nearest fastest, and once it lands
+   they drift down into the room.
+
+   It is its own canvas between the boughs, so it never touches the
+   room, the headline or the loader. With reduced motion or no WebGL it
+   simply isn't drawn, and it stops whenever the hero is out of sight.
    ===================================================================== */
 (() => {
   const stage  = document.getElementById('top');
@@ -21,6 +27,7 @@
 
   const small = matchMedia('(max-width: 820px)').matches;
   const COUNT = small ? 70 : 140;   // motes
+  const PETALS = small ? 32 : 56;
   const FADE  = 2.5;                // seconds for the light to come up
 
   /* --- the light, shared by both passes ------------------------------
@@ -97,6 +104,49 @@ void main(){
   gl_FragColor = vec4(c * a, a);
 }`;
 
+  /* a petal: a point turned by its spin, squeezed as it tumbles edge
+     on, and cut to the cherry blossom's shape (narrow at the base,
+     round at the tip, with the notch) */
+  const PETAL_V = `
+attribute vec3 aPetal;     // x, y (frame heights), size in css px
+attribute vec3 aTurn;      // spin, tumble (-1..1, the sign is the face), tint
+uniform float uPR, uFade;
+varying vec3 vTurn;
+varying float vLit, vSoft, vFade;
+${LIGHT}
+void main(){
+  vec2 p = aPetal.xy;
+  vFade = uFade;
+  gl_Position = vec4(p.x / uAspect * 2. - 1., p.y * 2. - 1., 0., 1.);
+  gl_PointSize = aPetal.z * uPR;
+  vTurn = aTurn;
+  vLit = shafts(p) * uFade;
+  vSoft = clamp((aPetal.z - 24.) / 16., 0., 1.);   // the big ones are by the lens, out of focus
+}`;
+
+  const PETAL_F = `
+precision mediump float;
+varying vec3 vTurn;
+varying float vLit, vSoft, vFade;
+void main(){
+  vec2 q = gl_PointCoord * 2. - 1.;
+  float c = cos(vTurn.x), s = sin(vTurn.x);
+  q = mat2(c, -s, s, c) * q;
+  float f = .3 + .7 * abs(vTurn.y);
+  float u = q.x / f, v = -q.y;                     // across, and along it: base -1, tip +1
+  float e = mix(.06, .38, vSoft) / f;
+  float w = .66 * sqrt(max(0., 1. - v * v)) * (.45 + .55 * (v + 1.) * .5);
+  float a = 1. - smoothstep(-e, e, abs(u) - w);
+  a *= smoothstep(-e, e, .74 + 1.25 * abs(u) - v);  // the notch
+  vec3 deep = vec3(.93, .5, .52), pale = vec3(1., .87, .86);   // the tree's coral, to its pale tips
+  vec3 col = mix(deep, pale, smoothstep(-.9, .55, v));
+  col = mix(col, vec3(1., .95, .95), vTurn.z * .35);
+  col *= vTurn.y < 0. ? .86 : 1.;                  // the back of it, in its own shade
+  col += vec3(1., .9, .74) * vLit * .55;
+  a *= (.95 - vSoft * .3) * vFade;
+  gl_FragColor = vec4(min(col, 1.) * a, a);
+}`;
+
   const compile = (type, src) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, src); gl.compileShader(s);
@@ -110,11 +160,12 @@ void main(){
     gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
     return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
   };
-  const rays = program(RAYS_V, RAYS_F), dust = program(DUST_V, DUST_F);
-  if (!rays || !dust) return;
+  const rays = program(RAYS_V, RAYS_F), dust = program(DUST_V, DUST_F), petal = program(PETAL_V, PETAL_F);
+  if (!rays || !dust || !petal) return;
   const uni = (p, names) => Object.fromEntries(names.map(n => [n, gl.getUniformLocation(p, n)]));
   const UR = uni(rays, ['uSrc', 'uTime', 'uAspect', 'uFade']);
   const UD = uni(dust, ['uSrc', 'uTime', 'uAspect', 'uFade', 'uPR']);
+  const UP = uni(petal, ['uSrc', 'uTime', 'uAspect', 'uFade', 'uPR']);
 
   /* one triangle that covers the screen */
   const tri = gl.createBuffer();
@@ -142,6 +193,29 @@ void main(){
   gl.bufferData(gl.ARRAY_BUFFER, mote, gl.DYNAMIC_DRAW);
   const aMote = gl.getAttribLocation(dust, 'aMote'), aLook = gl.getAttribLocation(dust, 'aLook');
 
+  /* --- the petals ----------------------------------------------------
+     z is how near: 1 is by the wall, 2 is by the lens. Nearer ones are
+     bigger, fall faster, and pass faster when the camera moves. */
+  const pet = new Float32Array(PETALS * 3), turn = new Float32Array(PETALS * 3);
+  const pz = new Float32Array(PETALS), fall = new Float32Array(PETALS), drift = new Float32Array(PETALS * 2);
+  const spin = new Float32Array(PETALS), tumble = new Float32Array(PETALS * 2), pvel = new Float32Array(PETALS * 2);
+  for (let i = 0; i < PETALS; i++) {
+    const z = 1 + Math.pow(Math.random(), 1.8);
+    pz[i] = z;
+    pet[i * 3 + 1] = Math.random();
+    pet[i * 3 + 2] = (10 + Math.random() * 9) * z * (small ? .85 : 1);
+    fall[i] = (.05 + Math.random() * .04) * (.6 + .4 * z);
+    drift[i * 2] = .025 + Math.random() * .05;          // how wide it sways
+    drift[i * 2 + 1] = Math.random() * 6.283;
+    spin[i] = (Math.random() - .5) * 2.4;
+    tumble[i * 2] = 1.6 + Math.random() * 2.2;          // how fast it turns over
+    tumble[i * 2 + 1] = Math.random() * 6.283;
+    turn[i * 3] = Math.random() * 6.283;
+    turn[i * 3 + 2] = Math.random();
+  }
+  const bPet = gl.createBuffer(), bTurn = gl.createBuffer();
+  const aPetal = gl.getAttribLocation(petal, 'aPetal'), aTurn = gl.getAttribLocation(petal, 'aTurn');
+
   /* --- the pointer stirs them --------------------------------------- */
   let mx = -9, my = -9, mvx = 0, mvy = 0, sx = 0, sy = 0;
   function point(cx, cy) {
@@ -155,7 +229,7 @@ void main(){
   stage.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) point(t.clientX, t.clientY); }, { passive: true });
   stage.addEventListener('pointerleave', () => { mx = my = -9; });
 
-  function step(t, dt) {
+  function step(t, dt, camV) {
     const R = .14;
     for (let i = 0; i < COUNT; i++) {
       const j = i * 3, k = i * 2;
@@ -170,13 +244,36 @@ void main(){
       const damp = Math.pow(.2, dt);
       vel[k] *= damp; vel[k + 1] *= damp;
       x += vel[k] + Math.sin(t * .3 + phase[i]) * .006 * dt;
-      y += vel[k + 1] + rise[i] * dt;
+      y += vel[k + 1] + (rise[i] + camV) * dt;
       /* wrap round the frame, with a margin so they don't pop */
       if (y > 1.05) { y -= 1.1; x = Math.random() * aspect; }
       if (y < -.05) y += 1.1;
       if (x > aspect + .05) x -= aspect + .1;
       if (x < -.05) x += aspect + .1;
       mote[j] = x; mote[j + 1] = y;
+    }
+
+    for (let i = 0; i < PETALS; i++) {
+      const j = i * 3, k = i * 2, z = pz[i];
+      let x = pet[j], y = pet[j + 1];
+      const dx = x - mx, dy = y - my, d = Math.hypot(dx, dy);
+      if (d < R * 1.2) {
+        const f = (1 - d / (R * 1.2)) * .6;
+        pvel[k]     += (dx / (d + 1e-4) * .3 * dt + mvx * .45) * f;
+        pvel[k + 1] += (dy / (d + 1e-4) * .3 * dt + mvy * .45) * f;
+      }
+      const damp = Math.pow(.25, dt);
+      pvel[k] *= damp; pvel[k + 1] *= damp;
+      /* sways on the air as it falls, a little toward the light's run */
+      x += pvel[k] + (Math.sin(t * .9 + drift[k + 1]) * drift[k] + .012) * dt;
+      y += pvel[k + 1] + (camV * z - fall[i] * (1 + .35 * Math.sin(t * 1.3 + drift[k + 1]))) * dt;
+      if (y < -.08) { y += 1.16; x = Math.random() * aspect; }
+      if (y > 1.08) { y -= 1.16; x = Math.random() * aspect; }
+      if (x > aspect + .06) x -= aspect + .12;
+      if (x < -.06) x += aspect + .12;
+      pet[j] = x; pet[j + 1] = y;
+      turn[j] = (turn[j] + spin[i] * dt) % 6.2832;
+      turn[j + 1] = Math.cos(t * tumble[k] + tumble[k + 1]);
     }
     mvx = mvy = 0;
   }
@@ -195,6 +292,7 @@ void main(){
   resize();
   new ResizeObserver(resize).observe(stage);
   for (let i = 0; i < COUNT; i++) mote[i * 3] = Math.random() * aspect;
+  for (let i = 0; i < PETALS; i++) pet[i * 3] = Math.random() * aspect;
 
   /* the hero is pinned while About slides over it, so "in view" means
      the stage is on screen and About hasn't covered it yet */
@@ -215,12 +313,17 @@ void main(){
     if (!visible()) { last = 0; return; }
     const dt = last ? Math.min(.05, (now - last) / 1000) : .016;
     last = now; clock += dt;
-    step(clock, dt);
+    /* the camera (js/blossom.js): its speed only counts while fresh */
+    const cam = window.__heroCam;
+    const camV = cam && now - cam.t < 120 ? cam.v : 0;
+    step(clock, dt, camV);
 
-    /* the light leans a touch with the pointer, like looking round */
+    /* the light leans a touch with the pointer, like looking round, and
+       the window it comes through is lower in frame while the camera
+       is still looking up */
     const tx = mx > -9 ? (mx / aspect - .5) * .08 : 0, ty = mx > -9 ? (my - .5) * .04 : 0;
     sx += (tx - sx) * Math.min(1, dt * 2); sy += (ty - sy) * Math.min(1, dt * 2);
-    const src = [-.08 * aspect + sx, 1.45 + sy];
+    const src = [-.08 * aspect + sx, 1.45 + sy - .55 * (cam ? cam.y : 0)];
     const fade = Math.min(1, clock / FADE);
 
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -249,6 +352,21 @@ void main(){
     gl.drawArrays(gl.POINTS, 0, COUNT);
     gl.disableVertexAttribArray(aMote);
     gl.disableVertexAttribArray(aLook);
+
+    gl.useProgram(petal);
+    gl.uniform2fv(UP.uSrc, src); gl.uniform1f(UP.uTime, clock);
+    gl.uniform1f(UP.uAspect, aspect); gl.uniform1f(UP.uFade, Math.min(1, clock / 1.2)); gl.uniform1f(UP.uPR, pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bPet);
+    gl.bufferData(gl.ARRAY_BUFFER, pet, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aPetal);
+    gl.vertexAttribPointer(aPetal, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bTurn);
+    gl.bufferData(gl.ARRAY_BUFFER, turn, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(aTurn);
+    gl.vertexAttribPointer(aTurn, 3, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, PETALS);
+    gl.disableVertexAttribArray(aPetal);
+    gl.disableVertexAttribArray(aTurn);
 
     raf = requestAnimationFrame(frame);
   }

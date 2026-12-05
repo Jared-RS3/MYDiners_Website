@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "rm -rf dist && mkdir dist && cp -R index.html css js img assets dist/",
     "preview": "vite preview"
   },
   "devDependencies": {

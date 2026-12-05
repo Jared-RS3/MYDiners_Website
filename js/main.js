@@ -1,8 +1,9 @@
 /* =====================================================================
    MY Diners — page behaviour
    ---------------------------------------------------------------------
-   The loader lives in loader.js and the hero's goo in hero.js;
-   nothing here touches either.
+   The loader lives in loader.js (it also opens the hero); nothing
+   here touches it.
+   (hero.js, the old Masala Bhai goo, is no longer loaded.)
    Below it:
 
      about      the paragraph assembles letter by letter as you scroll:
@@ -12,8 +13,9 @@
      specials   a 3D carousel. The dish in front leans toward the
                 pointer; the others wait, small and faint, at the edges
      spiral     a line of type running along a band over the marble
-     reviews    the word and Masala Bhai hold still; star cards pop in
-                one by one and stick in their slots around him
+     reviews    the room, the word and the owner arrive at three
+                different speeds, the word swings up into his hands;
+                quote cards pop in one by one and stick around him
      occasions  the statement fills in word by word
      visit      the route between the two tables draws itself
    ===================================================================== */
@@ -47,6 +49,22 @@
       c === ' ' ? '<span class="fl fl--gap" aria-hidden="true"></span>' : `<span class="fl" aria-hidden="true"><span>${c}</span></span>`).join('');
   }
 
+  /* hero: a few petals off the blossom tree. They start over its
+     canopy (where it falls in each crop of the photo) and drift down
+     and a little left, each on its own clock, already mid-fall */
+  const petals = $('#petals');
+  if (petals && !reduced) {
+    const upright = matchMedia('(max-aspect-ratio: 1/1)').matches;
+    const [x0, x1, y0, y1, n] = upright ? [44, 74, 30, 52, 7] : [55, 74, 6, 38, 10];
+    const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const d = r(9, 15);
+      html += `<i style="--x:${r(x0, x1)}%;--y:${r(y0, y1)}%;--s:${r(.6, 1.15)};--d:${d}s;--dl:-${r(0, d)}s;--dx:${r(-16, 6)}vw;--rt:${r(180, 640)}deg"></i>`;
+    }
+    petals.innerHTML = html;
+  }
+
   /* the drifting row of occasions loops, so it is doubled */
   const track = $('.rail__track');
   if (track && !reduced) {
@@ -57,25 +75,325 @@
     });
   }
 
+  /* occasion clips (real Instagram moments): muted is set as a property too, or iOS
+     won't play them inline. Only the cards actually on screen play; the rail drifts on
+     the compositor, so while it is in view a light timer checks which ones are visible.
+     Reduced motion or data saver keeps the posters. */
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const clips = $$('.occ__img video');
+  clips.forEach(v => { v.muted = true; v.defaultMuted = true; v.playsInline = true; });
+  const rail = $('#rail');
+  if (clips.length && rail && !reduced && !saveData && 'IntersectionObserver' in window) {
+    let timer = 0;
+    const sync = () => {
+      if (document.hidden) return;
+      const w = innerWidth;
+      clips.forEach(v => {
+        const r = v.getBoundingClientRect();
+        const on = r.right > -40 && r.left < w + 40 && r.width > 0;
+        if (on && v.paused) {
+          if (v.preload !== 'auto') v.preload = 'auto';
+          const p = v.play();
+          if (p) p.catch(() => {});
+        } else if (!on && !v.paused) v.pause();
+      });
+    };
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting) { sync(); timer = setInterval(sync, 350); }
+      else clips.forEach(v => v.pause());
+    }, { rootMargin: '100px 0px' }).observe(rail);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) clips.forEach(v => v.pause());
+    });
+  }
+
   /* FAQ: one open at a time */
   $$('.qa').forEach(d => d.addEventListener('toggle', () => {
     if (d.open) $$('.qa').forEach(o => { if (o !== d) o.open = false; });
   }));
 
-  /* menu tabs */
+  /* the menu's photo card: each tab's photo from the food shoot, or the
+     photo of the dish under the pointer (tap on a phone). A list's
+     data-img is the tab photo; a dish's own data-img overrides it.
+     Two stacked layers crossfade, and the new photo is decoded first
+     so it never pops in half-drawn. */
+  const card = $('#menuCard'), cap = $('#menuCap');
+  const layers = card ? $$('img', card) : [];
+  let cardWant = layers[0]?.getAttribute('src') || '';
+
+  function setCard(src, alt, text) {
+    if (!card || layers.length < 2) return;
+    card.classList.toggle('is-empty', !src);     // a tab with no photo yet
+    if (!src || src === cardWant) return;
+    cardWant = src;
+    const front = layers.find(i => i.classList.contains('is-shown')) || layers[0];
+    const back = layers.find(i => i !== front);
+    // load the hidden layer itself and wait until it can paint, or the
+    // old picture on it would show for a moment
+    back.src = src;
+    (back.decode ? back.decode() : Promise.resolve()).catch(() => {}).then(() => {
+      if (cardWant !== src) return;              // the pointer has already moved on
+      back.alt = alt || ''; back.removeAttribute('aria-hidden');
+      front.alt = ''; front.setAttribute('aria-hidden', 'true');
+      back.classList.add('is-shown'); front.classList.remove('is-shown');
+      if (cap) cap.textContent = text || '';
+    });
+  }
+  const cardFrom = el => el && setCard(el.dataset.img || '', el.dataset.alt, el.dataset.cap);
+
+  /* menu tabs, and the search across every tab */
   const tabs = $$('.menu__tabs button');
-  tabs.forEach(btn => btn.addEventListener('click', () => {
-    const name = btn.dataset.tab;
-    tabs.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+  const search = $('#menuSearch'), results = $('#menuResults');
+  let lastTab = tabs[0]?.dataset.tab;
+
+  function showList(name, animate) {
     $$('.menu__list').forEach(l => {
       const on = l.dataset.list === name;
       l.classList.toggle('is-on', on);
-      if (on && motion) {
+      if (on && animate && motion) {
         gsap.fromTo($$('li', l), { yPercent: 70, opacity: 0 },
           { yPercent: 0, opacity: 1, duration: 0.55, ease: 'power3.out', stagger: 0.05 });
       }
     });
+    if (name !== 'search') cardFrom($(`.menu__list[data-list="${name}"]`));
+  }
+
+  /* a dish with its own photo shows it; any other dish shows the tab's.
+     Mouse only for hover: on touch, pointerleave fires right after a tap,
+     so phones use the tap instead and the photo stays until the next one. */
+  const lists = $('.menu__lists');
+  if (lists && card) {
+    const backToTab = () => {
+      const on = $('.menu__list.is-on');
+      if (on && on !== results) cardFrom(on);
+    };
+    lists.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'mouse') return;
+      const li = e.target.closest('li');
+      if (!li) return;
+      li.dataset.img ? cardFrom(li) : backToTab();
+    });
+    lists.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') backToTab(); });
+    lists.addEventListener('click', e => cardFrom(e.target.closest('li[data-img]')));
+
+    /* fetch the tab photos as the menu comes near, so switching tabs is instant;
+       the dish photos follow the first time a mouse goes over the list */
+    const warm = sel => [...new Set($$(sel).map(el => el.dataset.img))].forEach(src => {
+      const i = new Image(); i.decoding = 'async'; i.src = src;
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        if (es.some(en => en.isIntersecting)) { io.disconnect(); warm('.menu__list[data-img]'); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(card);
+    }
+    lists.addEventListener('pointerenter', () => warm('.menu__list li[data-img]'), { once: true });
+  }
+  tabs.forEach(btn => btn.addEventListener('click', () => {
+    lastTab = btn.dataset.tab;
+    if (search) { search.value = ''; search.closest('.menu')?.classList.remove('is-searching'); }
+    tabs.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    showList(lastTab, true);
   }));
+
+  /* links that land on a particular menu tab ("See the family platters") */
+  $$('[data-menu-tab]').forEach(a => a.addEventListener('click', () => {
+    $(`.menu__tabs [data-tab="${a.dataset.menuTab}"]`)?.click();
+  }));
+
+  if (search && results) {
+    const dishes = $$('.menu__list:not(#menuResults) li');
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, '');
+    search.addEventListener('input', () => {
+      const q = norm(search.value.trim());
+      search.closest('.menu')?.classList.toggle('is-searching', !!q);
+      if (!q) {
+        tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === lastTab)));
+        showList(lastTab, false);
+        return;
+      }
+      const words = q.split(/\s+/);
+      const seen = new Set();
+      const hits = dishes.filter(li => {
+        const t = norm(li.textContent);
+        if (!words.every(w => t.includes(w)) || seen.has(t)) return false;
+        seen.add(t); return true;
+      });
+      results.innerHTML = hits.length
+        ? hits.map(li => li.outerHTML).join('')
+        : '<li class="menu__none"><span>Nothing by that name here. Try the full menu below, or ask us on WhatsApp.</span></li>';
+      tabs.forEach(b => b.setAttribute('aria-selected', 'false'));
+      showList('search', false);
+    });
+  }
+
+  /* ================================================================
+     THE SHEET — book a table, or leave feedback.
+     Each writes a WhatsApp message to the branch. When a reservation
+     platform is chosen, set bookingUrl and "Book a table" opens it
+     instead (feedback stays on WhatsApp).
+     ================================================================ */
+  const BRANCHES = {
+    rosebank: {
+      name: 'MY Diners Rosebank', where: 'Rosebank, Johannesburg',
+      wa: '27797222048', tel: '+27102039572', telShown: '010 203 9572',
+      review: 'https://www.google.com/maps/search/?api=1&query=MY+Diners+Rosebank+The+Zone+Oxford+Road+Rosebank',
+      bookingUrl: ''
+    },
+    claremont: {
+      name: 'MY Diners on Main', where: 'Claremont, Cape Town',
+      wa: '27825675940', tel: '+27824902929', telShown: '082 490 2929',
+      review: 'https://www.google.com/maps/search/?api=1&query=MY+Diners+on+Main+91+Main+Road+Claremont+Cape+Town',
+      bookingUrl: ''
+    }
+  };
+  const MODES = {
+    book:     { kicker: 'Your table’s waiting', title: 'Book a table',          send: 'Send on WhatsApp', name: 'Your name' },
+    feedback: { kicker: 'Straight to management',   title: 'How did we do?',        send: 'Send feedback on WhatsApp', name: 'Your name (optional)' }
+  };
+
+  const sheet = $('#sheet'), form = $('#sheetForm');
+  if (sheet && form && typeof sheet.showModal === 'function') {
+    let mode = 'book';
+    const today = new Date();
+    const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    $$('input[type="date"]', form).forEach(i => { i.min = iso(today); });
+
+    const branchOf = () => form.elements.branch.value;
+    const syncReview = () => {
+      const b = BRANCHES[branchOf()];
+      $('#sheetReview').href = b ? b.review : 'https://www.google.com/maps/search/?api=1&query=MY+Diners';
+    };
+
+    function setMode(m) {
+      mode = MODES[m] ? m : 'book';
+      const t = MODES[mode];
+      $('#sheetKicker').textContent = t.kicker;
+      $('#sheetTitle').textContent = t.title;
+      $('#sheetSendText').textContent = t.send;
+      $('#nameLabel').textContent = t.name;
+      form.elements.name.required = mode !== 'feedback';
+      $$('.sheet__modes button', sheet).forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === mode)));
+      /* only the fields for this mode take part: the others are hidden
+         and disabled, so their "required" doesn't block sending */
+      $$('[data-for]', form).forEach(g => {
+        const on = g.dataset.for.split(' ').includes(mode);
+        g.hidden = !on;
+        $$('input,select,textarea', g).forEach(el => { el.disabled = !on; });
+        if (g.matches('input,select,textarea')) g.disabled = !on;
+      });
+      syncReview();
+    }
+
+    function openSheet(m, branch) {
+      form.reset();
+      $('#sheetDone').hidden = true;
+      $('#sheetBody').hidden = false; $('.sheet__foot', sheet).hidden = false; $('.sheet__modes', sheet).hidden = false;
+      if (branch && form.querySelector(`input[name="branch"][value="${branch}"]`)) {
+        form.querySelector(`input[name="branch"][value="${branch}"]`).checked = true;
+      }
+      setMode(m || 'book');
+      sheet.showModal();
+      document.documentElement.classList.add('is-locked');
+      window.__lenis?.stop();
+    }
+    const closeSheet = () => sheet.close();
+    sheet.addEventListener('close', () => {
+      document.documentElement.classList.remove('is-locked');
+      window.__lenis?.start();
+      if (/^#(book|feedback)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    });
+    /* a click on the backdrop closes it */
+    sheet.addEventListener('click', e => { if (e.target === sheet) closeSheet(); });
+    $$('[data-close]', sheet).forEach(b => b.addEventListener('click', closeSheet));
+    $$('.sheet__modes button', sheet).forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    form.addEventListener('change', e => { if (e.target.name === 'branch') syncReview(); });
+
+    /* every "Book a Table" on the page. Registered before Lenis's
+       anchor handler, so it can stop that from scrolling the page. */
+    $$('[data-book]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openSheet(a.dataset.mode, a.dataset.branch);
+    }));
+
+    /* links from the Instagram bio or a QR code on the table */
+    const fromHash = () => {
+      const h = location.hash.slice(1);
+      if (h === 'book') openSheet('book');
+      else if (h === 'feedback') openSheet('feedback');
+    };
+    fromHash();
+    addEventListener('hashchange', fromHash);
+
+    const nice = v => v ? new Date(v + 'T12:00').toLocaleDateString('en-ZA', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const stars = v => v ? '★'.repeat(+v) + '☆'.repeat(5 - v) + ` (${v}/5)` : 'not rated';
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = form.elements, b = BRANCHES[branchOf()];
+      if (!b) return;
+      const val = n => (f[n] && f[n].value || '').trim();
+      const lines = [];
+      if (mode === 'book') {
+        lines.push(`Hi ${b.name}! I'd like to book a table.`, '',
+          `• Date: ${nice(val('date'))}`, `• Time: ${val('time')}`,
+          `• Guests: ${val('guests')}`, `• Occasion: ${val('occasion')}`, `• Name: ${val('name')}`);
+        if (val('notes')) lines.push(`• Notes: ${val('notes')}`);
+      } else {
+        lines.push(`Feedback for ${b.name}`, '',
+          `• Food: ${stars(val('food'))}`, `• Service: ${stars(val('service'))}`, '', val('comment'));
+        if (val('name')) lines.push('', `From: ${val('name')}`);
+      }
+      lines.push('', '(Sent from the MY Diners website)');
+
+      const url = mode === 'book' && b.bookingUrl
+        ? b.bookingUrl
+        : `https://wa.me/${b.wa}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener');
+
+      $('#doneBranch').textContent = b.name;
+      const tel = $('#doneTel'); tel.href = 'tel:' + b.tel; tel.textContent = b.telShown;
+      $('#sheetBody').hidden = true; $('.sheet__foot', sheet).hidden = true; $('.sheet__modes', sheet).hidden = true;
+      $('#sheetDone').hidden = false;
+    });
+  }
+
+  /* "Open now · closes 22:30" on each branch that lists its hours,
+     in South African time whatever the visitor's clock says */
+  const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+  const shown = s => s === '24:00' ? 'midnight' : s;
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  $$('[data-hours]').forEach(card => {
+    const out = $('.branch__open', card);
+    let hours;
+    try { hours = JSON.parse(card.dataset.hours); } catch { return; }
+    if (!out) return;
+    const update = () => {
+      const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Johannesburg' }));
+      const day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
+      const today = hours[day];
+      let text, open = false;
+      if (today && mins >= toMin(today[0]) && mins < toMin(today[1])) {
+        open = true; text = `Open now · closes ${shown(today[1])}`;
+      } else if (today && mins < toMin(today[0])) {
+        text = `Closed · opens ${today[0]} today`;
+      } else {
+        for (let i = 1; i <= 7; i++) {
+          const d = (day + i) % 7;
+          if (hours[d]) { text = `Closed · opens ${hours[d][0]} ${i === 1 ? 'tomorrow' : DAYS[d]}`; break; }
+        }
+      }
+      out.textContent = text || '';
+      out.classList.toggle('is-open', open);
+    };
+    update();
+    setInterval(update, 60000);
+  });
+
+  /* with no scroll effects, the floating Book button is simply on */
+  if (!motion) $('#order')?.classList.add('is-on');
 
   /* things that lean toward the pointer */
   function lean(el, target, deg) {
@@ -269,6 +587,7 @@
 
   if (window.Lenis) {
     const lenis = new Lenis({ duration: 1.1, smoothWheel: true, touchMultiplier: 1.3 });
+    window.__lenis = lenis;           // the sheet pauses it while it is open
     lenis.on('scroll', e => { window.__lenisVelocity = e.velocity; ScrollTrigger.update(); });
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -289,6 +608,13 @@
     trigger: '#about', start: 'top 12%',
     onEnter: () => { nav.classList.add('is-past'); order?.classList.add('is-on'); },
     onLeaveBack: () => { nav.classList.remove('is-past'); order?.classList.remove('is-on'); }
+  });
+  /* once About has covered the hero, its petals and sticker stop */
+  const stageEl = $('#top');
+  if (stageEl) ScrollTrigger.create({
+    trigger: '#about', start: 'top top',
+    onEnter: () => stageEl.classList.add('is-off'),
+    onLeaveBack: () => stageEl.classList.remove('is-off')
   });
 
   /* --- split helpers ---------------------------------------------- */
@@ -366,7 +692,7 @@
        contain, in document coordinates */
     const content = img => {
       const r = img.getBoundingClientRect();
-      const ar = (img.naturalWidth / img.naturalHeight) || (1254 / 921);
+      const ar = (img.naturalWidth / img.naturalHeight) || (1200 / 846);
       let w = r.width, h = r.width / ar;
       if (h > r.height) { h = r.height; w = h * ar; }
       return { x: r.left + r.width / 2 + scrollX, y: r.top + r.height / 2 + scrollY, w, h };
@@ -446,27 +772,73 @@
   });
 
   /* --- reviews ------------------------------------------------------ */
-  gsap.fromTo('#revWord', { yPercent: 30, scale: 0.86 }, {
-    yPercent: 0, scale: 1, ease: 'none',
-    scrollTrigger: { trigger: '#reviews', start: 'top bottom', end: 'top top', scrub: 0.6 }
-  });
-  /* the photo settles as it arrives: word, photo and cut-out scale
-     together, since they share one frame */
-  gsap.fromTo('#revFrame', { scale: 1.12 }, {
-    scale: 1, ease: 'none',
-    scrollTrigger: { trigger: '#reviews', start: 'top bottom', end: 'top top', scrub: 0.6 }
-  });
-  /* the cards pop into their slots one at a time while the section
-     is pinned, and stay there */
+  /* the camera arrives. Each depth travels at its own rate as the
+     section comes up: the room (far) a little less than the page, him
+     (near) a little more, so the space between them shows. The word
+     swings up from flat into his hands. Transforms only. */
+  const revIn = () => ({ trigger: '#reviews', start: 'top bottom', end: 'top top', scrub: 0.6 });
+  gsap.fromTo('#revRoom', { yPercent: -5 }, { yPercent: 0, ease: 'none', scrollTrigger: revIn() });
+  gsap.fromTo('#revHim', { yPercent: 22 }, { yPercent: 0, ease: 'none', scrollTrigger: revIn() });
+  const revWord = $('#revWord');
+  if (revWord) {
+    /* the same perspective as the CSS (160cqw of his box) */
+    const persp = () => ($('#revHim').offsetWidth || 900) * 1.6;
+    gsap.fromTo(revWord,
+      { rotationX: 78, yPercent: 35, transformPerspective: persp, transformOrigin: '50% 100%' },
+      { rotationX: 24, yPercent: 0, transformPerspective: persp, ease: 'power2.out',
+        scrollTrigger: { trigger: '#reviews', start: 'top 70%', end: 'top top', scrub: 0.6, invalidateOnRefresh: true } });
+  }
+  /* on a desk, the pointer moves the camera a little: the room slides
+     against him, the way a real room would behind someone close */
+  if (fine && $('#revStage')) {
+    const roomX = gsap.quickTo('#revRoom', 'xPercent', { duration: 0.9, ease: 'power3' });
+    const roomY = gsap.quickTo('#revRoom', 'y', { duration: 0.9, ease: 'power3' });
+    const himX  = gsap.quickTo('#revHim', 'x', { duration: 0.9, ease: 'power3' });
+    $('#reviews').addEventListener('pointermove', e => {
+      const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+      roomX(-nx * 3.2); roomY(-ny * 14); himX(nx * 22);
+    }, { passive: true });
+  }
+  /* the little comments only fall while the section is on screen */
+  const reviewsEl = $('#reviews');
+  if (reviewsEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => reviewsEl.classList.toggle('is-live', e.isIntersecting))
+      .observe(reviewsEl);
+  }
+  /* the cards drop out of his hands one at a time while the section
+     is pinned, and land in their slots: left-column cards from his
+     left hand, right-column from his right (on a phone, whichever
+     hand is nearer). Each starts tiny at the fingertip, falls with
+     gravity (y eases in) while it drifts out to its slot (x eases
+     out) and tumbles, then settles at its tilt. Measured in layout
+     (offsets, not rects) so the transforms don't skew it */
   const cards = $$('.review');
-  if (cards.length) {
+  const him = $('#revHim');
+  if (cards.length && him) {
+    /* fingertips, as fractions of the cut-out (see .drop in the CSS) */
+    const HANDS = [[0.28, 0.12], [0.69, 0.14]];
+    const from = c => {
+      const pin = him.parentNode.parentNode;          // .reviews__pin
+      const hw = him.offsetWidth, hh = him.offsetHeight;
+      const left = pin.offsetWidth / 2 - 0.535 * hw;  // his translate:-53.5%
+      const top = pin.offsetHeight - hh;
+      const cx = c.offsetLeft + c.offsetWidth / 2, cy = c.offsetTop + c.offsetHeight / 2;
+      const hands = HANDS.map(([fx, fy]) => [left + fx * hw, top + fy * hh]);
+      const [hx, hy] = hands.reduce((a, b) => (Math.abs(b[0] - cx) < Math.abs(a[0] - cx) ? b : a));
+      return { x: hx - cx, y: hy - cy };
+    };
     const tl = gsap.timeline({
-      scrollTrigger: { trigger: '#reviews', start: 'top top', end: 'bottom bottom', scrub: 0.5 }
+      scrollTrigger: { trigger: '#reviews', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true }
     });
     cards.forEach((c, i) => {
       const tilt = parseFloat(c.dataset.tilt) || 0;
-      tl.fromTo(c, { opacity: 0, scale: 0.5, y: 60, rotate: tilt * 3 },
-        { opacity: 1, scale: 1, y: 0, rotate: tilt * 0.5, duration: 1, ease: 'back.out(1.6)' }, i * 0.8);
+      const at = i * 0.8;
+      tl.fromTo(c, { x: () => from(c).x, scale: 0.12, rotate: tilt * 9 },
+          { x: 0, scale: 1, rotate: tilt * 0.5, duration: 1, ease: 'power2.out' }, at)
+        .fromTo(c, { y: () => from(c).y }, { y: 0, duration: 1, ease: 'power2.in' }, at)
+        .fromTo(c, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: 'none' }, at)
+        /* a small bounce as it lands */
+        .to(c, { keyframes: { y: [0, -10, 0] }, duration: 0.3, ease: 'power1.out' }, at + 1);
     });
     tl.to({}, { duration: 1 });              // a beat with all six up before it lets go
   }
@@ -487,7 +859,7 @@
   });
   if (routeMask) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: '#map', start: 'top 80%', end: 'bottom 60%', scrub: 0.6 } });
-    tl.from('#pinJhb', { scale: 0, y: -40, duration: 0.15, ease: 'back.out(2)' }, 0)
+    tl.from('#pinJhb', { scale: 0, y: -40, duration: 0.15, ease: 'back.out(2)' }, 0.08)
       .to(routeMask, { attr: { 'stroke-dashoffset': 0 }, duration: 0.7, ease: 'none' }, 0.1)
       .from('#pinCpt', { scale: 0, y: -40, duration: 0.15, ease: 'back.out(2)' }, 0.8);
   }

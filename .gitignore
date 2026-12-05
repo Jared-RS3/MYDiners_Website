@@ -1,2 +1,13 @@
 node_modules/
 dist/
+.DS_Store
+
+# Local restore points (each has a RESTORE.txt); kept on disk, not deployed
+backup-*/
+.backup-*/
+
+# Raw client photo shoot (~1 GB); web-ready crops live in img/ and assets/
+wetransfer_*/
+
+# Reference screenshots
+/Screenshot 2026-12-*.png
