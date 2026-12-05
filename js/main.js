@@ -422,12 +422,14 @@
      SPECIALS — the 3D carousel
      ================================================================ */
   const car = $('#car');
+  let carousel = null;                      // what the biryani traveller needs to know (below)
   if (car) {
     const items = $$('.car__item', car);
     const n = items.length;
     const name = $('#carName'), desc = $('#carDesc'), price = $('#carPrice');
     const idx = $('#carIdx'), total = $('#carTotal'), bar = $('#carBar');
-    let active = 0, lastDir = -1;
+    const home = Math.max(0, items.findIndex(it => it.querySelector('#carBiryani')));
+    let active = 0, lastDir = -1, infoTl = null;
 
     total.textContent = String(n).padStart(2, '0');
 
@@ -458,7 +460,7 @@
       });
     }
 
-    function info() {
+    function info(quiet) {
       const it = items[active];
       const set = () => {
         name.textContent = it.dataset.name;
@@ -468,7 +470,12 @@
       idx.textContent = String(active + 1).padStart(2, '0');
       bar.style.width = ((active + 1) / n * 100) + '%';
       if (!motion) return set();
-      gsap.timeline()
+      if (quiet) {
+        if (infoTl) infoTl.kill();
+        gsap.set([name, desc, price], { opacity: 1, y: 0 });
+        return set();
+      }
+      infoTl = gsap.timeline()
         .to([name, desc, price], { opacity: 0, y: 14, duration: 0.25, ease: 'power2.in', stagger: 0.03 })
         .add(set)
         .to([name, desc, price], { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.06 });
@@ -516,6 +523,22 @@
 
     layout();
     addEventListener('resize', layout);
+
+    /* the biryani traveller turns the carousel back to the biryani once
+       you are up in About and the dishes are out of sight, so the next
+       trip down lands it in front. No sweep: the dishes just stand in
+       their new places. */
+    carousel = {
+      atHome: () => active === home,
+      outOfSight: () => items[active].getBoundingClientRect().top >= innerHeight,
+      goHome() {
+        items.forEach(it => { it.style.transition = 'none'; });
+        lastDir = -1; active = home;
+        layout(); info(true);
+        void car.offsetWidth;               // the jump lands before the transitions come back
+        items.forEach(it => { it.style.transition = ''; });
+      }
+    };
   }
 
   /* ================================================================
@@ -719,14 +742,27 @@
     };
     const mix = (a, b, t) => a + (b - a) * t;
 
-    let p = 0, state = '';
+    let p = 0, state = '', fly = true, drawn = 0;
     const place = () => {
-      const now = p <= 0 ? 'home' : p >= 1 ? 'landed' : 'flying';
+      /* it only flies while it is the dish in front of the carousel.
+         Turn the carousel to another dish and the two stand apart: the
+         bowl stays in About and the carousel keeps the dish you chose
+         (flying it to a side slot sent it off the edge of the screen).
+         Back up in About, with the dishes out of sight, the carousel is
+         quietly turned back to the biryani, so the next trip down flies.
+         Turned back to the biryani part way, it waits for either end
+         before it flies again, rather than jump into the air. */
+      if (carousel && !carousel.atHome()) {
+        fly = false;
+        if (p <= 0 && carousel.outOfSight()) { carousel.goHome(); fly = true; }
+      } else if (!fly && (p <= 0 || p >= 1)) fly = true;
+
+      const now = !fly ? 'apart' : p <= 0 ? 'home' : p >= 1 ? 'landed' : 'flying';
       if (now !== state) {
         state = now;
-        potImg.style.visibility = now === 'home' ? '' : 'hidden';
-        carBir.style.visibility = now === 'landed' ? '' : 'hidden';
-        pot.classList.toggle('is-away', now !== 'home');
+        potImg.style.visibility = now === 'home' || now === 'apart' ? '' : 'hidden';
+        carBir.style.visibility = now === 'landed' || now === 'apart' ? '' : 'hidden';
+        pot.classList.toggle('is-away', now === 'flying' || now === 'landed');
         trav.style.visibility = now === 'flying' ? 'visible' : 'hidden';
       }
       if (now !== 'flying') return;
@@ -734,17 +770,27 @@
       const arc = Math.sin(Math.PI * p);          // 0 at both ends, 1 half way
       const e = p * p * (3 - 2 * p);
       const phone = innerWidth <= 720;
-      const w = mix(a.w, b.w, e) * (1 + (phone ? 0.04 : 0.14) * arc);
-      const h = w * a.h / a.w;
+      const grow = phone ? 0.04 : 0.14;
+      const w = mix(a.w, b.w, e) * (1 + grow * arc);
+      /* it is drawn once, at the largest size it reaches, and scaled down
+         from there: setting its width every frame made the browser lay
+         it out and repaint its shadow every frame, which is what lagged */
+      const big = Math.max(a.w, b.w) * (1 + grow);
+      if (big > drawn || big < drawn * 0.85) { drawn = big; trav.style.width = drawn.toFixed(1) + 'px'; }
+      const h = drawn * a.h / a.w;
       /* straight down it moves with the scroll, so it holds its place
          on screen; it swings out to the side and tips toward you on the
          way, and is square again by the time it lands. The swing never
-         takes it past the edge of the screen. */
-      const room = Math.max(0, (innerWidth - w) / 2 - 12);
-      const x = mix(a.x, b.x, p) + arc * Math.min(innerWidth * 0.2, 280, room);
+         takes it past the edge of the screen: tilted and tipped it is
+         wider than it is flat, so that is the width it is kept inside. */
+      const turn = arc * 9 * Math.PI / 180, tip = arc * 22 * Math.PI / 180;
+      const hw = w * a.h / a.w;
+      const half = (w * Math.cos(turn) + hw * Math.sin(turn)) / 2 * (900 / (900 - hw / 2 * Math.sin(tip)));
+      const mid = mix(a.x, b.x, p);
+      const room = Math.max(0, document.documentElement.clientWidth - 12 - (mid - scrollX) - half);
+      const x = mid + arc * Math.min(innerWidth * 0.2, 280, room);
       const y = mix(a.y, b.y, p);
-      trav.style.width = w.toFixed(1) + 'px';
-      trav.style.transform = `translate(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px) perspective(900px) rotateX(${(arc * 22).toFixed(2)}deg) rotate(${(arc * -9).toFixed(2)}deg)`;
+      trav.style.transform = `translate(${(x - drawn / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px) perspective(900px) rotateX(${(arc * 22).toFixed(2)}deg) rotate(${(arc * -9).toFixed(2)}deg) scale(${(w / drawn).toFixed(4)})`;
     };
 
     ScrollTrigger.create({
