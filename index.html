@@ -326,6 +326,27 @@
         <ellipse rx="6.2" ry="10.5" transform="rotate(216) translate(0 -10)" />
         <ellipse rx="6.2" ry="10.5" transform="rotate(288) translate(0 -10)" />
       </symbol>
+      <!-- the Visit cards' and hero's small icons: a filled map pin,
+           and three line icons (stroke set in CSS) for book, call, chat -->
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path
+          d="M12 1.8a7.6 7.6 0 0 0-7.6 7.6c0 5.6 7.6 12.8 7.6 12.8s7.6-7.2 7.6-12.8A7.6 7.6 0 0 0 12 1.8Zm0 10.5a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8Z"
+        />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 10h17M8 3v4M16 3v4" />
+      </symbol>
+      <symbol id="i-call" viewBox="0 0 24 24">
+        <path
+          d="M5.2 3.5h3.3l1.7 4.3-2.3 1.5a11.6 11.6 0 0 0 6.8 6.8l1.5-2.3 4.3 1.7v3.3a2 2 0 0 1-2.1 2A17 17 0 0 1 3.2 5.6a2 2 0 0 1 2-2.1Z"
+        />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path
+          d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5Z"
+        />
+      </symbol>
     </svg>
 
     <!-- ============================================================
@@ -474,11 +495,19 @@
             >
           </h1>
           <div class="hero__pills">
-            <p class="pill">
+            <!-- the info pill doubles as the way to the locations: it
+                 jumps to Visit, where each branch has its own big
+                 "Get directions" button (two branches, so no single
+                 Google Maps link would be right from here) -->
+            <a class="pill pill--info" href="#visit">
               <svg class="pill__flower" viewBox="0 0 48 48" aria-hidden="true">
                 <use href="#blossom" /></svg
-              >100% Halal &middot; Open till midnight
-            </p>
+              ><span>100% Halal &middot; Open till midnight</span
+              ><span class="pill__go"
+                ><svg aria-hidden="true"><use href="#i-pin" /></svg
+                ><span class="pill__go-txt">Find us</span></span
+              ></a
+            >
             <a class="pill pill--act" href="#visit" data-book
               >Book a table <span aria-hidden="true">&rarr;</span></a
             >
@@ -1438,8 +1467,8 @@
           <p class="greviews__sub">
             There&rsquo;s one line left on your bill, and it&rsquo;s free.
             Pick your table and tap the review button on your receipt:
-            Google&rsquo;s review box opens, ready to go. A minute of your time helps the next hungry
-            person find us.
+            Google&rsquo;s review box opens, ready to go. A minute of your time
+            helps the next hungry person find us.
           </p>
           <fieldset class="greviews__pick">
             <legend>Which table were you at?</legend>
@@ -1527,7 +1556,8 @@
                   href="https://search.google.com/local/writereview?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE"
                   target="_blank"
                   rel="noopener"
-                  ><b><span>Review Rosebank<br />on Google</span><span class="slip__arrow" aria-hidden="true">&rarr;</span></b>
+                  ><b><span>Review Rosebank<br /> on Google</span
+                    ><span class="slip__arrow" aria-hidden="true">&rarr;</span></b>
                   <small>Tap to review &middot; opens Google</small></a
                 >
               </div>
@@ -1595,7 +1625,8 @@
                   href="https://search.google.com/local/writereview?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8"
                   target="_blank"
                   rel="noopener"
-                  ><b><span>Review Cape Town<br />on Google</span><span class="slip__arrow" aria-hidden="true">&rarr;</span></b>
+                  ><b><span>Review Cape Town<br /> on Google</span
+                    ><span class="slip__arrow" aria-hidden="true">&rarr;</span></b>
                   <small>Tap to review &middot; opens Google</small></a
                 >
               </div>
@@ -1746,10 +1777,15 @@
      PARKING: Rosebank from The Zone's own parking page (1,700+ bays,
      undercover, entrances on Oxford Road and Cradock Avenue; we're
      shop FF27 on the first floor). Claremont: the undercover Stadium on
-     Main parkade, entrance at 25 Stegman Road, drawn as a blue road sign
-     (.park-sign) because the owner says guests can't find it; the
-     .park-pill under the intro jumps to it. main.js BRANCHES.claremont
-     repeats it for the booking confirmation.
+     Main parkade, entrance at 25 Stegman Road; the owner says guests
+     can't find it, so Claremont's "Get directions" goes straight to the
+     parkade and the .park-pill under the intro jumps to its parking
+     note (#park-cpt). main.js BRANCHES.claremont repeats it for the
+     booking confirmation.
+     CARD ORDER, kept short on purpose (the client found the old card
+     overwhelming): who and where, open-now, hours and phone, one
+     parking note, then the stub: one big "Get directions" (Google
+     Maps), Book / Call / WhatsApp, and a quiet row of the rest.
      ============================================================ -->
       <section class="panel visit" id="visit">
         <div class="visit__copy">
@@ -1788,58 +1824,79 @@
                   <dt>Every day</dt>
                   <dd>10:00&ndash;midnight</dd>
                 </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd><a href="tel:+27102039572">010 203 9572</a></dd>
+                </div>
               </dl>
               <div class="branch__park">
-                <p class="branch__park-head">Parking</p>
-                <p class="branch__how">
-                  Park undercover at The Zone: the entrances are on Oxford Road
-                  and Cradock Avenue. Then head up to the first floor; we&rsquo;re
-                  shop FF27.
+                <span class="branch__park-p" aria-hidden="true">P</span>
+                <p>
+                  <b>Undercover parking at The Zone</b>
+                  Enter on Oxford Road or Cradock Avenue, then head up to the
+                  first floor. We&rsquo;re shop FF27.
                 </p>
               </div>
               <div class="branch__stub">
+                <a
+                  class="branch__go"
+                  href="https://www.google.com/maps/dir/?api=1&amp;destination=MY+Diners+Rosebank&amp;destination_place_id=ChIJ845oJAMNlR4RMRTPZO3nCnE"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="branch__go-pin" aria-hidden="true"
+                    ><svg><use href="#i-pin" /></svg></span
+                  ><span class="branch__go-txt"
+                    ><b>Get directions</b
+                    ><small>Google Maps &middot; The Zone @ Rosebank</small></span
+                  ></a
+                >
                 <div class="branch__acts">
                   <a
-                    class="chip chip--solid"
+                    class="branch__act"
                     href="#visit"
                     data-book
                     data-branch="rosebank"
-                    >Book</a
+                    ><svg aria-hidden="true"><use href="#i-book" /></svg>Book</a
                   >
-                  <a class="chip" href="tel:+27102039572">Call 010 203 9572</a>
                   <a
-                    class="chip"
+                    class="branch__act"
+                    href="tel:+27102039572"
+                    aria-label="Call 010 203 9572"
+                    ><svg aria-hidden="true"><use href="#i-call" /></svg>Call</a
+                  >
+                  <a
+                    class="branch__act"
                     href="https://wa.me/27797222048"
                     target="_blank"
                     rel="noopener"
-                    >WhatsApp</a
+                    ><svg aria-hidden="true"><use href="#i-chat" /></svg>WhatsApp</a
                   >
                 </div>
                 <p class="branch__links">
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+Rosebank&amp;query_place_id=ChIJ845oJAMNlR4RMRTPZO3nCnE"
-                    target="_blank"
-                    rel="noopener"
-                    >Directions</a
-                  >
                   <a
                     href="menus/my-diners-rosebank-menu.pdf"
                     target="_blank"
                     rel="noopener"
                     type="application/pdf"
-                    >PDF menu</a
+                    >Menu (PDF)</a
+                  >
+                  <a
+                    href="https://waze.com/ul?q=The%20Zone%20%40%20Rosebank%2C%20Oxford%20Road%2C%20Rosebank&amp;navigate=yes"
+                    target="_blank"
+                    rel="noopener"
+                    >Waze</a
                   >
                   <a
                     href="https://search.google.com/local/writereview?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE"
                     target="_blank"
                     rel="noopener"
-                    >Review us on Google</a
+                    >Review us</a
                   >
                   <a
                     href="https://www.instagram.com/my_diners_rosebank/"
                     target="_blank"
                     rel="noopener"
-                    >@my_diners_rosebank</a
+                    >Instagram</a
                   >
                 </p>
               </div>
@@ -1862,97 +1919,86 @@
                   <dt>Every day</dt>
                   <dd>09:30&ndash;midnight</dd>
                 </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd><a href="tel:+27824902929">082 490 2929</a></dd>
+                </div>
               </dl>
-              <!-- The owner says guests can't find the undercover parking,
-                   so it's a blue road sign taped to the check, not a note.
+              <!-- The owner says guests can't find the undercover parking.
                    The parkade is Stadium on Main's (1,200 bays, entrance at
                    25 Stegman Road, per Rush, X-Body Fitness and Parkopedia;
-                   91 Main Road's own entrance is via that parkade). -->
-              <div class="park-sign" id="park-cpt" data-offset="110">
-                <div class="park-sign__top">
-                  <span class="park-sign__p" aria-hidden="true">P</span>
-                  <div>
-                    <p class="park-sign__kicker">Undercover parking</p>
-                    <h4 class="park-sign__name">Stadium on Main parkade</h4>
-                  </div>
-                </div>
-                <p class="park-sign__in">
-                  <span>Entrance</span>25 Stegman Road, off Main Road
+                   91 Main Road's own entrance is via that parkade), so
+                   "Get directions" below routes to the parkade entrance,
+                   not to the street address. -->
+              <div class="branch__park" id="park-cpt" data-offset="110">
+                <span class="branch__park-p" aria-hidden="true">P</span>
+                <p>
+                  <b>Undercover parking at Stadium on Main</b>
+                  Enter on Stegman Road, off Main Road, and follow the ramps up
+                  to Level 1. Our door is right off the parking deck, in the
+                  Rush Trampolines building.
                 </p>
-                <ol class="park-sign__steps">
-                  <li>Turn into the parkade at the Stegman Road entrance.</li>
-                  <li>
-                    Follow the ramps up. It feels like a few floors, but
-                    we&rsquo;re on Level 1.
-                  </li>
-                  <li>
-                    Our door is straight off the parking deck, in the same
-                    building as Rush Trampolines.
-                  </li>
-                </ol>
-                <p class="park-sign__late">
-                  Open till midnight &middot; undercover right to our door
-                </p>
-                <div class="park-sign__acts">
-                  <a
-                    class="park-sign__go"
-                    href="https://www.google.com/maps/dir/?api=1&amp;destination=Stadium+on+Main+Parkade%2C+25+Stegman+Road%2C+Claremont%2C+Cape+Town"
-                    target="_blank"
-                    rel="noopener"
-                    >Directions to the parkade</a
-                  >
-                  <a
-                    class="park-sign__waze"
-                    href="https://waze.com/ul?q=Stadium%20on%20Main%20Parking%2C%20Stegman%20Road%2C%20Claremont&amp;ll=-33.978946%2C18.466367&amp;navigate=yes"
-                    target="_blank"
-                    rel="noopener"
-                    >Waze</a
-                  >
-                </div>
               </div>
               <div class="branch__stub">
+                <a
+                  class="branch__go"
+                  href="https://www.google.com/maps/dir/?api=1&amp;destination=Stadium+on+Main+Parkade%2C+25+Stegman+Road%2C+Claremont%2C+Cape+Town"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="branch__go-pin" aria-hidden="true"
+                    ><svg><use href="#i-pin" /></svg></span
+                  ><span class="branch__go-txt"
+                    ><b>Get directions</b
+                    ><small>Google Maps &middot; to our parking</small></span
+                  ></a
+                >
                 <div class="branch__acts">
                   <a
-                    class="chip chip--solid"
+                    class="branch__act"
                     href="#visit"
                     data-book
                     data-branch="claremont"
-                    >Book</a
+                    ><svg aria-hidden="true"><use href="#i-book" /></svg>Book</a
                   >
-                  <a class="chip" href="tel:+27824902929">Call 082 490 2929</a>
                   <a
-                    class="chip"
+                    class="branch__act"
+                    href="tel:+27824902929"
+                    aria-label="Call 082 490 2929"
+                    ><svg aria-hidden="true"><use href="#i-call" /></svg>Call</a
+                  >
+                  <a
+                    class="branch__act"
                     href="https://wa.me/27825675940"
                     target="_blank"
                     rel="noopener"
-                    >WhatsApp</a
+                    ><svg aria-hidden="true"><use href="#i-chat" /></svg>WhatsApp</a
                   >
                 </div>
                 <p class="branch__links">
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+on+Main&amp;query_place_id=ChIJRcz_qvZDzB0RZuteDaIWNN8"
-                    target="_blank"
-                    rel="noopener"
-                    >Directions</a
-                  >
                   <a
                     href="menus/my-diners-claremont-menu.pdf"
                     target="_blank"
                     rel="noopener"
                     type="application/pdf"
-                    >PDF menu</a
+                    >Menu (PDF)</a
+                  >
+                  <a
+                    href="https://waze.com/ul?q=Stadium%20on%20Main%20Parking%2C%20Stegman%20Road%2C%20Claremont&amp;ll=-33.978946%2C18.466367&amp;navigate=yes"
+                    target="_blank"
+                    rel="noopener"
+                    >Waze</a
                   >
                   <a
                     href="https://search.google.com/local/writereview?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8"
                     target="_blank"
                     rel="noopener"
-                    >Review us on Google</a
+                    >Review us</a
                   >
                   <a
                     href="https://www.instagram.com/my_diners_cape_town/"
                     target="_blank"
                     rel="noopener"
-                    >@my_diners_cape_town</a
+                    >Instagram</a
                   >
                 </p>
               </div>

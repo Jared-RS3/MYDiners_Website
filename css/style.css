@@ -393,6 +393,18 @@ button{font:inherit;color:inherit}
 .pill__flower{width:1.15rem;height:1.15rem;flex:0 0 auto;fill:var(--pink)}
 .pill--act{padding-left:1.25rem;background:var(--rose);border-color:var(--rose);color:#fff;font-weight:600}
 .pill--act:hover{background:var(--rose-dk);border-color:var(--rose-dk);transform:translateY(-2px)}
+/* the halal / midnight pill is also the way to the locations: a paper
+   "Find us" capsule tucked into its right end, jumping to Visit */
+.pill--info{padding-right:.4rem}
+.pill__go{
+  display:inline-flex;align-items:center;gap:.3rem;margin:-.36rem 0 -.36rem .15rem;padding:.36rem .8rem .36rem .6rem;
+  border-radius:999px;background:var(--paper);color:var(--rose);font-weight:600;
+  transition:background-color .3s var(--ease);
+}
+.pill__go svg{width:.95rem;height:.95rem;flex:0 0 auto;fill:currentColor}
+.pill--info:hover{background:rgba(48,14,30,.62);border-color:rgba(251,228,234,.8);transform:translateY(-2px)}
+.pill--info:hover .pill__go{background:#fff}
+.pill--info:focus-visible,.pill--act:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
 
 /* the opening, off the loader. js/loader.js adds .is-in the moment
    the stone starts to lift, and .is-landed when the sign touches down.
@@ -1180,7 +1192,10 @@ button{font:inherit;color:inherit}
 .visit.is-shown .branches{transition-delay:.18s}
 .visit.is-shown .map{transition-delay:.26s}
 .visit{
-  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem;
+  /* the cards get the wider side: at 1fr 1fr each check was ~290px on
+     a laptop and everything on it wrapped. The map is drawn, not tiled,
+     so it reads fine smaller */
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:center;gap:2rem;
   padding:clamp(3.5rem,8vw,6rem) var(--pad);
   background:
     repeating-linear-gradient(45deg,rgba(182,148,119,.08) 0 1px,transparent 1px 34px),
@@ -1285,14 +1300,22 @@ button{font:inherit;color:inherit}
 .branch__hours div::after{content:"";order:1;flex:1;min-width:1rem;border-bottom:2px dotted rgba(58,49,44,.28);translate:0 -.3em}
 .branch__hours dt{font-weight:600;color:var(--cocoa)}
 .branch__hours dd{order:2;margin:0;font-variant-numeric:tabular-nums}
-/* the waiter's note, in pen */
-.branch__how{
-  margin-top:.45rem;padding-left:1.1rem;position:relative;
-  font-family:"Caveat",cursive;font-weight:600;font-size:1.12rem;line-height:1.6rem;color:var(--rose-dk);
+.branch__hours dd a{font-weight:600;color:var(--cocoa);transition:color .25s var(--ease)}
+.branch__hours dd a:hover{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
+/* parking: one short note on a pale-blue slip with a blue P, so it
+   reads as the parking sign it stands for without shouting. The slip
+   is solid so the check's ruled lines don't run through the words */
+.branch__park{
+  display:flex;align-items:flex-start;gap:.7rem;margin:1rem 0 1.15rem;padding:.75rem .85rem .8rem;
+  border-radius:10px;background:#EAF0F8;box-shadow:inset 0 0 0 1px rgba(45,95,168,.2);
 }
-.branch__how::before{content:"\2192";position:absolute;left:0;top:0}
-/* parking: a little blue P, then the waiter's note */
-.branch__park{margin-top:.6rem}
+.branch__park-p{
+  flex:0 0 auto;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:6px;
+  background:var(--park);color:#fff;font-size:1.15rem;font-weight:800;line-height:1;
+}
+.branch__park p{font-size:.78rem;line-height:1.5;color:var(--cocoa-soft)}
+.branch__park b{display:block;margin-bottom:.15rem;font-size:.82rem;font-weight:700;line-height:1.3;color:var(--park-dk)}
+/* the booking sheet's "Getting there" label (a little blue P, then caps) */
 .branch__park-head{
   display:flex;align-items:center;gap:.45rem;
   font-size:.64rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cocoa);
@@ -1301,73 +1324,9 @@ button{font:inherit;color:inherit}
   content:"P";display:grid;place-items:center;width:1.15rem;height:1.15rem;border-radius:4px;
   background:var(--park);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:0;
 }
-.branch__park .branch__how{margin-top:.1rem}
 
-/* Claremont parking: a blue road sign taped onto the check. Guests
-   kept missing the undercover parkade, so it's the loudest thing on
-   the card: the building's name, the entrance, three steps, and a
-   button that navigates straight to the parkade */
-.park-sign{
-  position:relative;margin:1.1rem -.4rem .35rem;padding:1rem 1rem 1.05rem;
-  border-radius:10px;background:var(--park);color:#fff;
-  box-shadow:inset 0 0 0 4px var(--park),inset 0 0 0 6px rgba(255,255,255,.92),0 18px 28px -18px rgba(22,44,82,.85);
-  rotate:-1.2deg;
-}
-/* a strip of tape holding the sign on */
-.park-sign::before{
-  content:"";position:absolute;top:-.6rem;right:1.4rem;width:4.2rem;height:1.25rem;rotate:5deg;
-  background:rgba(246,195,210,.78);box-shadow:0 2px 6px -3px rgba(58,49,44,.3);
-  -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent calc(100% - 2px));
-}
-.park-sign__top{display:flex;align-items:center;gap:.75rem}
-.park-sign__p{
-  flex:0 0 auto;display:grid;place-items:center;width:3rem;height:3rem;border-radius:7px;
-  background:#fff;color:var(--park);font-size:2.1rem;font-weight:800;line-height:1;
-}
-.park-sign__kicker{font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-.park-sign__name{
-  margin:.15rem 0 0;font-family:var(--display);font-weight:400;
-  font-size:clamp(1.35rem,2vw,1.65rem);line-height:.98;letter-spacing:.02em;text-transform:uppercase;
-}
-.park-sign__in{
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .5rem;margin-top:.8rem;padding:.45rem .65rem;
-  border-radius:6px;background:var(--park-dk);font-size:.86rem;font-weight:600;line-height:1.35;
-}
-.park-sign__in span{font-size:.58rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
-.park-sign__steps{display:grid;gap:.4rem;margin:.8rem 0 0;padding:0;list-style:none;counter-reset:park}
-.park-sign__steps li{
-  position:relative;padding-left:1.75rem;counter-increment:park;
-  font-size:.8rem;line-height:1.45;
-}
-.park-sign__steps li::before{
-  content:counter(park);position:absolute;left:0;top:.05rem;
-  display:grid;place-items:center;width:1.2rem;height:1.2rem;border-radius:50%;
-  background:#fff;color:var(--park);font-size:.68rem;font-weight:800;
-}
-.park-sign__late{
-  display:flex;align-items:center;gap:.55rem;margin-top:.85rem;padding:.35rem .65rem;
-  border:1.5px solid rgba(255,255,255,.7);border-radius:4px;
-  font-size:.64rem;font-weight:800;line-height:1.45;letter-spacing:.12em;text-transform:uppercase;
-}
-.park-sign__late::before{  /* a crescent moon: a white disc with a bite out of it */
-  content:"";flex:0 0 auto;width:.8rem;height:.8rem;border-radius:50%;
-  background:radial-gradient(circle at 75% 28%,transparent 0 .3rem,#fff .32rem);
-}
-.park-sign__acts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
-.park-sign__acts a{
-  display:inline-flex;align-items:center;padding:.6rem .9rem;border-radius:6px;
-  font-size:.78rem;font-weight:700;
-  transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
-}
-.park-sign__go{background:#fff;color:var(--park)}
-.park-sign__go::after{content:"\2192";margin-left:.45rem;transition:translate .3s var(--ease)}
-.park-sign__go:hover{background:var(--paper);color:var(--park-dk)}
-.park-sign__go:hover::after{translate:3px 0}
-.park-sign__waze{border:1.5px solid rgba(255,255,255,.65);color:#fff}
-.park-sign__waze:hover{border-color:#fff;background:rgba(255,255,255,.12)}
-.park-sign a:focus-visible{outline:2px solid #fff;outline-offset:2px}
-
-/* the same sign in miniature under the Visit intro, jumping to it */
+/* Claremont's parking in a blue pill under the Visit intro, jumping
+   to its note on the card */
 .park-pill{
   display:inline-flex;align-items:center;gap:.6rem;margin:-.5rem 0 1.8rem;padding:.4rem .9rem .4rem .4rem;
   border-radius:999px;background:var(--park);color:#fff;
@@ -1395,11 +1354,35 @@ button{font:inherit;color:inherit}
 }
 .branch__stub::before{left:-.65rem}
 .branch__stub::after{right:-.65rem}
-.branch__acts{display:flex;flex-wrap:wrap;gap:.4rem}
-.branch .chip{border-radius:6px;padding:.55rem .8rem}
-.branch .chip--solid{padding-inline:1.1rem;font-family:var(--display);font-weight:400;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
-.branch .chip--solid::after{content:"\2192";margin-left:.45rem;font-family:var(--body);transition:translate .3s var(--ease)}
-.branch .chip--solid:hover::after{translate:3px 0}
+/* the stub, in order of importance: one big "Get directions" straight
+   into Google Maps, then Book / Call / WhatsApp as three equal tiles,
+   then a quiet line of the rest */
+.branch__go{
+  display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem .65rem .65rem;border-radius:12px;
+  background:var(--rose);color:#fff;
+  box-shadow:0 14px 22px -16px rgba(163,34,75,.95);
+  transition:background-color .25s var(--ease),transform .3s var(--ease);
+}
+.branch__go-pin{
+  flex:0 0 auto;display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:50%;background:#fff;
+}
+.branch__go-pin svg{width:1.3rem;height:1.3rem;fill:var(--rose)}
+.branch__go-txt{display:grid;gap:.2rem;min-width:0}
+.branch__go b{font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.branch__go small{font-size:.7rem;font-weight:500;line-height:1.3;opacity:.88}
+.branch__go::after{content:"\2192";margin-left:auto;padding-left:.3rem;font-size:1.15rem;transition:translate .3s var(--ease)}
+.branch__go:hover{background:var(--rose-dk);transform:translateY(-2px)}
+.branch__go:hover::after{translate:3px 0}
+.branch__go:focus-visible,.branch__act:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.branch__acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.5rem}
+.branch__act{
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.6rem .2rem .55rem;border-radius:10px;
+  border:1.5px solid rgba(58,49,44,.16);background:rgba(255,255,255,.55);
+  font-size:.74rem;font-weight:600;line-height:1.2;color:var(--cocoa);text-align:center;
+  transition:border-color .25s var(--ease),color .25s var(--ease),background-color .25s var(--ease);
+}
+.branch__act svg{width:1.2rem;height:1.2rem;fill:none;stroke:var(--rose);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.branch__act:hover{border-color:var(--rose);color:var(--rose);background:#fff}
 .chip{
   display:inline-flex;align-items:center;padding:.5rem .85rem;border-radius:999px;
   border:1.5px solid rgba(58,49,44,.2);font-size:.78rem;font-weight:600;color:var(--cocoa);
@@ -1408,11 +1391,13 @@ button{font:inherit;color:inherit}
 .chip:hover{border-color:var(--rose);color:var(--rose)}
 .chip--solid{background:var(--rose);border-color:var(--rose);color:#fff}
 .chip--solid:hover{background:var(--rose-dk);border-color:var(--rose-dk);color:#fff}
-.branch__links{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin-top:.9rem;font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
-.branch__links a{color:var(--rose);transition:color .25s var(--ease)}
-.branch__links a:not(:last-child)::after{content:" \2197";font-size:.9em;opacity:.6}
-.branch__links a:last-child{flex-basis:100%;letter-spacing:.04em;text-transform:none;font-size:.74rem;color:var(--cocoa-soft)}
-.branch__links a:hover{color:var(--rose-dk);text-decoration:underline;text-underline-offset:3px}
+.branch__links{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 0;margin-top:.85rem;
+  font-size:.74rem;font-weight:500;color:var(--cocoa-soft);
+}
+.branch__links a{color:inherit;transition:color .25s var(--ease)}
+.branch__links a:not(:last-child)::after{content:"\00B7";display:inline-block;margin:0 .55rem;color:rgba(58,49,44,.35)}  /* inline-block: the dot doesn't take the hover underline */
+.branch__links a:hover{color:var(--rose);text-decoration:underline;text-underline-offset:3px}
 .branch__list{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:.75rem 1.2rem;
   margin:.8rem 0 0;padding:0;list-style:none;
