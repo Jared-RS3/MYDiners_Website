@@ -449,16 +449,14 @@
     <img class="snake__bg" src="assets/spiral-table.webp" alt="" loading="lazy">
   </picture>
   <!-- on a phone (max-width 720px) main.js swaps in the data-sm-*
-       viewBox and route. The panel there takes the photo's own shape,
-       so the glass and plate (left) and the pot plant (top right) show;
-       the band is one big S-wave across the table between them, so
-       every word stays upright and reads left to right -->
-  <svg class="snake__svg" viewBox="0 0 1440 600" data-sm-viewbox="0 0 595 350" aria-hidden="true">
+       viewBox and route: three rows, top to bottom, drawn to the
+       screen's width so none of it is cut off -->
+  <svg class="snake__svg" viewBox="0 0 1440 600" data-sm-viewbox="0 0 600 620" aria-hidden="true">
     <!-- the path starts far off to the left, so the text can be walked
          along it with a positive offset in every browser -->
     <path id="snakePath" class="snake__band"
       d="M -1600 470 H 330 A 90 90 0 0 0 330 290 H 160 A 90 90 0 0 1 160 110 H 560 A 110 110 0 0 1 670 220 V 400 A 100 100 0 0 0 870 400 V 190 A 100 100 0 0 1 1070 190 V 400 A 100 100 0 0 0 1270 400 V 250 A 100 100 0 0 1 1470 250 V 700"
-      data-sm-d="M -1600 175 H 0 C 70 175 95 100 200 100 C 310 100 310 250 420 250 C 510 250 520 205 620 205 H 2200"/>
+      data-sm-d="M -1600 110 H 440 A 100 100 0 0 1 440 310 H 160 A 100 100 0 0 0 160 510 H 900"/>
     <text class="snake__text" dy="13"><textPath id="snakeText" href="#snakePath">RELAX. EAT. CONNECT. THE BEST NIGHTS START AT OUR TABLE. &#8195;</textPath></text>
   </svg>
 </section>

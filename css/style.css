@@ -701,13 +701,12 @@ button{font:inherit;color:inherit}
 }
 .snake__band{fill:none;stroke:var(--rose);stroke-width:74;stroke-linejoin:round;filter:drop-shadow(0 14px 18px rgba(58,49,44,.25))}
 .snake__text{font-family:var(--display);font-size:38px;letter-spacing:.03em;fill:var(--paper)}
-/* on a phone the panel takes the photo's own landscape shape (its
-   595 x 350 viewBox), so the table is seen whole, glass, plate and
-   plant included, and the band is one big upright S-wave across it
-   (main.js swaps the route in) */
+/* on a phone the band takes its own three-row route (main.js swaps it
+   in), drawn to the panel's width, so the whole of it shows. The
+   panel takes that route's shape (600 x 620) */
 @media (max-width:720px){
-  .snake{height:auto;aspect-ratio:595/350}
-  .snake__svg{width:100%}
+  .snake{height:auto;aspect-ratio:600/620;max-height:600px}
+  .snake__svg{width:min(100%,560px)}
 }
 
 /* ============================================================
