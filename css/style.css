@@ -702,11 +702,11 @@ button{font:inherit;color:inherit}
 .snake__band{fill:none;stroke:var(--rose);stroke-width:74;stroke-linejoin:round;filter:drop-shadow(0 14px 18px rgba(58,49,44,.25))}
 .snake__text{font-family:var(--display);font-size:38px;letter-spacing:.03em;fill:var(--paper)}
 /* on a phone the panel takes the photo's own landscape shape (its
-   900 x 530 viewBox), so the table is seen whole, glass, plate and
-   plant included, and the band takes a smaller route (main.js swaps
-   it in) that stays on the open marble between them */
+   595 x 350 viewBox), so the table is seen whole, glass, plate and
+   plant included, and the band is one big upright S-wave across it
+   (main.js swaps the route in) */
 @media (max-width:720px){
-  .snake{height:auto;aspect-ratio:900/530}
+  .snake{height:auto;aspect-ratio:595/350}
   .snake__svg{width:100%}
 }
 
