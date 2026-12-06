@@ -27,6 +27,31 @@
   const fine    = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const motion  = !reduced && window.gsap && window.ScrollTrigger;
 
+  /* Choose a review branch without navigating or moving the page. */
+  const reviewDialog = $('#reviewDialog');
+  if (reviewDialog) {
+    let reviewOpener;
+    $$('[data-review]').forEach(button => button.addEventListener('click', () => {
+      reviewOpener = button;
+      reviewDialog.showModal();
+      $('#reviewDialogTitle').focus({ preventScroll: true });
+      document.documentElement.classList.add('is-locked');
+      window.__lenis?.stop();
+    }));
+    $('[data-review-close]', reviewDialog).addEventListener('click', () => reviewDialog.close());
+    reviewDialog.addEventListener('click', event => {
+      if (event.target === reviewDialog) reviewDialog.close();
+    });
+    $$('a', reviewDialog).forEach(link => link.addEventListener('click', () => reviewDialog.close()));
+    reviewDialog.addEventListener('close', () => {
+      if (!$('dialog[open]')) {
+        document.documentElement.classList.remove('is-locked');
+        window.__lenis?.start();
+      }
+      reviewOpener?.focus({ preventScroll: true });
+    });
+  }
+
   /* Branch pickers: native disclosures, with outside and Escape dismissal. */
   $$('.nav__dropdown').forEach(picker => {
     const closePicker = e => { if (!picker.contains(e.target)) picker.open = false; };

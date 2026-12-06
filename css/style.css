@@ -180,7 +180,7 @@ button{font:inherit;color:inherit}
   transform:translate(-50%,-180%);opacity:0;visibility:hidden;
   transition:transform .5s var(--ease),opacity .5s var(--ease),visibility .5s;
 }
-.order a{
+.order a,.order button{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:48px;padding:12px 18px;border:1px solid rgba(58,49,44,.2);border-radius:999px;
   font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.035em;white-space:nowrap;
@@ -189,9 +189,8 @@ button{font:inherit;color:inherit}
 }
 .order__book{background:var(--rose);color:#fff}
 .order__book:hover{background:var(--rose-dk)}
-.order__review{background:var(--paper);color:var(--cocoa)}
-.order__review:hover{background:var(--cream);border-color:var(--cocoa-soft)}
-.order a:focus-visible,.hero__actions a:focus-visible{outline:3px solid #82A6FF;outline-offset:3px}
+.order button,.hero__actions button{cursor:pointer}
+.order a:focus-visible,.order button:focus-visible,.hero__actions a:focus-visible,.hero__actions button:focus-visible{outline:3px solid #82A6FF;outline-offset:3px}
 .order i{width:.45rem;height:.45rem;border-radius:50%;background:#fff;animation:pulse 1.8s ease-in-out infinite}
 .order.is-on{transform:translate(-50%,0);opacity:1;visibility:visible}
 @keyframes pulse{50%{opacity:.25}}
@@ -1612,15 +1611,17 @@ button{font:inherit;color:inherit}
   margin-bottom:.35rem;font-family:var(--body);font-weight:600;font-size:.72rem;
   letter-spacing:.24em;text-transform:uppercase;color:var(--oak);
 }
-.foot__col > a{
+.foot__col > a,.foot__review{
   position:relative;font-family:var(--display);font-size:clamp(1.2rem,1.8vw,1.6rem);
   letter-spacing:.02em;text-transform:uppercase;line-height:1.1;
 }
-.foot__col > a::after{
+.foot__review{padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.foot__review:focus-visible{outline:3px solid #82A6FF;outline-offset:3px}
+.foot__col > a::after,.foot__review::after{
   content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--rose);
   transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease);
 }
-.foot__col > a:hover::after{transform:scaleX(1);transform-origin:left}
+.foot__col > a:hover::after,.foot__review:hover::after{transform:scaleX(1);transform-origin:left}
 .foot__time{margin-top:.6rem;font-size:.8rem;color:rgba(246,195,210,.7)}
 .foot__time b{font-family:var(--display);font-weight:400;font-size:1.05rem;letter-spacing:.04em;color:var(--pink)}
 .foot__small{max-width:16rem;margin-top:.5rem;font-size:.8rem;line-height:1.5;color:rgba(246,195,210,.7)}
@@ -1691,6 +1692,36 @@ button{font:inherit;color:inherit}
   .foot__sign{height:62vw}
   .foot__base{justify-content:center;text-align:center;padding-bottom:4.5rem}
 }
+
+/* A direct branch choice for every general Google review action. */
+.review-picker{
+  width:min(420px,calc(100% - 32px));max-width:none;max-height:90svh;
+  margin:auto;padding:0;border:0;border-radius:24px;
+  background:var(--paper);color:var(--cocoa);overflow:auto;overscroll-behavior:contain;
+  box-shadow:0 24px 64px -24px rgba(58,49,44,.45);
+}
+.review-picker::backdrop{background:rgba(74,18,43,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.review-picker__body{position:relative;padding:32px 24px 24px}
+.review-picker h2{padding-right:44px;font-size:24px;font-weight:600;line-height:1.2}
+.review-picker p{margin-top:12px;font-size:14px;line-height:1.5;color:var(--cocoa-soft)}
+.review-picker__close{
+  position:absolute;top:12px;right:12px;display:grid;place-items:center;
+  width:44px;height:44px;padding:0;border:0;border-radius:50%;
+  background:transparent;color:var(--cocoa);cursor:pointer;
+}
+.review-picker__close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.review-picker__close:hover{background:var(--pink-lt)}
+.review-picker__branches{display:grid;gap:12px;margin-top:24px}
+.review-picker__branches a{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;
+  padding:16px;border:1px solid rgba(58,49,44,.2);border-radius:16px;background:#fff;
+  font-size:18px;font-weight:600;line-height:1.3;
+  transition:background-color .2s var(--ease),border-color .2s var(--ease);
+}
+.review-picker__branches a:hover{background:var(--pink-lt);border-color:var(--rose)}
+.review-picker__branches small{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--cocoa-soft)}
+.review-picker__branches a > span:last-child{color:var(--rose)}
+.review-picker a:focus-visible,.review-picker button:focus-visible{outline:3px solid #82A6FF;outline-offset:3px}
 
 /* ============================================================
    The sheet — book a table, plan a function, leave feedback.

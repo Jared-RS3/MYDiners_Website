@@ -771,7 +771,7 @@
               <a class="pill pill--act" href="#visit" data-book
                 >Book a table <span aria-hidden="true">&rarr;</span></a
               >
-              <a class="pill pill--review" href="#google-reviews">Leave Review</a>
+              <button class="pill pill--review" type="button" data-review aria-haspopup="dialog" aria-controls="reviewDialog">Leave Review</button>
             </div>
           </div>
         </section>
@@ -2641,7 +2641,7 @@
           <p class="foot__head">Explore</p>
           <a href="#menu">Menu</a>
           <a href="#visit" data-book>Book a table</a>
-          <a href="#google-reviews">Review us on Google</a>
+          <button class="foot__review" type="button" data-review aria-haspopup="dialog" aria-controls="reviewDialog">Review us on Google</button>
           <a href="#visit" data-book data-mode="feedback">Tell us how we did</a>
           <p class="foot__addr">
             PDF menus:
@@ -2722,6 +2722,24 @@
         >
       </div>
     </footer>
+
+    <dialog class="review-picker" id="reviewDialog" aria-labelledby="reviewDialogTitle" aria-describedby="reviewDialogHint" data-lenis-prevent>
+      <div class="review-picker__body">
+        <button class="review-picker__close" type="button" data-review-close aria-label="Close review options">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <h2 id="reviewDialogTitle" tabindex="-1">Leave a Google review</h2>
+        <p id="reviewDialogHint">Which branch did you visit?</p>
+        <div class="review-picker__branches">
+          <a href="https://search.google.com/local/writereview?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE" target="_blank" rel="noopener noreferrer">
+            <span>Rosebank<small>Johannesburg</small></span><span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://search.google.com/local/writereview?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8" target="_blank" rel="noopener noreferrer">
+            <span>Cape Town<small>Claremont</small></span><span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
 
     <!-- ============================================================
      THE SHEET — book a table, or leave feedback, on WhatsApp.
