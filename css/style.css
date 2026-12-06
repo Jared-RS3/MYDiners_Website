@@ -436,8 +436,10 @@ button{font:inherit;color:inherit}
     justify-content:center;flex-wrap:wrap;gap:.5rem;
     padding:0 .75rem;
   }
-  /* sized to the screen, so both pills keep to one row down to a 360px phone */
+  /* sized to the screen. With "Find us" tucked into the first pill,
+     Book a table takes its own row under it on a phone */
   .pill{padding:.6rem .95rem .6rem .75rem;font-size:clamp(.7rem,3.2vw,.8rem)}
+  .pill--info{padding-right:.35rem}
   .hero__shade{
     background:
       linear-gradient(180deg,rgba(34,18,18,.5) 0%,rgba(34,18,18,0) 18%),
@@ -476,6 +478,7 @@ button{font:inherit;color:inherit}
 /* a phone on its side: everything a little smaller */
 @media (min-aspect-ratio:1/1) and (max-height:560px){
   .pill{padding:.5rem .9rem .5rem .7rem;font-size:.76rem}
+  .pill--info{padding-right:.3rem}
   .hero__card{display:none}
 }
 

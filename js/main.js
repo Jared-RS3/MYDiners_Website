@@ -76,7 +76,7 @@
   const petals = $('#petals');
   if (petals && !reduced) {
     const upright = matchMedia('(max-aspect-ratio: 1/1)').matches;
-    const [x0, x1, y0, y1, n] = upright ? [44, 74, 30, 52, 7] : [55, 74, 6, 38, 10];
+    const [x0, x1, y0, y1, n] = upright ? [1, 22, 15, 37, 7] : [38, 52, 16, 44, 10];
     const r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
     let html = '';
     for (let i = 0; i < n; i++) {
@@ -262,7 +262,7 @@
   const BRANCHES = {
     rosebank: {
       name: 'MY Diners Rosebank', where: 'Rosebank, Joburg',
-      wa: '27797222048', waShown: '+27 79 722 2048', tel: '+27102039572', telShown: '010 203 9572',
+      wa: '27656269843', waShown: '+27 65 626 9843', tel: '+27797220248', telShown: '079 722 0248',
       hours: everyDay(['10:00', '24:00']),
       place: 'ChIJ845oJAMNlR4RMRTPZO3nCnE',
       park: 'Park undercover at The Zone @ Rosebank (the entrances are on Oxford Road and Cradock Avenue), then head up to the first floor: we’re shop FF27.',
@@ -270,7 +270,7 @@
     },
     claremont: {
       name: 'MY Diners on Main', where: 'Claremont, Cape Town',
-      wa: '27825675940', waShown: '+27 82 567 5940', tel: '+27824902929', telShown: '082 490 2929',
+      wa: '27678741459', waShown: '+27 67 874 1459', tel: '+27210652028', telShown: '021 065 2028',
       hours: everyDay(['09:30', '24:00']),
       place: 'ChIJRcz_qvZDzB0RZuteDaIWNN8',
       park: 'Park undercover in the Stadium on Main parkade: the entrance is at 25 Stegman Road, off Main Road. Follow the ramps up to Level 1 and our door is straight off the parking deck (same building as Rush Trampolines).',

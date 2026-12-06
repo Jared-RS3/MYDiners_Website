@@ -104,7 +104,12 @@
             "parentOrganization": { "@id": "https://mydinersa.co.za/#brand" },
             "servesCuisine": ["Halal", "Pakistani", "Indian", "Indo-Pak fusion", "Grill"],
             "priceRange": "R",
-            "telephone": "+27102039572",
+            "telephone": "+27797220248",
+            "contactPoint": [
+              { "@type": "ContactPoint", "contactType": "bookings", "telephone": "+27797220248" },
+              { "@type": "ContactPoint", "contactType": "takeaway", "telephone": "+27102039572" },
+              { "@type": "ContactPoint", "contactType": "WhatsApp", "telephone": "+27656269843", "url": "https://wa.me/27656269843" }
+            ],
             "acceptsReservations": true,
             "hasMenu": [
               "https://mydinersa.co.za/menus/my-diners-rosebank-menu.pdf",
@@ -154,7 +159,12 @@
             "parentOrganization": { "@id": "https://mydinersa.co.za/#brand" },
             "servesCuisine": ["Halal", "Pakistani", "Indian", "Indo-Pak fusion", "Grill"],
             "priceRange": "R",
-            "telephone": "+27824902929",
+            "telephone": "+27210652028",
+            "contactPoint": [
+              { "@type": "ContactPoint", "contactType": "bookings", "telephone": "+27210652028" },
+              { "@type": "ContactPoint", "contactType": "takeaway", "telephone": "+27210652020" },
+              { "@type": "ContactPoint", "contactType": "WhatsApp", "telephone": "+27678741459", "url": "https://wa.me/27678741459" }
+            ],
             "acceptsReservations": true,
             "hasMenu": [
               "https://mydinersa.co.za/menus/my-diners-claremont-menu.pdf",
@@ -261,14 +271,14 @@
       rel="preload"
       as="image"
       media="(max-aspect-ratio: 1/1)"
-      imagesrcset="img/hero-claremont2-t1200.webp 1200w, img/hero-claremont2-t1800.webp 1800w"
+      imagesrcset="img/hero-claremont-client-mobile-t1200.webp 1200w, img/hero-claremont-client-mobile-t1800.webp 1800w"
       imagesizes="(max-aspect-ratio: 31/50) 62vh, 100vw"
     />
     <link
       rel="preload"
       as="image"
       media="(min-aspect-ratio: 1001/1000)"
-      imagesrcset="img/hero-claremont2-w1440.webp 1440w, img/hero-claremont2-w1920.webp 1920w, img/hero-claremont2-w2880.webp 2880w, img/hero-claremont2-w3780.webp 3780w"
+      imagesrcset="img/hero-claremont-client-w1440.webp 1440w, img/hero-claremont-client-w1920.webp 1920w, img/hero-claremont-client-w2880.webp 2880w, img/hero-claremont-client-w3840.webp 3840w"
       imagesizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
     />
 
@@ -392,23 +402,12 @@
      the banquette running down the room, full bleed, with their logo
      written across the bottom of it (after the reference they sent),
      and Masala Bhai's pick. Pinned; the About panel slides up over it.
-     PHOTO: a guest's photo from their Google reviews (Azraa Samodien,
-     5 stars, Aug 2026), 24MP, cropped so no guests show and warmed
-     slightly. Get the reviewer's OK, or swap in the client's own shot
-     of the same view, before launch.
-     The previous angle (down the wall to the white bird light, from
-     Noordien Dyers' review) is img/hero-claremont-{tall,wide-md,wide}.webp:
-     to go back, point the <picture> below and the preloads/og:image
-     above at those. img/room-*.webp (their Rosebank interior) is still
-     in img/ too.
-     SHARPNESS: the photo comes in sizes (w1440..w3780 wide, t1200/t1800
-     upright) and the browser picks by screen width AND pixel density,
-     so a retina MacBook gets the 2880 one rather than a 1440 stretched
-     2x. They're cut and sharpened from the original by a script; the
-     largest is the full-resolution crop, so there's no more detail to
-     be had from this photo. Re-exported 4 Dec with a stronger multi-scale
-     sharpen; the softer exports are in backup-pre-hero-hd-2026-12-04/.
-     A properly clearer hero needs an AI upscale or a new photo.
+     PHOTOS: the client's IMG_6105.JPG for wide screens and the closer
+     IMG_6102.JPG for upright screens (both 5712x4284, supplied Dec 2026).
+     Natural colours, exported as responsive WebP images: w1440..w3840
+     wide and mobile-t1200/t1800 framed around the laid dining tables.
+     Preloads match the picture's sources and sizes.
+     Previous review-photo crops remain in img/hero-claremont2-*.webp.
      Earlier heroes are kept exactly as they were, each with a
      RESTORE.txt: backup-pre-slogan-cut-2026-12-04/ (with the FLAVOUR
      FIRST slogan top left), backup-pre-ig-hero-2026-12-03/ (the Rosebank photo
@@ -427,21 +426,23 @@
               <source
                 media="(max-aspect-ratio: 1/1)"
                 srcset="
-                  img/hero-claremont2-t1200.webp 1200w,
-                  img/hero-claremont2-t1800.webp 1800w
+                  img/hero-claremont-client-mobile-t1200.webp 1200w,
+                  img/hero-claremont-client-mobile-t1800.webp 1800w
                 "
                 sizes="(max-aspect-ratio: 31/50) 62vh, 100vw"
               />
               <img
                 id="heroImg"
-                src="img/hero-claremont2-w1920.webp"
+                src="img/hero-claremont-client-w1920.webp"
                 srcset="
-                  img/hero-claremont2-w1440.webp 1440w,
-                  img/hero-claremont2-w1920.webp 1920w,
-                  img/hero-claremont2-w2880.webp 2880w,
-                  img/hero-claremont2-w3780.webp 3780w
+                  img/hero-claremont-client-w1440.webp 1440w,
+                  img/hero-claremont-client-w1920.webp 1920w,
+                  img/hero-claremont-client-w2880.webp 2880w,
+                  img/hero-claremont-client-w3840.webp 3840w
                 "
                 sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+                width="3840"
+                height="2560"
                 alt="Inside MY Diners on Main in Claremont: a cherry blossom tree against the uplit wood wall, the banquette and laid tables with pink flowers running down the long room"
                 fetchpriority="high"
               />
@@ -1825,8 +1826,16 @@
                   <dd>10:00&ndash;midnight</dd>
                 </div>
                 <div>
-                  <dt>Phone</dt>
+                  <dt>Bookings</dt>
+                  <dd><a href="tel:+27797220248">079 722 0248</a></dd>
+                </div>
+                <div>
+                  <dt>Takeaway</dt>
                   <dd><a href="tel:+27102039572">010 203 9572</a></dd>
+                </div>
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd><a href="https://wa.me/27656269843" target="_blank" rel="noopener">065 626 9843</a></dd>
                 </div>
               </dl>
               <div class="branch__park">
@@ -1861,12 +1870,12 @@
                   <a
                     class="branch__act"
                     href="tel:+27102039572"
-                    aria-label="Call 010 203 9572"
-                    ><svg aria-hidden="true"><use href="#i-call" /></svg>Call</a
+                    aria-label="Call Rosebank for takeaway on 010 203 9572"
+                    ><svg aria-hidden="true"><use href="#i-call" /></svg>Takeaway</a
                   >
                   <a
                     class="branch__act"
-                    href="https://wa.me/27797222048"
+                    href="https://wa.me/27656269843"
                     target="_blank"
                     rel="noopener"
                     ><svg aria-hidden="true"><use href="#i-chat" /></svg>WhatsApp</a
@@ -1920,8 +1929,16 @@
                   <dd>09:30&ndash;midnight</dd>
                 </div>
                 <div>
-                  <dt>Phone</dt>
-                  <dd><a href="tel:+27824902929">082 490 2929</a></dd>
+                  <dt>Bookings</dt>
+                  <dd><a href="tel:+27210652028">021 065 2028</a></dd>
+                </div>
+                <div>
+                  <dt>Takeaway</dt>
+                  <dd><a href="tel:+27210652020">021 065 2020</a></dd>
+                </div>
+                <div>
+                  <dt>WhatsApp</dt>
+                  <dd><a href="https://wa.me/27678741459" target="_blank" rel="noopener">067 874 1459</a></dd>
                 </div>
               </dl>
               <!-- The owner says guests can't find the undercover parking.
@@ -1962,13 +1979,13 @@
                   >
                   <a
                     class="branch__act"
-                    href="tel:+27824902929"
-                    aria-label="Call 082 490 2929"
-                    ><svg aria-hidden="true"><use href="#i-call" /></svg>Call</a
+                    href="tel:+27210652020"
+                    aria-label="Call Claremont for takeaway on 021 065 2020"
+                    ><svg aria-hidden="true"><use href="#i-call" /></svg>Takeaway</a
                   >
                   <a
                     class="branch__act"
-                    href="https://wa.me/27825675940"
+                    href="https://wa.me/27678741459"
                     target="_blank"
                     rel="noopener"
                     ><svg aria-hidden="true"><use href="#i-chat" /></svg>WhatsApp</a
@@ -2186,8 +2203,10 @@
             >Rosebank, JHB</a
           >
           <p class="foot__addr">
-            The Zone @ Rosebank &middot;
-            <a href="tel:+27102039572">010 203 9572</a>
+            The Zone @ Rosebank<br />
+            Bookings: <a href="tel:+27797220248">079 722 0248</a><br />
+            Takeaway: <a href="tel:+27102039572">010 203 9572</a><br />
+            WhatsApp: <a href="https://wa.me/27656269843" target="_blank" rel="noopener">065 626 9843</a>
           </p>
           <a
             href="https://www.google.com/maps/search/?api=1&amp;query=MY+Diners+on+Main&amp;query_place_id=ChIJRcz_qvZDzB0RZuteDaIWNN8"
@@ -2196,7 +2215,10 @@
             >Claremont, CT</a
           >
           <p class="foot__addr">
-            91 Main Road &middot; <a href="tel:+27824902929">082 490 2929</a>
+            91 Main Road<br />
+            Bookings: <a href="tel:+27210652028">021 065 2028</a><br />
+            Takeaway: <a href="tel:+27210652020">021 065 2020</a><br />
+            WhatsApp: <a href="https://wa.me/27678741459" target="_blank" rel="noopener">067 874 1459</a>
           </p>
           <p class="foot__time">
             Kitchen time <b id="footClock">--:--</b> &middot; open till midnight
