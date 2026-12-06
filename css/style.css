@@ -53,6 +53,11 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:auto;overflow-x:clip}
+/* Match the compact desktop reference at normal browser zoom.
+   Phone and touch layouts keep their existing size. */
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  html{font-size:80%}
+}
 body{
   margin:0;
   font-family:var(--body);
@@ -131,12 +136,12 @@ button{font:inherit;color:inherit}
 }
 .nav.is-past .nav__brand{opacity:0;transform:translateY(-8px);pointer-events:none}
 .nav__pills{
-  position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;
+  position:relative;display:flex;gap:2px;padding:.25rem;border-radius:999px;
   background:var(--ink);
   box-shadow:0 0 0 1px rgba(246,195,210,.3),0 8px 24px -14px rgba(58,49,44,.6);
 }
 .nav__pills > a,.nav__review summary{
-  display:flex;align-items:center;min-height:44px;
+  display:flex;align-items:center;min-height:2.75rem;
   padding:.45rem .9rem .42rem;border-radius:999px;
   font-family:var(--display);font-size:.95rem;letter-spacing:.03em;text-transform:uppercase;color:var(--pink);
   transition:background-color .25s var(--ease),color .25s var(--ease);
@@ -145,14 +150,14 @@ button{font:inherit;color:inherit}
 .nav__actions{display:flex;gap:2px}
 .nav__dropdown{color:var(--pink)}
 .nav__dropdown summary{
-  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:50%;
   list-style:none;cursor:pointer;
   transition:background-color .2s var(--ease),color .2s var(--ease);
 }
-.nav__review summary{width:auto;min-width:44px;border-radius:999px}
+.nav__review summary{width:auto;min-width:2.75rem;border-radius:999px}
 .nav__dropdown summary::-webkit-details-marker{display:none}
 .nav__dropdown summary:hover,.nav__dropdown[open] summary{background:var(--rose);color:#fff}
-.nav__dropdown summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.nav__dropdown summary svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8}
 .nav__dropdown-menu{
   position:absolute;top:calc(100% + 8px);right:4px;width:min(18rem,calc(100vw - 48px));
   padding:12px;border:1px solid rgba(246,195,210,.3);border-radius:16px;
