@@ -27,6 +27,21 @@
   const fine    = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const motion  = !reduced && window.gsap && window.ScrollTrigger;
 
+  /* Branch pickers: native disclosures, with outside and Escape dismissal. */
+  $$('.nav__dropdown').forEach(picker => {
+    const closePicker = e => { if (!picker.contains(e.target)) picker.open = false; };
+    document.addEventListener('click', closePicker);
+    document.addEventListener('focusin', closePicker);
+    picker.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && picker.open) {
+        picker.open = false;
+        $('summary', picker).focus();
+        e.preventDefault();
+      }
+    });
+    $$('.nav__dropdown-menu a', picker).forEach(a => a.addEventListener('click', () => { picker.open = false; }));
+  });
+
   /* --- on screen ----------------------------------------------------
      .is-live while an element is on (or within `margin` of) the screen.
      The CSS uses it to pause what loops when nobody can see it (the

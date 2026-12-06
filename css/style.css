@@ -131,16 +131,44 @@ button{font:inherit;color:inherit}
 }
 .nav.is-past .nav__brand{opacity:0;transform:translateY(-8px);pointer-events:none}
 .nav__pills{
-  display:flex;gap:2px;padding:4px;border-radius:999px;
+  position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;
   background:var(--ink);
   box-shadow:0 0 0 1px rgba(246,195,210,.3),0 8px 24px -14px rgba(58,49,44,.6);
 }
-.nav__pills a{
+.nav__pills > a,.nav__review summary{
+  display:flex;align-items:center;min-height:44px;
   padding:.45rem .9rem .42rem;border-radius:999px;
   font-family:var(--display);font-size:.95rem;letter-spacing:.03em;text-transform:uppercase;color:var(--pink);
   transition:background-color .25s var(--ease),color .25s var(--ease);
 }
-.nav__pills a:hover{background:var(--rose);color:#fff}
+.nav__pills > a:hover{background:var(--rose);color:#fff}
+.nav__actions{display:flex;gap:2px}
+.nav__dropdown{color:var(--pink)}
+.nav__dropdown summary{
+  display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  list-style:none;cursor:pointer;
+  transition:background-color .2s var(--ease),color .2s var(--ease);
+}
+.nav__review summary{width:auto;min-width:44px;border-radius:999px}
+.nav__dropdown summary::-webkit-details-marker{display:none}
+.nav__dropdown summary:hover,.nav__dropdown[open] summary{background:var(--rose);color:#fff}
+.nav__dropdown summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.nav__dropdown-menu{
+  position:absolute;top:calc(100% + 8px);right:4px;width:min(18rem,calc(100vw - 48px));
+  padding:12px;border:1px solid rgba(246,195,210,.3);border-radius:16px;
+  background:var(--ink);box-shadow:0 12px 24px -12px rgba(58,49,44,.4);
+}
+.nav__dropdown-menu p{padding:4px 12px 8px;font-size:.75rem;color:var(--pink)}
+.nav__dropdown-menu a{
+  display:grid;gap:4px;min-height:48px;padding:12px;border-radius:10px;
+  font-weight:600;font-size:.9rem;color:var(--paper);
+  transition:background-color .2s var(--ease);
+}
+.nav__dropdown-menu a:hover{background:var(--rose-dk)}
+.nav__dropdown-menu small{font-size:.75rem;font-weight:400}
+.nav__pills > a:focus-visible,.nav__dropdown summary:focus-visible,.nav__dropdown-menu a:focus-visible{
+  outline:3px solid #82A6FF;outline-offset:3px;
+}
 
 .order{
   position:fixed;top:1.35rem;left:50%;z-index:61;
@@ -161,7 +189,14 @@ button{font:inherit;color:inherit}
   .nav{padding:1rem}
   .nav__brand{display:none}
   .nav{justify-content:center}
-  .nav__pills a{padding:.4rem .62rem .36rem;font-size:.84rem}
+  .nav__pills > a,.nav__review summary{padding:.4rem .62rem .36rem;font-size:.84rem}
+}
+@media (max-width:380px){
+  .nav__pills{flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:26px}
+  .nav__actions{flex-basis:100%;justify-content:center}
+}
+/* Keep the booking pill clear of the wider navigation on tablets too. */
+@media (max-width:1100px){
   .order{top:auto;bottom:1rem;transform:translate(-50%,180%)}
   .order.is-on{transform:translate(-50%,0)}
 }
@@ -453,27 +488,26 @@ button{font:inherit;color:inherit}
 @media (max-aspect-ratio:1/1) and (min-width:700px){
   .hero__card{display:block}
 }
-/* a phone: Masala Bhai's pick as a small ticket, so the bare wood wall
-   above the tree isn't empty: the dish, its name and price, tilted
-   like the full card. It sits between the nav and the top of the tree */
+/* a phone: a compact ticket tucked to the right, leaving more of the
+   blossom tree visible between the nav and the logo */
 @media (max-aspect-ratio:1/1) and (max-width:699px){
   .hero__card{
-    display:grid;grid-template-columns:4.4rem 1fr;align-items:center;column-gap:.7rem;
-    left:1rem;top:calc(env(safe-area-inset-top) + 15svh);
-    width:15.5rem;max-width:calc(100vw - 3rem);
-    padding:.45rem .9rem .45rem .45rem;border-radius:16px;
+    display:grid;grid-template-columns:3.5rem 1fr;align-items:center;column-gap:.5rem;
+    left:auto;right:max(1.25rem,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 15svh);
+    width:13.5rem;max-width:calc(100vw - 3rem);
+    padding:.4rem .75rem .4rem .4rem;border-radius:16px;
     rotate:-3deg;
   }
   .hero__card-img{grid-row:1/4;aspect-ratio:1;border-radius:11px}
   .hero__card-tag,.hero__card-name{padding:0}
   .hero__card-tag{margin-top:0;font-size:.7rem}
-  .hero__card-name{font-size:1.4rem;white-space:nowrap}
+  .hero__card-name{font-size:1.25rem;white-space:nowrap}
   .hero__card-desc{display:none}
   .hero__card-foot{margin:.2rem 0 0;padding-top:0;border-top:0}
   .hero__card-foot b{font-size:.95rem}
   .hero__card-foot i{font-size:0}
   .hero__card-foot i::after{content:"\2192";font-size:.95rem;font-family:var(--body)}
-  .hero__sticker{width:3.7rem;right:-1rem;top:-1.15rem}
+  .hero__sticker{width:3rem;right:-.65rem;top:-.9rem}
 }
 /* a phone on its side: everything a little smaller */
 @media (min-aspect-ratio:1/1) and (max-height:560px){
