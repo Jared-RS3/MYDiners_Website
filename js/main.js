@@ -61,7 +61,17 @@
   live($('#menu'));
   live($('#pot'));
   live($('#car'));
-  live($('#reviews'), '60% 0px', null, 'is-near');   // layers for its moving parts, made ahead of time
+  const reviewsEl = $('#reviews');
+  let reviewsPrepared = false;
+  live(reviewsEl, `${Math.ceil(innerHeight * 1.5)}px 0px`, near => {
+    if (!near || reviewsPrepared) return;
+    reviewsPrepared = true;
+    // Decode the selected picture source before the scene scrolls into view.
+    $$('img', reviewsEl).forEach(img => {
+      img.loading = 'eager';
+      if (img.decode) img.decode().catch(() => {});
+    });
+  }, 'is-near');
 
   /* --- small things ------------------------------------------------ */
   const year = $('#year');
@@ -1182,19 +1192,23 @@
      section comes up: the room (far) a little less than the page, him
      (near) a little more, so the space between them shows. The word
      swings up from flat into his hands. Transforms only. */
-  const revIn = () => ({ trigger: '#reviews', start: 'top bottom', end: 'top top', scrub: 0.6 });
-  gsap.fromTo('#revRoom', { yPercent: -5 }, { yPercent: 0, ease: 'none', scrollTrigger: revIn() });
-  gsap.set('#revHim', { xPercent: -53.5, x: 0 });
-  gsap.fromTo('#revHim', { yPercent: 22 }, { yPercent: 0, ease: 'none', scrollTrigger: revIn() });
-  const revWord = $('#revWord');
-  if (revWord) {
-    /* the same perspective as the CSS (160cqw of his box) */
-    const persp = () => ($('#revHim').offsetWidth || 900) * 1.6;
-    gsap.fromTo(revWord,
-      { rotationX: 78, yPercent: 35, transformPerspective: persp, transformOrigin: '50% 100%' },
-      { rotationX: 24, yPercent: 0, transformPerspective: persp, ease: 'power2.out',
-        scrollTrigger: { trigger: '#reviews', start: 'top 70%', end: 'top top', scrub: 0.6, invalidateOnRefresh: true } });
-  }
+  const reviewMedia = gsap.matchMedia();
+  reviewMedia.add({ mobile: '(max-width: 720px)', desktop: '(min-width: 721px)' }, context => {
+    const mobile = context.conditions.mobile;
+    const revIn = () => ({ trigger: reviewsEl, start: 'top bottom', end: 'top top', scrub: mobile ? 0.45 : 0.6 });
+    gsap.fromTo('#revRoom', { yPercent: mobile ? -2 : -5 }, { yPercent: 0, ease: 'none', scrollTrigger: revIn() });
+    gsap.set('#revHim', { xPercent: -53.5, x: 0 });
+    gsap.fromTo('#revHim', { yPercent: mobile ? 8 : 22 }, { yPercent: 0, ease: 'none', scrollTrigger: revIn() });
+    const revWord = $('#revWord');
+    if (revWord) {
+      /* the same perspective as the CSS (160cqw of his box) */
+      const persp = () => ($('#revHim').offsetWidth || 900) * 1.6;
+      gsap.fromTo(revWord,
+        { rotationX: mobile ? 48 : 78, yPercent: mobile ? 12 : 35, transformPerspective: persp, transformOrigin: '50% 100%' },
+        { rotationX: 24, yPercent: 0, transformPerspective: persp, ease: 'power2.out',
+          scrollTrigger: { trigger: reviewsEl, start: 'top 70%', end: 'top top', scrub: mobile ? 0.45 : 0.6, invalidateOnRefresh: true } });
+    }
+  });
   /* on a desk, the pointer moves the camera a little: the room slides
      against him, the way a real room would behind someone close */
   if (fine && $('#revStage')) {
@@ -1207,7 +1221,6 @@
     }, { passive: true });
   }
   /* the little comments only fall while the section is on screen */
-  const reviewsEl = $('#reviews');
   if (reviewsEl && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => reviewsEl.classList.toggle('is-live', e.isIntersecting))
       .observe(reviewsEl);
@@ -1236,8 +1249,7 @@
     /* "2 / 6" on each card, shown on a phone */
     cards.forEach((c, i) => { const h = $('header', c); if (h) h.dataset.n = `${i + 1} / ${cards.length}`; });
 
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 721px)', () => {
+    reviewMedia.add('(min-width: 721px)', () => {
       const tl = gsap.timeline({
         scrollTrigger: { trigger: '#reviews', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true }
       });
@@ -1253,26 +1265,28 @@
       });
       tl.to({}, { duration: 1 });            // a beat with all six up before it lets go
     });
-    /* a phone: one card at a time, in the same place under him. The
-       first is there as the section arrives; then, every stretch of
-       the hold, the card on show fades away quickly and the next drops
-       in from just above, flat. The swaps are short and the rests long,
-       so wherever the scroll stops there is one quote to read. The last
-       stays for a beat. autoAlpha hides the ones off duty (visibility),
-       so nothing paints them. */
-    mm.add('(max-width: 720px)', () => {
+    /* Phones crossfade with a small vertical movement, without scale
+       or rotation. Leave each quote a readable rest between swaps.
+       Measure the hold against the stable frame so browser chrome
+       changes do not move the transition points. */
+    reviewMedia.add('(max-width: 720px)', () => {
+      gsap.set(cards, { autoAlpha: 0, y: 16 });
+      gsap.set(cards[0], { autoAlpha: 1, y: 0 });
       const tl = gsap.timeline({
-        scrollTrigger: { trigger: '#reviews', start: 'top top', end: 'bottom bottom', scrub: 0.3 }
+        scrollTrigger: {
+          trigger: reviewsEl, start: 'top top',
+          end: () => `+=${Math.max(1, reviewsEl.offsetHeight - $('.reviews__pin', reviewsEl).offsetHeight)}`,
+          scrub: 0.55, invalidateOnRefresh: true
+        }
       });
       cards.forEach((c, i) => {
         if (!i) return;
-        const at = i - 0.5;
-        /* the old one is gone before the new one shows, so two never overlap */
-        tl.to(cards[i - 1], { autoAlpha: 0, y: 10, scale: 0.97, duration: 0.1, ease: 'power1.in' }, at)
-          .fromTo(c, { autoAlpha: 0, y: -36, scale: 0.95, rotate: (parseFloat(c.dataset.tilt) || 0) * 0.6 },
-            { autoAlpha: 1, y: 0, scale: 1, rotate: 0, duration: 0.24, ease: 'power3.out' }, at + 0.1);
+        const at = i - 0.35;
+        tl.to(cards[i - 1], { autoAlpha: 0, y: -12, duration: 0.32, ease: 'power1.inOut' }, at)
+          .fromTo(c, { autoAlpha: 0, y: 16 },
+            { autoAlpha: 1, y: 0, duration: 0.48, ease: 'power2.out' }, at + 0.08);
       });
-      tl.to({}, { duration: 0.5 });
+      tl.to({}, { duration: 0.7 });
     });
   }
 
