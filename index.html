@@ -219,8 +219,8 @@
               {
                 "@type": "ContactPoint",
                 "contactType": "WhatsApp",
-                "telephone": "+27678741459",
-                "url": "https://wa.me/27678741459"
+                "telephone": "+27609308148",
+                "url": "https://wa.me/27609308148"
               }
             ],
             "acceptsReservations": true,
@@ -648,7 +648,9 @@
 
     <!-- floats in once the hero is covered (bottom of the screen on a phone) -->
     <div class="order" id="order">
-      <a class="order__book" href="#visit" data-book><i aria-hidden="true"></i>Book a Table</a>
+      <a class="order__book" href="#visit" data-book
+        ><i aria-hidden="true"></i>Book a Table</a
+      >
     </div>
 
     <main>
@@ -770,7 +772,15 @@
               <a class="pill pill--act" href="#visit" data-book
                 >Book a table <span aria-hidden="true">&rarr;</span></a
               >
-              <button class="pill pill--review" type="button" data-review aria-haspopup="dialog" aria-controls="reviewDialog">Leave Review</button>
+              <button
+                class="pill pill--review"
+                type="button"
+                data-review
+                aria-haspopup="dialog"
+                aria-controls="reviewDialog"
+              >
+                Leave Review
+              </button>
             </div>
           </div>
         </section>
@@ -802,13 +812,13 @@
             </svg>
             <img
               id="potImg"
-              src="img/special-biryani.webp"
+              src="img/special-tikka.webp"
               srcset="
-                img/special-biryani-sm.webp  600w,
-                img/special-biryani.webp    1200w
+                img/special-tikka-sm.webp  560w,
+                img/special-tikka.webp    1080w
               "
               sizes="(max-width: 720px) 80vw, 560px"
-              alt="A bowl of chicken palau, Pakistani pulao, with peas, fried onions and curry leaves"
+              alt="Our signature chicken tikka on a white plate with chips, roti, red onion, tomato, a cup of salad and a pot of chilli sauce"
               loading="lazy"
             />
           </div>
@@ -839,20 +849,20 @@
             <!-- first, because it arrives here from About (see the traveller in main.js) -->
             <figure
               class="car__item"
-              data-name="Chicken Palau"
-              data-desc="Pakistani pulao: basmati cooked in the pot with the chicken and whole spices, peas through it and fried onions on top. Lamb, beef or veg palau too."
-              data-price="From R117.95"
+              data-name="Chicken Tikka"
+              data-desc="Our signature dish, the one that started it all in 1996. Halal chicken marinated in the Diner&rsquo;s Special masala, straight off the open fire. Quarter, half or full."
+              data-price="From R134.95"
             >
               <div class="car__tilt">
                 <img
-                  id="carBiryani"
-                  src="img/special-biryani.webp"
+                  id="carSignature"
+                  src="img/special-tikka.webp"
                   srcset="
-                    img/special-biryani-sm.webp  600w,
-                    img/special-biryani.webp    1200w
+                    img/special-tikka-sm.webp  560w,
+                    img/special-tikka.webp    1080w
                   "
                   sizes="(max-width: 720px) 78vw, 540px"
-                  alt="A bowl of chicken palau, Pakistani pulao, with peas, fried onions and curry leaves"
+                  alt="Our signature chicken tikka on a white plate with chips, roti, red onion, tomato, a cup of salad and a pot of chilli sauce"
                 />
               </div>
             </figure>
@@ -861,19 +871,19 @@
            Food-41; the chicken palau is from the Food-16 table spread -->
             <figure
               class="car__item"
-              data-name="Chicken Tikka"
-              data-desc="The one that started it all in 1996. Halal chicken marinated in the Diner&rsquo;s Special masala, straight off the open fire. Quarter, half or full."
-              data-price="From R134.95"
+              data-name="Chicken Palau"
+              data-desc="Pakistani pulao: basmati cooked in the pot with the chicken and whole spices, peas through it and fried onions on top. Lamb, beef or veg palau too."
+              data-price="From R117.95"
             >
               <div class="car__tilt">
                 <img
-                  src="img/special-tikka.webp"
+                  src="img/special-biryani.webp"
                   srcset="
-                    img/special-tikka-sm.webp  560w,
-                    img/special-tikka.webp    1080w
+                    img/special-biryani-sm.webp  600w,
+                    img/special-biryani.webp    1200w
                   "
                   sizes="(max-width: 720px) 78vw, 540px"
-                  alt="Chicken tikka on a white plate with chips, roti, red onion, tomato, a cup of salad and a pot of chilli sauce"
+                  alt="A bowl of chicken palau, Pakistani pulao, with peas, fried onions and curry leaves"
                 />
               </div>
             </figure>
@@ -939,13 +949,13 @@
 
           <div class="car__foot">
             <div class="car__info" aria-live="polite">
-              <p class="car__name" id="carName">Chicken Palau</p>
+              <p class="car__name" id="carName">Chicken Tikka</p>
               <p class="car__desc" id="carDesc">
-                Pakistani pulao: basmati cooked in the pot with the chicken and
-                whole spices, peas through it and fried onions on top. Lamb,
-                beef or veg palau too.
+                Our signature dish, the one that started it all in 1996. Halal
+                chicken marinated in the Diner&rsquo;s Special masala, straight
+                off the open fire. Quarter, half or full.
               </p>
-              <p class="car__price" id="carPrice">From R117.95</p>
+              <p class="car__price" id="carPrice">From R134.95</p>
             </div>
 
             <div class="car__controls">
@@ -1583,7 +1593,14 @@
                 media="(max-width: 1100px)"
                 srcset="img/rev-room-md.webp"
               />
-              <img src="img/rev-room.webp" alt="" loading="lazy" decoding="async" width="2560" height="1600" />
+              <img
+                src="img/rev-room.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="2560"
+                height="1600"
+              />
             </picture>
             <div class="reviews__him" id="revHim">
               <h2 class="reviews__word" id="revWord">Reviews</h2>
@@ -2337,10 +2354,10 @@
                   <dt>WhatsApp</dt>
                   <dd>
                     <a
-                      href="https://wa.me/27678741459"
+                      href="https://wa.me/27609308148"
                       target="_blank"
                       rel="noopener"
-                      >067 874 1459</a
+                      >060 930 8148</a
                     >
                   </dd>
                 </div>
@@ -2390,7 +2407,7 @@
                   >
                   <a
                     class="branch__act"
-                    href="https://wa.me/27678741459"
+                    href="https://wa.me/27609308148"
                     target="_blank"
                     rel="noopener"
                     ><svg aria-hidden="true"><use href="#i-chat" /></svg
@@ -2628,8 +2645,8 @@
             Bookings: <a href="tel:+27210652028">021 065 2028</a><br />
             Takeaway: <a href="tel:+27210652020">021 065 2020</a><br />
             WhatsApp:
-            <a href="https://wa.me/27678741459" target="_blank" rel="noopener"
-              >067 874 1459</a
+            <a href="https://wa.me/27609308148" target="_blank" rel="noopener"
+              >060 930 8148</a
             >
           </p>
           <p class="foot__time">
@@ -2640,7 +2657,15 @@
           <p class="foot__head">Explore</p>
           <a href="#menu">Menu</a>
           <a href="#visit" data-book>Book a table</a>
-          <button class="foot__review" type="button" data-review aria-haspopup="dialog" aria-controls="reviewDialog">Review us on Google</button>
+          <button
+            class="foot__review"
+            type="button"
+            data-review
+            aria-haspopup="dialog"
+            aria-controls="reviewDialog"
+          >
+            Review us on Google
+          </button>
           <a href="#visit" data-book data-mode="feedback">Tell us how we did</a>
           <p class="foot__addr">
             PDF menus:
@@ -2722,19 +2747,42 @@
       </div>
     </footer>
 
-    <dialog class="review-picker" id="reviewDialog" aria-labelledby="reviewDialogTitle" aria-describedby="reviewDialogHint" data-lenis-prevent>
+    <dialog
+      class="review-picker"
+      id="reviewDialog"
+      aria-labelledby="reviewDialogTitle"
+      aria-describedby="reviewDialogHint"
+      data-lenis-prevent
+    >
       <div class="review-picker__body">
-        <button class="review-picker__close" type="button" data-review-close aria-label="Close review options">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        <button
+          class="review-picker__close"
+          type="button"
+          data-review-close
+          aria-label="Close review options"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
         </button>
         <h2 id="reviewDialogTitle" tabindex="-1">Leave a Google review</h2>
         <p id="reviewDialogHint">Which branch did you visit?</p>
         <div class="review-picker__branches">
-          <a href="https://search.google.com/local/writereview?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE" target="_blank" rel="noopener noreferrer">
-            <span>Rosebank<small>Johannesburg</small></span><span aria-hidden="true">&rarr;</span>
+          <a
+            href="https://search.google.com/local/writereview?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Rosebank<small>Johannesburg</small></span
+            ><span aria-hidden="true">&rarr;</span>
           </a>
-          <a href="https://search.google.com/local/writereview?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8" target="_blank" rel="noopener noreferrer">
-            <span>Cape Town<small>Claremont</small></span><span aria-hidden="true">&rarr;</span>
+          <a
+            href="https://search.google.com/local/writereview?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Cape Town<small>Claremont</small></span
+            ><span aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </div>
