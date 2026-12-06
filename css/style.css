@@ -1004,7 +1004,10 @@ button{font:inherit;color:inherit}
      large viewport fills the screen; cards stay inside the small one. */
   .reviews__pin{height:100vh;height:100lvh}
   .reviews__owner{filter:none}
-  .reviews__word{font-size:clamp(3rem,15vw,4.5rem)}
+  .reviews__word{
+    bottom:calc(88% + clamp(.25rem,1.5svh,.75rem));
+    font-size:clamp(3rem,15vw,4.5rem);
+  }
   .reviews__cards{
     bottom:auto;height:100vh;height:100svh;
     grid-template-columns:1fr;justify-items:center;
@@ -1032,6 +1035,13 @@ button{font:inherit;color:inherit}
   .reviews__stage{
     bottom:auto;height:100vh;height:100dvh;
     container-type:size;
+  }
+  /* Fill the gap below the card with the existing blush and berry
+     colours. Start behind the card's lower edge, clear of his face. */
+  .reviews__stage::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;z-index:2;
+    height:calc(6rem + env(safe-area-inset-bottom));pointer-events:none;
+    background:linear-gradient(180deg,rgba(246,195,210,0),var(--pink) 50%,color-mix(in srgb,var(--pink) 55%,var(--ink-2)));
   }
   /* Keep the blossom and ceiling in the photo, with tables below its crop. */
   .reviews__room{inset:-5% -10% -60%}
