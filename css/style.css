@@ -521,6 +521,14 @@ button{font:inherit;color:inherit}
   .hero__card{display:none}
 }
 
+/* Slightly smaller phone pills, with generous touch targets. */
+@media (max-width:699px){
+  .hero__pills .pill{position:relative;gap:.5rem;padding:.5rem .85rem .5rem .65rem;font-size:clamp(.7rem,3.2vw,.75rem)}
+  .hero__pills .pill--info{padding-right:.3rem}
+  .hero__pills .pill__flower{width:1rem;height:1rem}
+  .hero__pills .pill::before{content:"";position:absolute;top:50%;left:0;right:0;height:100%;min-height:44px;transform:translateY(-50%)}
+}
+
 /* ============================================================
    About — About.png, with the letters assembling as you scroll
    ============================================================ */
