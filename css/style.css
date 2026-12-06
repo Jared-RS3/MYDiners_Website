@@ -1004,6 +1004,7 @@ button{font:inherit;color:inherit}
      large viewport fills the screen; cards stay inside the small one. */
   .reviews__pin{height:100vh;height:100lvh}
   .reviews__owner{filter:none}
+  .reviews__word{font-size:clamp(3rem,15vw,4.5rem)}
   .reviews__cards{
     bottom:auto;height:100vh;height:100svh;
     grid-template-columns:1fr;justify-items:center;
@@ -1024,39 +1025,34 @@ button{font:inherit;color:inherit}
   .reviews__drops{--k:0}
   .reviews__drops .drop--r{--k:.5}
 }
-/* An upright phone has a photograph above a cream quote area. Anchor
-   the owner to the photograph's bottom edge, so his cut-out cannot
-   float above exposed tables. The quotes reserve their natural height;
-   the photo takes the remaining space, without a fade over either image. */
+/* On upright phones, compact quote cards sit over the owner's torso.
+   The scene and cards follow the visible viewport together, so there
+   is no separate bottom panel or gap when the address bar retracts. */
 @media (max-width:720px) and (max-aspect-ratio:4/5){
-  .reviews{--reviews-headroom:6.25rem}
-  .reviews__pin{
-    display:grid;grid-template-rows:minmax(0,1fr) auto;
-    padding-bottom:calc(100lvh - 100svh);background:var(--paper);
-  }
   .reviews__stage{
-    position:relative;inset:auto;grid-row:1;min-height:0;
+    bottom:auto;height:100vh;height:100dvh;
     container-type:size;
   }
   /* Keep the blossom and ceiling in the photo, with tables below its crop. */
   .reviews__room{inset:-5% -10% -60%}
   .reviews__him{
-    --hw:min(150vw,(100vh - 21rem) * 1.17);
+    --hw:min(190vw,(100vh - 4rem) * 1.24);
     top:auto;bottom:0;width:var(--hw);
   }
   @supports (height:1cqh){
     /* Leave room above the hands for the sign and the fixed navigation. */
-    .reviews__him{--hw:min(150vw,(100cqh - var(--reviews-headroom)) * 1.17)}
+    .reviews__him{--hw:min(190vw,(100cqh - 4rem) * 1.24)}
   }
   .reviews__cards{
-    position:relative;inset:auto;grid-row:2;height:auto;min-height:0;
-    padding:1.25rem 1.25rem calc(4.75rem + env(safe-area-inset-bottom));
-    row-gap:0;background:var(--paper);
+    height:100vh;height:100dvh;
+    padding:0 1rem calc(4.5rem + env(safe-area-inset-bottom));
+    row-gap:0;background:transparent;
   }
   .review:nth-child(n){
-    align-self:start;width:min(22rem,100%);padding:0;
-    border-radius:0;box-shadow:none;background:transparent;
+    align-self:end;width:min(22rem,100%);padding:.625rem 1rem;
+    border-radius:16px;background:var(--paper);
   }
+  .review p{font-size:1rem;line-height:1.45}
 }
 /* a phone on its side: the card goes to the bottom right, off his
    face and the word, beside the Book button */
@@ -1073,7 +1069,7 @@ button{font:inherit;color:inherit}
   .reviews__cards{
     top:auto;display:flex;align-items:flex-end;gap:.75rem;
     overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
-    padding-inline:1.25rem;pointer-events:auto;
+    padding-inline:1rem;pointer-events:auto;
   }
   .review:nth-child(n){flex:0 0 auto;scroll-snap-align:center}
 }
