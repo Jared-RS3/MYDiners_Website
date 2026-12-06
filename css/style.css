@@ -1036,13 +1036,15 @@ button{font:inherit;color:inherit}
   /* Keep the blossom and ceiling in the photo, with tables below its crop. */
   .reviews__room{inset:-5% -10% -60%}
   .reviews__him{
-    --hw:min(190vw,(100vh - 4rem) * 1.24);
-    top:auto;bottom:0;width:var(--hw);
+    --hw:min(130vw,(100vh - 9.5rem) * 1.24);
+    /* Both hands fit inside the scene; the lower cut-out ends behind the card. */
+    top:auto;bottom:calc(5.5rem + env(safe-area-inset-bottom));width:var(--hw);
   }
   @supports (height:1cqh){
     /* Leave room above the hands for the sign and the fixed navigation. */
-    .reviews__him{--hw:min(190vw,(100cqh - 4rem) * 1.24)}
+    .reviews__him{--hw:min(130vw,(100cqh - 9.5rem) * 1.24)}
   }
+  .reviews__word{font-size:clamp(3.5rem,22vw,6.25rem)}
   .reviews__cards{
     height:100vh;height:100dvh;
     padding:0 1rem calc(4.5rem + env(safe-area-inset-bottom));
