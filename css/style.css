@@ -121,7 +121,7 @@ button{font:inherit;color:inherit}
 .btn--pdf small{font-weight:500;font-size:.72rem;letter-spacing:.02em;text-transform:none;opacity:.6}
 
 /* ============================================================
-   Nav + the floating order pill
+   Nav + the floating actions
    ============================================================ */
 .nav{
   position:fixed;inset:0 0 auto 0;z-index:60;
@@ -140,7 +140,7 @@ button{font:inherit;color:inherit}
   background:var(--ink);
   box-shadow:0 0 0 1px rgba(246,195,210,.3),0 8px 24px -14px rgba(58,49,44,.6);
 }
-.nav__pills > a,.nav__review summary{
+.nav__pills > a{
   display:flex;align-items:center;min-height:2.75rem;
   padding:.45rem .9rem .42rem;border-radius:999px;
   font-family:var(--display);font-size:.95rem;letter-spacing:.03em;text-transform:uppercase;color:var(--pink);
@@ -154,7 +154,6 @@ button{font:inherit;color:inherit}
   list-style:none;cursor:pointer;
   transition:background-color .2s var(--ease),color .2s var(--ease);
 }
-.nav__review summary{width:auto;min-width:2.75rem;border-radius:999px}
 .nav__dropdown summary::-webkit-details-marker{display:none}
 .nav__dropdown summary:hover,.nav__dropdown[open] summary{background:var(--rose);color:#fff}
 .nav__dropdown summary svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8}
@@ -177,32 +176,35 @@ button{font:inherit;color:inherit}
 
 .order{
   position:fixed;top:1.35rem;left:50%;z-index:61;
-  display:inline-flex;align-items:center;gap:.55rem;
-  padding:.62rem 1.2rem;border-radius:999px;
-  background:var(--rose);color:#fff;
-  font-family:var(--body);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;
-  box-shadow:0 12px 26px -10px rgba(202,47,96,.6);
-  transform:translate(-50%,-180%);opacity:0;
-  transition:transform .5s var(--ease),opacity .5s var(--ease),background-color .25s;
+  display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px);
+  transform:translate(-50%,-180%);opacity:0;visibility:hidden;
+  transition:transform .5s var(--ease),opacity .5s var(--ease),visibility .5s;
 }
+.order a{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 18px;border:1px solid rgba(58,49,44,.2);border-radius:999px;
+  font-family:var(--body);font-weight:600;font-size:12px;letter-spacing:.035em;white-space:nowrap;
+  box-shadow:0 8px 20px -14px rgba(58,49,44,.45);
+  transition:background-color .2s var(--ease),border-color .2s var(--ease);
+}
+.order__book{background:var(--rose);color:#fff}
+.order__book:hover{background:var(--rose-dk)}
+.order__review{background:var(--paper);color:var(--cocoa)}
+.order__review:hover{background:var(--cream);border-color:var(--cocoa-soft)}
+.order a:focus-visible,.hero__actions a:focus-visible{outline:3px solid #82A6FF;outline-offset:3px}
 .order i{width:.45rem;height:.45rem;border-radius:50%;background:#fff;animation:pulse 1.8s ease-in-out infinite}
-.order.is-on{transform:translate(-50%,0);opacity:1}
-.order:hover{background:var(--rose-dk)}
+.order.is-on{transform:translate(-50%,0);opacity:1;visibility:visible}
 @keyframes pulse{50%{opacity:.25}}
 
 @media (max-width:720px){
   .nav{padding:1rem}
   .nav__brand{display:none}
   .nav{justify-content:center}
-  .nav__pills > a,.nav__review summary{padding:.4rem .62rem .36rem;font-size:.84rem}
+  .nav__pills > a{padding:.4rem .62rem .36rem;font-size:.84rem}
 }
-@media (max-width:380px){
-  .nav__pills{flex-wrap:wrap;justify-content:center;max-width:100%;border-radius:26px}
-  .nav__actions{flex-basis:100%;justify-content:center}
-}
-/* Keep the booking pill clear of the wider navigation on tablets too. */
+/* Keep the actions clear of the navigation on tablets and phones. */
 @media (max-width:1100px){
-  .order{top:auto;bottom:1rem;transform:translate(-50%,180%)}
+  .order{top:auto;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,180%)}
   .order.is-on{transform:translate(-50%,0)}
 }
 
@@ -422,6 +424,9 @@ button{font:inherit;color:inherit}
   padding:0 clamp(1rem,2.2vw,1.6rem);
   pointer-events:none;
 }
+.hero__actions{display:flex;align-items:center;gap:8px}
+.hero__actions .pill{min-height:48px;justify-content:center;white-space:nowrap}
+.pill--review:hover{background:rgba(48,14,30,.62);border-color:var(--paper)}
 .pill{
   pointer-events:auto;
   display:inline-flex;align-items:center;gap:.6rem;
@@ -476,8 +481,8 @@ button{font:inherit;color:inherit}
     justify-content:center;flex-wrap:wrap;gap:.5rem;
     padding:0 .75rem;
   }
-  /* sized to the screen. With "Find us" tucked into the first pill,
-     Book a table takes its own row under it on a phone */
+  /* The visit pill sits above the paired booking and review actions. */
+  .hero__actions{justify-content:center;flex-basis:100%}
   .pill{padding:.6rem .95rem .6rem .75rem;font-size:clamp(.7rem,3.2vw,.8rem)}
   .pill--info{padding-right:.35rem}
   .hero__shade{

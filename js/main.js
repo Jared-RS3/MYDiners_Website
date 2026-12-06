@@ -646,7 +646,7 @@
     addEventListener('hashchange', fromHash);
   }
 
-  /* with no scroll effects, the floating Book button is simply on */
+  /* with no scroll effects, the floating actions are simply on */
   if (!motion) $('#order')?.classList.add('is-on');
 
   /* things that lean toward the pointer */
@@ -957,7 +957,7 @@
     }));
   }
 
-  /* nav: the brand bows out and the order pill drops in once About
+  /* nav: the brand bows out and the floating actions drop in once About
      has covered the hero */
   const nav = $('#nav'), order = $('#order');
   ScrollTrigger.create({

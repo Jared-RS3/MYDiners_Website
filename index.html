@@ -610,28 +610,6 @@
         <a href="#menu">Menu</a>
         <a href="#visit">Visit</a>
         <div class="nav__actions">
-          <details class="nav__dropdown nav__review" id="navReview">
-            <summary>Review</summary>
-            <div class="nav__dropdown-menu">
-              <p>Leave a Google review</p>
-              <a
-                href="https://search.google.com/local/writereview?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Leave a Google review for MY Diners Rosebank"
-              >
-                Rosebank <small>Johannesburg</small>
-              </a>
-              <a
-                href="https://search.google.com/local/writereview?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Leave a Google review for MY Diners Claremont"
-              >
-                Claremont <small>Cape Town</small>
-              </a>
-            </div>
-          </details>
           <details class="nav__dropdown" id="navSocial">
             <summary aria-label="Instagram profiles" title="Instagram">
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -669,7 +647,10 @@
     </header>
 
     <!-- floats in once the hero is covered (bottom of the screen on a phone) -->
-    <a class="order" id="order" href="#visit" data-book><i></i>Book a Table</a>
+    <div class="order" id="order">
+      <a class="order__book" href="#visit" data-book><i aria-hidden="true"></i>Book a Table</a>
+      <a class="order__review" href="#google-reviews">Leave Review</a>
+    </div>
 
     <main>
       <!-- ============================================================
@@ -786,9 +767,12 @@
                 ><span class="pill__go-txt">Find us</span></span
               ></a
             >
-            <a class="pill pill--act" href="#visit" data-book
-              >Book a table <span aria-hidden="true">&rarr;</span></a
-            >
+            <div class="hero__actions">
+              <a class="pill pill--act" href="#visit" data-book
+                >Book a table <span aria-hidden="true">&rarr;</span></a
+              >
+              <a class="pill pill--review" href="#google-reviews">Leave Review</a>
+            </div>
           </div>
         </section>
 
