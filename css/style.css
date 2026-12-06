@@ -819,10 +819,7 @@ button{font:inherit;color:inherit}
    rate as the section arrives (main.js), so the room reads as a
    real space behind him rather than a flat backdrop.
    ============================================================ */
-.reviews{
-  --reviews-lilac:#B68BC4;
-  background:var(--pink);
-}
+.reviews{background:var(--cocoa)}
 /* the frame is the screen as it is right now (dvh): on a phone the
    address bar slides away as you scroll, and a frame the height of
    the screen with the bar showing (svh) left a strip of the section's
@@ -1008,11 +1005,6 @@ button{font:inherit;color:inherit}
     grid-template-columns:1fr;justify-items:center;
     align-content:end;padding:0 0 calc(4.75rem + env(safe-area-inset-bottom));
   }
-  .reviews__stage::after{
-    content:"";position:absolute;left:0;right:0;bottom:0;top:46%;
-    background:linear-gradient(180deg,rgba(246,195,210,0),rgba(246,195,210,.86) 44%,var(--pink) 65%,var(--reviews-lilac));
-    pointer-events:none;
-  }
   .review:nth-child(n){grid-column:1;grid-row:1;width:min(22rem,calc(100vw - 2.5rem));margin:0}
   .review{align-self:end;padding:.95rem 1.15rem 1rem;border-radius:16px;box-shadow:0 12px 28px -16px rgba(90,22,52,.3)}
   .review header{justify-content:space-between}
@@ -1031,9 +1023,8 @@ button{font:inherit;color:inherit}
 /* an upright phone: he hangs from the top, so the word he holds sits
    just under the label (he used to stand on the bottom edge, which
    left the top half of the screen to the ceiling). His width (--hw) is
-   capped on short screens so his face stays clear of the card. Below
-   his chest the room fades to pink and lilac, which hides where the cut-out
-   ends and gives the card a calm ground */
+   capped on short screens so his face stays clear of the card. The
+   owner and restaurant remain fully visible without a colour overlay. */
 @media (max-width:720px) and (max-aspect-ratio:4/5){
   .reviews{
     --hw:min(140vw,(100vh - 25rem) * 2.6);
@@ -1042,10 +1033,6 @@ button{font:inherit;color:inherit}
   }
   @supports (height:100svh){ .reviews{--hw:min(140vw,(100svh - 25rem) * 2.6)} }
   .reviews__him{top:var(--ht);bottom:auto;width:var(--hw)}
-  .reviews__stage::after{
-    top:calc(var(--ht) + var(--hw) * .5);
-    background:linear-gradient(180deg,rgba(246,195,210,0),rgba(246,195,210,.9) calc(var(--hw) * .22),var(--pink) calc(var(--hw) * .3),var(--reviews-lilac));
-  }
 }
 /* a phone on its side: the card goes to the bottom right, off his
    face and the word, beside the Book button */
