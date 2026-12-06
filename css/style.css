@@ -1025,19 +1025,39 @@ button{font:inherit;color:inherit}
   .reviews__drops{--k:0}
   .reviews__drops .drop--r{--k:.5}
 }
-/* an upright phone: he hangs from the top, so the word he holds sits
-   just under the label (he used to stand on the bottom edge, which
-   left the top half of the screen to the ceiling). His width (--hw) is
-   capped on short screens so his face stays clear of the card. The
-   owner and restaurant remain fully visible without a colour overlay. */
+/* An upright phone has a photograph above a cream quote area. Anchor
+   the owner to the photograph's bottom edge, so his cut-out cannot
+   float above exposed tables. The quotes reserve their natural height;
+   the photo takes the remaining space, without a fade over either image. */
 @media (max-width:720px) and (max-aspect-ratio:4/5){
-  .reviews{
-    --hw:min(140vw,(100vh - 25rem) * 2.6);
-    /* the word's top edge is ~4.8% of his width above his box */
-    --ht:calc(clamp(4.4rem,9vh,5.6rem) + 3.4rem + var(--hw) * .048);
+  .reviews{--reviews-headroom:6.25rem}
+  .reviews__pin{
+    display:grid;grid-template-rows:minmax(0,1fr) auto;
+    padding-bottom:calc(100lvh - 100svh);background:var(--paper);
   }
-  @supports (height:100svh){ .reviews{--hw:min(140vw,(100svh - 25rem) * 2.6)} }
-  .reviews__him{top:var(--ht);bottom:auto;width:var(--hw)}
+  .reviews__stage{
+    position:relative;inset:auto;grid-row:1;min-height:0;
+    container-type:size;
+  }
+  /* Keep the blossom and ceiling in the photo, with tables below its crop. */
+  .reviews__room{inset:-5% -10% -60%}
+  .reviews__him{
+    --hw:min(150vw,(100vh - 21rem) * 1.17);
+    top:auto;bottom:0;width:var(--hw);
+  }
+  @supports (height:1cqh){
+    /* Leave room above the hands for the sign and the fixed navigation. */
+    .reviews__him{--hw:min(150vw,(100cqh - var(--reviews-headroom)) * 1.17)}
+  }
+  .reviews__cards{
+    position:relative;inset:auto;grid-row:2;height:auto;min-height:0;
+    padding:1.25rem 1.25rem calc(4.75rem + env(safe-area-inset-bottom));
+    row-gap:0;background:var(--paper);
+  }
+  .review:nth-child(n){
+    align-self:start;width:min(22rem,100%);padding:0;
+    border-radius:0;box-shadow:none;background:transparent;
+  }
 }
 /* a phone on its side: the card goes to the bottom right, off his
    face and the word, beside the Book button */
