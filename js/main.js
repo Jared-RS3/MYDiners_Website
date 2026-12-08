@@ -1503,8 +1503,8 @@
 
   /* --- reviews on a phone: a row you swipe --------------------------
      "2 / 6" on each card (the CSS shows it on a phone). While most of
-     the section is on screen the row moves on by itself every few
-     seconds. A sideways swipe takes over for a moment; a few seconds
+     the section is on screen the row moves on by itself: about a
+     second after it arrives, then every few seconds. A sideways swipe takes over for a moment; a few seconds
      after the finger lifts it carries on by itself from that card.
      Up and down scroll the page as normal: nothing here holds the
      page or follows its scroll. */
@@ -1572,10 +1572,12 @@
     new IntersectionObserver(
       ([e]) => {
         seen = e.isIntersecting;
-        if (seen) run();
+        /* the first move comes almost at once, so it's plain the row
+           moves before anyone scrolls on */
+        if (seen) run(1100);
         else clearTimeout(timer);
       },
-      { threshold: 0.6 },
+      { threshold: 0.5 },
     ).observe(reviewsEl);
   }
 

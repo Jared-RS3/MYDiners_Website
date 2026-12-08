@@ -1561,6 +1561,170 @@
       </section>
 
       <!-- ============================================================
+     REVIEWS — the owner holds the word up, in his own restaurant.
+     Four depths, back to front, each moving at its own rate as you
+     scroll in, so the room reads as a real space behind him:
+       room   the client's 8000px shoot of the Rosebank room
+              (Interior-1), so the background is as sharp as he is.
+              The aisle's vanishing point sits behind his chin, the
+              blossom tree above his hands
+       word   REVIEWS, held up over his head and tilted back, the way
+              a sign held overhead looks from below. It swings up into
+              his hands as the section arrives
+       him    the footer's arms-up cut-out (MY Diners' own reel
+              DdquMRyOLLl @116.1s) at the reel's full resolution
+       cards  the quotes, on top
+     Was: Interior-3 zoomed in, and the reel still on phones;
+     backup-pre-reviews-perspective-2026-12-04/.
+     These are real, public things people have posted about MY
+     Diners on Instagram (Nov 2025 to Nov 2026), not invented
+     reviews. Before launch: ask the posters if their words can be
+     used (and credit their handles), or swap in Google reviews.
+     ============================================================ -->
+      <section class="panel reviews" id="reviews">
+        <div class="reviews__pin">
+          <div class="reviews__stage" id="revStage">
+            <picture class="reviews__room" id="revRoom">
+              <source
+                media="(max-aspect-ratio: 4/5)"
+                srcset="img/rev-room-tall.webp"
+              />
+              <source
+                media="(max-width: 1100px)"
+                srcset="img/rev-room-md.webp"
+              />
+              <img
+                src="img/rev-room.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="2560"
+                height="1600"
+              />
+            </picture>
+            <div class="reviews__him" id="revHim">
+              <h2 class="reviews__word" id="revWord">Reviews</h2>
+              <img
+                class="reviews__owner"
+                src="img/rev-owner.webp"
+                alt="The owner of MY Diners in a pink hoodie, arms up, holding the word Reviews over his head in the restaurant"
+                loading="lazy"
+                decoding="async"
+                width="1380"
+                height="1110"
+              />
+              <!-- a few comments slipping out of his fingers and drifting
+             down, outward, clear of his face. Snippets of the real
+             quotes on the cards below. Decorative, so hidden from
+             screen readers; CSS loops them while the section is on
+             screen (main.js toggles .is-live). One 6s loop for all, starts
+             spaced so no two leave the same hand together -->
+              <div class="reviews__drops" aria-hidden="true">
+                <span
+                  class="drop drop--l"
+                  style="--d: 0s; --t: 6s; --dx: -9cqw; --r: -22deg"
+                  ><span>&ldquo;9.95/10&rdquo;</span></span
+                >
+                <span
+                  class="drop drop--r"
+                  style="--d: -1s; --t: 6s; --dx: 13cqw; --r: 18deg"
+                  ><span>&ldquo;Best in Joburg&rdquo;</span></span
+                >
+                <span
+                  class="drop drop--l"
+                  style="--d: -2s; --t: 6s; --dx: -13cqw; --r: 14deg"
+                  ><span>&ldquo;Hands down&rdquo;</span></span
+                >
+                <span
+                  class="drop drop--r"
+                  style="--d: -4s; --t: 6s; --dx: 11cqw; --r: -16deg"
+                  ><span>&ldquo;Evening therapy&rdquo;</span></span
+                >
+                <span
+                  class="drop drop--l"
+                  style="--d: -4s; --t: 6s; --dx: -6cqw; --r: 24deg"
+                  ><span>&#10084;</span></span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- <p class="label label--center reviews__label">
+            <i></i>What people are posting
+          </p> -->
+          <div class="reviews__cards">
+            <article class="review" data-speed="1.2" data-tilt="-4">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;One of the best chicken tikka spots yet, right in the
+                heart of Rosebank.&rdquo;
+              </p>
+              <h3>Food reel &middot; Rosebank</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="0.8" data-tilt="3">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;Best food in Johannesburg, hands down. 9.95/10.&rdquo;
+              </p>
+              <h3>Food reel &middot; Rosebank</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="1.0" data-tilt="5">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;Some places serve a meal and others serve up an entire
+                experience!&rdquo;
+              </p>
+              <h3>Food blogger &middot; Claremont</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="1.3" data-tilt="-3">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;Our farewell dinner was an incredible culinary
+                experience!&rdquo;
+              </p>
+              <h3>Farewell dinner &middot; Rosebank</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="0.9" data-tilt="-5">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>&ldquo;Excellent value for top quality food.&rdquo;</p>
+              <h3>Travel creator</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="1.15" data-tilt="4">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;My kind of evening therapy: food from My Diners on
+                Main.&rdquo;
+              </p>
+              <h3>Regular &middot; Claremont</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
      OCCASIONS — a statement that fills in, then a drifting row
      ============================================================ -->
       <section class="panel occasions" id="occasions">
@@ -2063,170 +2227,6 @@
                 >directions &rarr;</a
               >
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-     REVIEWS — the owner holds the word up, in his own restaurant.
-     Four depths, back to front, each moving at its own rate as you
-     scroll in, so the room reads as a real space behind him:
-       room   the client's 8000px shoot of the Rosebank room
-              (Interior-1), so the background is as sharp as he is.
-              The aisle's vanishing point sits behind his chin, the
-              blossom tree above his hands
-       word   REVIEWS, held up over his head and tilted back, the way
-              a sign held overhead looks from below. It swings up into
-              his hands as the section arrives
-       him    the footer's arms-up cut-out (MY Diners' own reel
-              DdquMRyOLLl @116.1s) at the reel's full resolution
-       cards  the quotes, on top
-     Was: Interior-3 zoomed in, and the reel still on phones;
-     backup-pre-reviews-perspective-2026-12-04/.
-     These are real, public things people have posted about MY
-     Diners on Instagram (Nov 2025 to Nov 2026), not invented
-     reviews. Before launch: ask the posters if their words can be
-     used (and credit their handles), or swap in Google reviews.
-     ============================================================ -->
-      <section class="panel reviews" id="reviews">
-        <div class="reviews__pin">
-          <div class="reviews__stage" id="revStage">
-            <picture class="reviews__room" id="revRoom">
-              <source
-                media="(max-aspect-ratio: 4/5)"
-                srcset="img/rev-room-tall.webp"
-              />
-              <source
-                media="(max-width: 1100px)"
-                srcset="img/rev-room-md.webp"
-              />
-              <img
-                src="img/rev-room.webp"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                width="2560"
-                height="1600"
-              />
-            </picture>
-            <div class="reviews__him" id="revHim">
-              <h2 class="reviews__word" id="revWord">Reviews</h2>
-              <img
-                class="reviews__owner"
-                src="img/rev-owner.webp"
-                alt="The owner of MY Diners in a pink hoodie, arms up, holding the word Reviews over his head in the restaurant"
-                loading="lazy"
-                decoding="async"
-                width="1380"
-                height="1110"
-              />
-              <!-- a few comments slipping out of his fingers and drifting
-             down, outward, clear of his face. Snippets of the real
-             quotes on the cards below. Decorative, so hidden from
-             screen readers; CSS loops them while the section is on
-             screen (main.js toggles .is-live). One 6s loop for all, starts
-             spaced so no two leave the same hand together -->
-              <div class="reviews__drops" aria-hidden="true">
-                <span
-                  class="drop drop--l"
-                  style="--d: 0s; --t: 6s; --dx: -9cqw; --r: -22deg"
-                  ><span>&ldquo;9.95/10&rdquo;</span></span
-                >
-                <span
-                  class="drop drop--r"
-                  style="--d: -1s; --t: 6s; --dx: 13cqw; --r: 18deg"
-                  ><span>&ldquo;Best in Joburg&rdquo;</span></span
-                >
-                <span
-                  class="drop drop--l"
-                  style="--d: -2s; --t: 6s; --dx: -13cqw; --r: 14deg"
-                  ><span>&ldquo;Hands down&rdquo;</span></span
-                >
-                <span
-                  class="drop drop--r"
-                  style="--d: -4s; --t: 6s; --dx: 11cqw; --r: -16deg"
-                  ><span>&ldquo;Evening therapy&rdquo;</span></span
-                >
-                <span
-                  class="drop drop--l"
-                  style="--d: -4s; --t: 6s; --dx: -6cqw; --r: 24deg"
-                  ><span>&#10084;</span></span
-                >
-              </div>
-            </div>
-          </div>
-          <!-- <p class="label label--center reviews__label">
-            <i></i>What people are posting
-          </p> -->
-          <div class="reviews__cards">
-            <article class="review" data-speed="1.2" data-tilt="-4">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;One of the best chicken tikka spots yet, right in the
-                heart of Rosebank.&rdquo;
-              </p>
-              <h3>Food reel &middot; Rosebank</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="0.8" data-tilt="3">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;Best food in Johannesburg, hands down. 9.95/10.&rdquo;
-              </p>
-              <h3>Food reel &middot; Rosebank</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="1.0" data-tilt="5">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;Some places serve a meal and others serve up an entire
-                experience!&rdquo;
-              </p>
-              <h3>Food blogger &middot; Claremont</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="1.3" data-tilt="-3">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;Our farewell dinner was an incredible culinary
-                experience!&rdquo;
-              </p>
-              <h3>Farewell dinner &middot; Rosebank</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="0.9" data-tilt="-5">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>&ldquo;Excellent value for top quality food.&rdquo;</p>
-              <h3>Travel creator</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="1.15" data-tilt="4">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;My kind of evening therapy: food from My Diners on
-                Main.&rdquo;
-              </p>
-              <h3>Regular &middot; Claremont</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
           </div>
         </div>
       </section>
