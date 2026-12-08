@@ -2381,11 +2381,16 @@ button {
   .reviews {
     height: auto;
   }
-  /* Keep the scene steady as the browser chrome slides away. The
-     large viewport fills the screen; cards stay inside the small one. */
+  /* The frame, the scene and the cards are all one fixed height: the
+     screen with the browser's bars showing (svh). The section scrolls
+     past like any other now, so nothing in it may follow the bars as
+     they slide in and out: a frame of the full screen (lvh) with a
+     scene of the screen as it is right now (dvh) left a strip of the
+     section's brown under the scene, and re-sized and moved the owner,
+     the word and the cards on every scroll. */
   .reviews__pin {
     height: 100vh;
-    height: 100lvh;
+    height: 100svh;
   }
   .reviews__owner {
     filter: none;
@@ -2480,13 +2485,13 @@ button {
   }
 }
 /* On upright phones, compact quote cards sit over the owner's torso.
-   The scene and cards follow the visible viewport together, so there
-   is no separate bottom panel or gap when the address bar retracts. */
+   The scene and cards share the frame's fixed height (svh, above), so
+   there is no gap under them and nothing moves as the bars slide. */
 @media (max-width: 720px) and (max-aspect-ratio: 4/5) {
   .reviews__stage {
     bottom: auto;
     height: 100vh;
-    height: 100dvh;
+    height: 100svh;
     container-type: size;
   }
   /* Fill the gap below the card with the existing blush and berry
@@ -2530,7 +2535,7 @@ button {
   }
   .reviews__cards {
     height: 100vh;
-    height: 100dvh;
+    height: 100svh;
     padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
     background: transparent;
   }
