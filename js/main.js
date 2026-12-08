@@ -15,7 +15,9 @@
      spiral     a line of type running along a band over the marble
      reviews    the room, the word and the owner arrive at three
                 different speeds, the word swings up into his hands;
-                quote cards pop in one by one and stick around him
+                quote cards drop out of his hands one by one and stick
+                around him. A phone gets one unpinned screen with a
+                row of the quotes to swipe
      occasions  the statement fills in word by word
      visit      a single fade-up on arrival; nothing tied to the scroll
    ===================================================================== */
@@ -1394,6 +1396,82 @@
     );
   }
 
+  /* --- reviews on a phone: a row you swipe --------------------------
+     "2 / 6" on each card (the CSS shows it on a phone). While most of
+     the section is on screen the row moves on by itself every few
+     seconds; the first sideways swipe stops that for good, and from
+     then on it's theirs. Up and down scroll the page as normal:
+     nothing here holds the page or follows its scroll. */
+  const revCards = $$(".review");
+  revCards.forEach((c, i) => {
+    const h = $("header", c);
+    if (h) h.dataset.n = `${i + 1} / ${revCards.length}`;
+  });
+  const revRow = $(".reviews__cards");
+  if (
+    revRow &&
+    revCards.length > 1 &&
+    !reduced &&
+    "IntersectionObserver" in window
+  ) {
+    const phone = matchMedia("(max-width: 720px)");
+    let timer = 0,
+      held = false,
+      touching = false,
+      x0 = 0,
+      y0 = 0;
+    const hold = () => {
+      held = true;
+      clearInterval(timer);
+    };
+    revRow.addEventListener(
+      "touchstart",
+      (e) => {
+        touching = true;
+        x0 = e.touches[0].clientX;
+        y0 = e.touches[0].clientY;
+      },
+      { passive: true },
+    );
+    revRow.addEventListener(
+      "touchmove",
+      (e) => {
+        const dx = Math.abs(e.touches[0].clientX - x0),
+          dy = Math.abs(e.touches[0].clientY - y0);
+        if (dx > 12 && dx > dy) hold();
+      },
+      { passive: true },
+    );
+    ["touchend", "touchcancel"].forEach((t) =>
+      revRow.addEventListener(t, () => (touching = false), { passive: true }),
+    );
+    /* the scroll position that centres a card in the row */
+    const centre = (c) =>
+      c.offsetLeft + c.offsetWidth / 2 - revRow.clientWidth / 2;
+    const next = () => {
+      if (held || touching || document.hidden || !phone.matches) return;
+      const now = revRow.scrollLeft;
+      let at = 0;
+      revCards.forEach((c, i) => {
+        if (
+          Math.abs(centre(c) - now) < Math.abs(centre(revCards[at]) - now)
+        )
+          at = i;
+      });
+      revRow.scrollTo({
+        left: centre(revCards[(at + 1) % revCards.length]),
+        behavior: "smooth",
+      });
+    };
+    new IntersectionObserver(
+      ([e]) => {
+        clearInterval(timer);
+        if (e.isIntersecting && !held) timer = setInterval(next, 4500);
+      },
+      { threshold: 0.6 },
+    ).observe(reviewsEl);
+  }
+
   if (!motion) return;
 
   /* ================================================================ */
@@ -1858,7 +1936,7 @@
       reviewsEl.classList.toggle("is-live", e.isIntersecting),
     ).observe(reviewsEl);
   }
-  const cards = $$(".review");
+  const cards = revCards;
   const him = $("#revHim");
   if (cards.length && him) {
     /* a computer: the cards drop out of his hands one at a time while
@@ -1886,12 +1964,7 @@
       );
       return { x: hx - cx, y: hy - cy };
     };
-    /* "2 / 6" on each card, shown on a phone */
-    cards.forEach((c, i) => {
-      const h = $("header", c);
-      if (h) h.dataset.n = `${i + 1} / ${cards.length}`;
-    });
-
+    /* (phones get the swipe row above, no drop and no pin) */
     reviewMedia.add("(min-width: 721px)", () => {
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -1941,39 +2014,6 @@
           );
       });
       tl.to({}, { duration: 1 }); // a beat with all six up before it lets go
-    });
-    /* Phones crossfade with a small vertical movement, without scale
-       or rotation. Leave each quote a readable rest between swaps.
-       Measure the hold against the stable frame so browser chrome
-       changes do not move the transition points. */
-    reviewMedia.add("(max-width: 720px)", () => {
-      gsap.set(cards, { autoAlpha: 0, y: 16 });
-      gsap.set(cards[0], { autoAlpha: 1, y: 0 });
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: reviewsEl,
-          start: "top top",
-          end: () =>
-            `+=${Math.max(1, reviewsEl.offsetHeight - $(".reviews__pin", reviewsEl).offsetHeight)}`,
-          scrub: 0.55,
-          invalidateOnRefresh: true,
-        },
-      });
-      cards.forEach((c, i) => {
-        if (!i) return;
-        const at = i - 0.35;
-        tl.to(
-          cards[i - 1],
-          { autoAlpha: 0, y: -12, duration: 0.32, ease: "power1.inOut" },
-          at,
-        ).fromTo(
-          c,
-          { autoAlpha: 0, y: 16 },
-          { autoAlpha: 1, y: 0, duration: 0.48, ease: "power2.out" },
-          at + 0.08,
-        );
-      });
-      tl.to({}, { duration: 0.7 });
     });
   }
 

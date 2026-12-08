@@ -2369,17 +2369,17 @@ button {
   }
 }
 
-/* a phone. No room either side of him, so the quotes take turns in
-   one place at the bottom of the frame: one card at a time, flat and
-   in readable type, swapped as you scroll (main.js), with "2 / 6" on
-   it so it's clear there are more. The pile of six tilted cards they
-   used to land on hid each other and his face. */
+/* a phone. No room either side of him, so the quotes sit in one row
+   along the bottom of the frame that you swipe through, flat and in
+   readable type, with the next card peeking in at the edge and
+   "2 / 6" on each so it's clear there are more. The row moves on by
+   itself every few seconds until you touch it (main.js). */
 @media (max-width: 720px) {
-  /* a little longer than on a computer, so each quote gets a rest
-     of about a third of a screen's scroll */
+  /* one screen, nothing pinned: the quotes used to be swapped as you
+     scrolled, over three screens of a page that didn't move, and
+     people took that for the end of the site */
   .reviews {
-    height: 320vh;
-    height: 320svh;
+    height: auto;
   }
   /* Keep the scene steady as the browser chrome slides away. The
      large viewport fills the screen; cards stay inside the small one. */
@@ -2394,23 +2394,35 @@ button {
     bottom: calc(88% + clamp(0.25rem, 1.5svh, 0.75rem));
     font-size: clamp(3rem, 15vw, 4.5rem);
   }
+  /* the row spans the visible screen so its cards sit on its bottom
+     edge; up and down still scroll the page through it */
   .reviews__cards {
+    --cw: min(22rem, calc(100vw - 3.5rem));
     bottom: auto;
     height: 100vh;
     height: 100svh;
-    grid-template-columns: 1fr;
-    justify-items: center;
-    align-content: end;
-    padding: 0 0 calc(4.75rem + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    pointer-events: auto;
+    padding: 0 max(1.75rem, (100vw - var(--cw)) / 2)
+      calc(4.75rem + env(safe-area-inset-bottom));
+  }
+  .reviews__cards::-webkit-scrollbar {
+    display: none;
   }
   .review:nth-child(n) {
-    grid-column: 1;
-    grid-row: 1;
-    width: min(22rem, calc(100vw - 2.5rem));
+    flex: 0 0 var(--cw);
+    width: var(--cw);
     margin: 0;
+    scroll-snap-align: center;
   }
   .review {
-    align-self: end;
     padding: 0.95rem 1.15rem 1rem;
     border-radius: 16px;
     box-shadow: 0 12px 28px -16px rgba(90, 22, 52, 0.3);
@@ -2511,13 +2523,10 @@ button {
   .reviews__cards {
     height: 100vh;
     height: 100dvh;
-    padding: 0 1rem calc(4.5rem + env(safe-area-inset-bottom));
-    row-gap: 0;
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
     background: transparent;
   }
   .review:nth-child(n) {
-    align-self: end;
-    width: min(22rem, 100%);
     padding: 0.625rem 1rem;
     border-radius: 16px;
     background: var(--paper);
@@ -2527,44 +2536,24 @@ button {
     line-height: 1.45;
   }
 }
-/* a phone on its side: the card goes to the bottom right, off his
+/* a phone on its side: the row narrows to the bottom right, off his
    face and the word, beside the Book button */
 @media (max-width: 720px) and (min-aspect-ratio: 1/1) {
   .reviews__cards {
-    justify-items: end;
-    align-content: end;
-    padding: 0 2.5vw 1rem;
-  }
-  .review:nth-child(n) {
-    width: min(16rem, 36vw);
+    --cw: min(16rem, 36vw);
+    left: auto;
+    width: calc(var(--cw) + 3rem);
+    padding: 0 1.5rem 1rem;
   }
   .review p {
     font-size: 0.92rem;
   }
 }
-/* without motion nothing swaps the cards or needs the long hold, so
-   the section is one screen tall, and on a phone the cards sit in a
-   row along the bottom that you swipe through */
+/* without motion nothing drops the cards or needs the long hold, so
+   the section is one screen tall on a computer too */
 @media (prefers-reduced-motion: reduce) {
   .reviews {
     height: auto;
-  }
-}
-@media (prefers-reduced-motion: reduce) and (max-width: 720px) {
-  .reviews__cards {
-    top: auto;
-    display: flex;
-    align-items: flex-end;
-    gap: 0.75rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding-inline: 1rem;
-    pointer-events: auto;
-  }
-  .review:nth-child(n) {
-    flex: 0 0 auto;
-    scroll-snap-align: center;
   }
 }
 
