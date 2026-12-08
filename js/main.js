@@ -236,6 +236,111 @@
     });
   }
 
+  /* the occasions row by hand. It drifts on its CSS animation; a
+     sideways drag, swipe or trackpad scroll winds that animation's
+     clock instead, so the row follows the finger, glides a little
+     after letting go, and a moment later drifts on from there. Up and
+     down are left to the page (touch-action: pan-y in the CSS). */
+  if (track && rail && !reduced && track.getAnimations) {
+    const drift = () =>
+      track.getAnimations().find((a) => a.animationName === "rail");
+    /* how far one loop of the drift moves the row: -50% - 0.75rem */
+    const span = () =>
+      track.offsetWidth / 2 +
+        (parseFloat(getComputedStyle(track).columnGap) || 0) / 2 || 1;
+    const nudge = (dx) => {
+      const a = drift();
+      if (!a) return;
+      const dur = a.effect.getComputedTiming().duration;
+      const t = (a.currentTime || 0) - (dx * dur) / span();
+      a.currentTime = ((t % dur) + dur) % dur;
+    };
+    let id = null,
+      decided = false,
+      dragging = false,
+      x0 = 0,
+      y0 = 0,
+      lastX = 0,
+      lastT = 0,
+      v = 0,
+      glide = 0,
+      rest = 0;
+    const hold = () => {
+      clearTimeout(rest);
+      cancelAnimationFrame(glide);
+      rail.classList.add("is-held");
+    };
+    const letGo = (ms = 1500) => {
+      clearTimeout(rest);
+      rest = setTimeout(() => rail.classList.remove("is-held"), ms);
+    };
+    rail.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      id = e.pointerId;
+      decided = dragging = false;
+      x0 = lastX = e.clientX;
+      y0 = e.clientY;
+      lastT = e.timeStamp;
+      v = 0;
+    });
+    rail.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== id) return;
+      if (!decided) {
+        const dx = Math.abs(e.clientX - x0),
+          dy = Math.abs(e.clientY - y0);
+        if (dx < 6 && dy < 6) return;
+        decided = true;
+        if (dy > dx) return (id = null); // scrolling the page
+        dragging = true;
+        hold();
+        rail.classList.add("is-dragging");
+        try {
+          rail.setPointerCapture(id);
+        } catch (err) {}
+      }
+      if (!dragging) return;
+      const dx = e.clientX - lastX,
+        dt = Math.max(1, e.timeStamp - lastT);
+      nudge(dx);
+      v = 0.8 * (dx / dt) + 0.2 * v;
+      lastX = e.clientX;
+      lastT = e.timeStamp;
+    });
+    const end = (e) => {
+      if (e.pointerId !== id) return;
+      id = null;
+      if (!dragging) return;
+      dragging = false;
+      rail.classList.remove("is-dragging");
+      if (e.timeStamp - lastT > 90) v = 0; // held still before letting go
+      let t = performance.now();
+      const step = (now) => {
+        const dt = Math.min(48, now - t);
+        t = now;
+        nudge(v * dt);
+        v *= Math.pow(0.94, dt / 16);
+        if (Math.abs(v) > 0.02) glide = requestAnimationFrame(step);
+        else letGo();
+      };
+      glide = requestAnimationFrame(step);
+    };
+    rail.addEventListener("pointerup", end);
+    rail.addEventListener("pointercancel", end);
+    rail.addEventListener("dragstart", (e) => e.preventDefault());
+    /* a trackpad's sideways scroll */
+    rail.addEventListener(
+      "wheel",
+      (e) => {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        hold();
+        nudge(-e.deltaX * (e.deltaMode === 1 ? 16 : 1));
+        letGo();
+      },
+      { passive: false },
+    );
+  }
+
   /* FAQ: one open at a time */
   $$(".qa").forEach((d) =>
     d.addEventListener("toggle", () => {
@@ -1399,9 +1504,10 @@
   /* --- reviews on a phone: a row you swipe --------------------------
      "2 / 6" on each card (the CSS shows it on a phone). While most of
      the section is on screen the row moves on by itself every few
-     seconds; the first sideways swipe stops that for good, and from
-     then on it's theirs. Up and down scroll the page as normal:
-     nothing here holds the page or follows its scroll. */
+     seconds. A sideways swipe takes over for a moment; a few seconds
+     after the finger lifts it carries on by itself from that card.
+     Up and down scroll the page as normal: nothing here holds the
+     page or follows its scroll. */
   const revCards = $$(".review");
   revCards.forEach((c, i) => {
     const h = $("header", c);
@@ -1416,40 +1522,13 @@
   ) {
     const phone = matchMedia("(max-width: 720px)");
     let timer = 0,
-      held = false,
-      touching = false,
-      x0 = 0,
-      y0 = 0;
-    const hold = () => {
-      held = true;
-      clearInterval(timer);
-    };
-    revRow.addEventListener(
-      "touchstart",
-      (e) => {
-        touching = true;
-        x0 = e.touches[0].clientX;
-        y0 = e.touches[0].clientY;
-      },
-      { passive: true },
-    );
-    revRow.addEventListener(
-      "touchmove",
-      (e) => {
-        const dx = Math.abs(e.touches[0].clientX - x0),
-          dy = Math.abs(e.touches[0].clientY - y0);
-        if (dx > 12 && dx > dy) hold();
-      },
-      { passive: true },
-    );
-    ["touchend", "touchcancel"].forEach((t) =>
-      revRow.addEventListener(t, () => (touching = false), { passive: true }),
-    );
+      seen = false,
+      touching = false;
     /* the scroll position that centres a card in the row */
     const centre = (c) =>
       c.offsetLeft + c.offsetWidth / 2 - revRow.clientWidth / 2;
     const next = () => {
-      if (held || touching || document.hidden || !phone.matches) return;
+      if (touching || document.hidden || !phone.matches) return;
       const now = revRow.scrollLeft;
       let at = 0;
       revCards.forEach((c, i) => {
@@ -1463,10 +1542,38 @@
         behavior: "smooth",
       });
     };
+    /* the next move comes `wait` ms from now, then every 4.5s */
+    const run = (wait = 4500) => {
+      clearTimeout(timer);
+      if (!seen) return;
+      timer = setTimeout(function step() {
+        next();
+        timer = setTimeout(step, 4500);
+      }, wait);
+    };
+    revRow.addEventListener(
+      "touchstart",
+      () => {
+        touching = true;
+        clearTimeout(timer);
+      },
+      { passive: true },
+    );
+    ["touchend", "touchcancel"].forEach((t) =>
+      revRow.addEventListener(
+        t,
+        () => {
+          touching = false;
+          run(5500);
+        },
+        { passive: true },
+      ),
+    );
     new IntersectionObserver(
       ([e]) => {
-        clearInterval(timer);
-        if (e.isIntersecting && !held) timer = setInterval(next, 4500);
+        seen = e.isIntersecting;
+        if (seen) run();
+        else clearTimeout(timer);
       },
       { threshold: 0.6 },
     ).observe(reviewsEl);

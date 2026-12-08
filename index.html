@@ -1561,475 +1561,6 @@
       </section>
 
       <!-- ============================================================
-     REVIEWS — the owner holds the word up, in his own restaurant.
-     Four depths, back to front, each moving at its own rate as you
-     scroll in, so the room reads as a real space behind him:
-       room   the client's 8000px shoot of the Rosebank room
-              (Interior-1), so the background is as sharp as he is.
-              The aisle's vanishing point sits behind his chin, the
-              blossom tree above his hands
-       word   REVIEWS, held up over his head and tilted back, the way
-              a sign held overhead looks from below. It swings up into
-              his hands as the section arrives
-       him    the footer's arms-up cut-out (MY Diners' own reel
-              DdquMRyOLLl @116.1s) at the reel's full resolution
-       cards  the quotes, on top
-     Was: Interior-3 zoomed in, and the reel still on phones;
-     backup-pre-reviews-perspective-2026-12-04/.
-     These are real, public things people have posted about MY
-     Diners on Instagram (Nov 2025 to Nov 2026), not invented
-     reviews. Before launch: ask the posters if their words can be
-     used (and credit their handles), or swap in Google reviews.
-     ============================================================ -->
-      <section class="panel reviews" id="reviews">
-        <div class="reviews__pin">
-          <div class="reviews__stage" id="revStage">
-            <picture class="reviews__room" id="revRoom">
-              <source
-                media="(max-aspect-ratio: 4/5)"
-                srcset="img/rev-room-tall.webp"
-              />
-              <source
-                media="(max-width: 1100px)"
-                srcset="img/rev-room-md.webp"
-              />
-              <img
-                src="img/rev-room.webp"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                width="2560"
-                height="1600"
-              />
-            </picture>
-            <div class="reviews__him" id="revHim">
-              <h2 class="reviews__word" id="revWord">Reviews</h2>
-              <img
-                class="reviews__owner"
-                src="img/rev-owner.webp"
-                alt="The owner of MY Diners in a pink hoodie, arms up, holding the word Reviews over his head in the restaurant"
-                loading="lazy"
-                decoding="async"
-                width="1380"
-                height="1110"
-              />
-              <!-- a few comments slipping out of his fingers and drifting
-             down, outward, clear of his face. Snippets of the real
-             quotes on the cards below. Decorative, so hidden from
-             screen readers; CSS loops them while the section is on
-             screen (main.js toggles .is-live). One 6s loop for all, starts
-             spaced so no two leave the same hand together -->
-              <div class="reviews__drops" aria-hidden="true">
-                <span
-                  class="drop drop--l"
-                  style="--d: 0s; --t: 6s; --dx: -9cqw; --r: -22deg"
-                  ><span>&ldquo;9.95/10&rdquo;</span></span
-                >
-                <span
-                  class="drop drop--r"
-                  style="--d: -1s; --t: 6s; --dx: 13cqw; --r: 18deg"
-                  ><span>&ldquo;Best in Joburg&rdquo;</span></span
-                >
-                <span
-                  class="drop drop--l"
-                  style="--d: -2s; --t: 6s; --dx: -13cqw; --r: 14deg"
-                  ><span>&ldquo;Hands down&rdquo;</span></span
-                >
-                <span
-                  class="drop drop--r"
-                  style="--d: -4s; --t: 6s; --dx: 11cqw; --r: -16deg"
-                  ><span>&ldquo;Evening therapy&rdquo;</span></span
-                >
-                <span
-                  class="drop drop--l"
-                  style="--d: -4s; --t: 6s; --dx: -6cqw; --r: 24deg"
-                  ><span>&#10084;</span></span
-                >
-              </div>
-            </div>
-          </div>
-          <!-- <p class="label label--center reviews__label">
-            <i></i>What people are posting
-          </p> -->
-          <div class="reviews__cards">
-            <article class="review" data-speed="1.2" data-tilt="-4">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;One of the best chicken tikka spots yet, right in the
-                heart of Rosebank.&rdquo;
-              </p>
-              <h3>Food reel &middot; Rosebank</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="0.8" data-tilt="3">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;Best food in Johannesburg, hands down. 9.95/10.&rdquo;
-              </p>
-              <h3>Food reel &middot; Rosebank</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="1.0" data-tilt="5">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;Some places serve a meal and others serve up an entire
-                experience!&rdquo;
-              </p>
-              <h3>Food blogger &middot; Claremont</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="1.3" data-tilt="-3">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;Our farewell dinner was an incredible culinary
-                experience!&rdquo;
-              </p>
-              <h3>Farewell dinner &middot; Rosebank</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="0.9" data-tilt="-5">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>&ldquo;Excellent value for top quality food.&rdquo;</p>
-              <h3>Travel creator</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-            <article class="review" data-speed="1.15" data-tilt="4">
-              <header>
-                <span class="review__av" aria-hidden="true">&ldquo;</span
-                ><span class="review__src">On Instagram</span>
-              </header>
-              <p>
-                &ldquo;My kind of evening therapy: food from My Diners on
-                Main.&rdquo;
-              </p>
-              <h3>Regular &middot; Claremont</h3>
-              <i class="review__spark" aria-hidden="true"></i>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-     GOOGLE REVIEWS — the bill. Pick your table and a slip prints out
-     of the card machine. Everything on it is ticked except "Your
-     review", which the waiter has circled in pen. The stub at the
-     bottom is the button: it opens Google's "write a review" box for
-     that branch (by place ID) and tears off, and the box gets its tick.
-     Every visitor gets the same link whatever they thought of the
-     meal: nothing here asks for a rating first (Google doesn't allow
-     sending only the happy ones).
-     The table switch is two radio buttons and the CSS shows the slip
-     of the checked one (:has), so it works without JS. main.js only
-     holds the printing back until the till is on screen, writes in
-     today's date and the time in SA, and tears the stub.
-     Ratings and counts are from the two Google listings on 5 Dec 2026
-     (4.8 from 12,164 and 4.8 from 4,226 reviews); the counts are shown
-     rounded down ("12,000+") so they stay true as they grow. Update
-     the 4.8s if a listing's rating changes.
-     Was: two plain cards; backup-pre-google-slip-2026-12-05/.
-     ============================================================ -->
-      <section
-        class="panel greviews"
-        id="google-reviews"
-        aria-labelledby="greviewsTitle"
-      >
-        <div class="greviews__head">
-          <p class="label"><i></i>Rated 4.8 on Google</p>
-          <h2 class="greviews__title" id="greviewsTitle">
-            Been in? <em>Tell Google.</em>
-          </h2>
-          <p class="greviews__sub">
-            There&rsquo;s one line left on your bill, and it&rsquo;s free. Pick
-            your table and tap the review button on your receipt: Google&rsquo;s
-            review box opens, ready to go. A minute of your time helps the next
-            hungry person find us.
-          </p>
-          <fieldset class="greviews__pick">
-            <legend>Which table were you at?</legend>
-            <div class="seg">
-              <label
-                ><input
-                  type="radio"
-                  name="grvTable"
-                  value="rosebank"
-                  checked
-                /><span>Rosebank <small>Johannesburg</small></span></label
-              >
-              <label
-                ><input type="radio" name="grvTable" value="claremont" /><span
-                  >On Main <small>Claremont, Cape Town</small></span
-                ></label
-              >
-            </div>
-          </fieldset>
-        </div>
-
-        <div class="till" id="till">
-          <div class="till__top" aria-hidden="true">
-            <span class="till__brand">MY Diners</span>
-            <i class="till__led"></i>
-            <i class="till__slot"></i>
-          </div>
-          <div class="till__feed">
-            <!-- Rosebank -->
-            <article
-              class="slip slip--jhb"
-              aria-label="Your slip from MY Diners Rosebank"
-            >
-              <div class="slip__paper">
-                <div class="slip__body">
-                  <p class="slip__copy">&#9733; Customer copy &#9733;</p>
-                  <i class="slip__logo" aria-hidden="true"></i>
-                  <h3 class="slip__name">MY Diners Rosebank</h3>
-                  <p class="slip__addr">
-                    Shop FF27, The Zone @ Rosebank<br />177 Oxford Road<br />Open
-                    daily till midnight
-                  </p>
-                  <dl class="slip__meta">
-                    <div>
-                      <dt>Date</dt>
-                      <dd data-slip-date>Today</dd>
-                    </div>
-                    <div>
-                      <dt>Time</dt>
-                      <dd data-slip-time>Now</dd>
-                    </div>
-                    <div>
-                      <dt>Table</dt>
-                      <dd>Yours</dd>
-                    </div>
-                    <div>
-                      <dt>Server</dt>
-                      <dd>Us</dd>
-                    </div>
-                  </dl>
-                  <ul class="slip__items">
-                    <li>
-                      <span>1</span><span>A proper feed</span
-                      ><span>&#10003;</span>
-                    </li>
-                    <li>
-                      <span>1</span><span>Good company</span
-                      ><span>&#10003;</span>
-                    </li>
-                    <li>
-                      <span>1</span><span>A table till midnight</span
-                      ><span>&#10003;</span>
-                    </li>
-                    <li class="slip__todo">
-                      <span>1</span><span>Your review</span
-                      ><span class="slip__box"
-                        ><svg viewBox="0 0 20 20" aria-hidden="true">
-                          <path pathLength="1" d="M2 11 L8 17 L19 1" /></svg
-                      ></span>
-                      <svg
-                        class="slip__ring"
-                        viewBox="0 0 300 50"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          pathLength="1"
-                          d="M34 8 C110 1 250 0 288 14 C300 22 296 40 262 45 C190 52 70 50 20 42 C2 37 4 16 30 9 C60 3 90 4 118 6"
-                        />
-                      </svg>
-                    </li>
-                  </ul>
-                  <p class="slip__note" aria-hidden="true">
-                    <span>just this one left!</span
-                    ><span>you&rsquo;re a star!</span>
-                  </p>
-                  <dl class="slip__sum">
-                    <div>
-                      <dt>Bill</dt>
-                      <dd>Paid &#10003;</dd>
-                    </div>
-                    <div>
-                      <dt>Google rating</dt>
-                      <dd>
-                        <span class="slip__stars" aria-hidden="true"
-                          >&#9733;&#9733;&#9733;&#9733;&#9733;</span
-                        >
-                        4.8
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Reviews so far</dt>
-                      <dd>
-                        <a
-                          href="https://search.google.com/local/reviews?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE"
-                          target="_blank"
-                          rel="noopener"
-                          aria-label="Read the 12,000+ Google reviews of MY Diners Rosebank"
-                          >12,000+ <span aria-hidden="true">&#8599;</span></a
-                        >
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Time it takes</dt>
-                      <dd>&plusmn;1 min</dd>
-                    </div>
-                  </dl>
-                  <p class="slip__thanks">Thank you &middot; Come again</p>
-                  <i class="slip__bars" aria-hidden="true"></i>
-                </div>
-                <a
-                  class="slip__stub"
-                  href="https://search.google.com/local/writereview?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE"
-                  target="_blank"
-                  rel="noopener"
-                  ><b
-                    ><span
-                      >Review Rosebank<br />
-                      on Google</span
-                    ><span class="slip__arrow" aria-hidden="true"
-                      >&rarr;</span
-                    ></b
-                  >
-                  <small>Tap to review &middot; opens Google</small></a
-                >
-              </div>
-            </article>
-
-            <!-- Claremont -->
-            <article
-              class="slip slip--cpt"
-              aria-label="Your slip from MY Diners on Main, Claremont"
-            >
-              <div class="slip__paper">
-                <div class="slip__body">
-                  <p class="slip__copy">&#9733; Customer copy &#9733;</p>
-                  <i class="slip__logo" aria-hidden="true"></i>
-                  <h3 class="slip__name">MY Diners on Main</h3>
-                  <p class="slip__addr">
-                    First Floor, 91 Main Road<br />Claremont, Cape Town<br />Open
-                    daily till midnight
-                  </p>
-                  <dl class="slip__meta">
-                    <div>
-                      <dt>Date</dt>
-                      <dd data-slip-date>Today</dd>
-                    </div>
-                    <div>
-                      <dt>Time</dt>
-                      <dd data-slip-time>Now</dd>
-                    </div>
-                    <div>
-                      <dt>Table</dt>
-                      <dd>Yours</dd>
-                    </div>
-                    <div>
-                      <dt>Server</dt>
-                      <dd>Us</dd>
-                    </div>
-                  </dl>
-                  <ul class="slip__items">
-                    <li>
-                      <span>1</span><span>A proper feed</span
-                      ><span>&#10003;</span>
-                    </li>
-                    <li>
-                      <span>1</span><span>Good company</span
-                      ><span>&#10003;</span>
-                    </li>
-                    <li>
-                      <span>1</span><span>A table till midnight</span
-                      ><span>&#10003;</span>
-                    </li>
-                    <li class="slip__todo">
-                      <span>1</span><span>Your review</span
-                      ><span class="slip__box"
-                        ><svg viewBox="0 0 20 20" aria-hidden="true">
-                          <path pathLength="1" d="M2 11 L8 17 L19 1" /></svg
-                      ></span>
-                      <svg
-                        class="slip__ring"
-                        viewBox="0 0 300 50"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          pathLength="1"
-                          d="M34 8 C110 1 250 0 288 14 C300 22 296 40 262 45 C190 52 70 50 20 42 C2 37 4 16 30 9 C60 3 90 4 118 6"
-                        />
-                      </svg>
-                    </li>
-                  </ul>
-                  <p class="slip__note" aria-hidden="true">
-                    <span>just this one left!</span
-                    ><span>you&rsquo;re a star!</span>
-                  </p>
-                  <dl class="slip__sum">
-                    <div>
-                      <dt>Bill</dt>
-                      <dd>Paid &#10003;</dd>
-                    </div>
-                    <div>
-                      <dt>Google rating</dt>
-                      <dd>
-                        <span class="slip__stars" aria-hidden="true"
-                          >&#9733;&#9733;&#9733;&#9733;&#9733;</span
-                        >
-                        4.8
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Reviews so far</dt>
-                      <dd>
-                        <a
-                          href="https://search.google.com/local/reviews?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8"
-                          target="_blank"
-                          rel="noopener"
-                          aria-label="Read the 4,200+ Google reviews of MY Diners on Main"
-                          >4,200+ <span aria-hidden="true">&#8599;</span></a
-                        >
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Time it takes</dt>
-                      <dd>&plusmn;1 min</dd>
-                    </div>
-                  </dl>
-                  <p class="slip__thanks">Thank you &middot; Come again</p>
-                  <i class="slip__bars" aria-hidden="true"></i>
-                </div>
-                <a
-                  class="slip__stub"
-                  href="https://search.google.com/local/writereview?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8"
-                  target="_blank"
-                  rel="noopener"
-                  ><b
-                    ><span
-                      >Review Cape Town<br />
-                      on Google</span
-                    ><span class="slip__arrow" aria-hidden="true"
-                      >&rarr;</span
-                    ></b
-                  >
-                  <small>Tap to review &middot; opens Google</small></a
-                >
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
      OCCASIONS — a statement that fills in, then a drifting row
      ============================================================ -->
       <section class="panel occasions" id="occasions">
@@ -2532,6 +2063,475 @@
                 >directions &rarr;</a
               >
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+     REVIEWS — the owner holds the word up, in his own restaurant.
+     Four depths, back to front, each moving at its own rate as you
+     scroll in, so the room reads as a real space behind him:
+       room   the client's 8000px shoot of the Rosebank room
+              (Interior-1), so the background is as sharp as he is.
+              The aisle's vanishing point sits behind his chin, the
+              blossom tree above his hands
+       word   REVIEWS, held up over his head and tilted back, the way
+              a sign held overhead looks from below. It swings up into
+              his hands as the section arrives
+       him    the footer's arms-up cut-out (MY Diners' own reel
+              DdquMRyOLLl @116.1s) at the reel's full resolution
+       cards  the quotes, on top
+     Was: Interior-3 zoomed in, and the reel still on phones;
+     backup-pre-reviews-perspective-2026-12-04/.
+     These are real, public things people have posted about MY
+     Diners on Instagram (Nov 2025 to Nov 2026), not invented
+     reviews. Before launch: ask the posters if their words can be
+     used (and credit their handles), or swap in Google reviews.
+     ============================================================ -->
+      <section class="panel reviews" id="reviews">
+        <div class="reviews__pin">
+          <div class="reviews__stage" id="revStage">
+            <picture class="reviews__room" id="revRoom">
+              <source
+                media="(max-aspect-ratio: 4/5)"
+                srcset="img/rev-room-tall.webp"
+              />
+              <source
+                media="(max-width: 1100px)"
+                srcset="img/rev-room-md.webp"
+              />
+              <img
+                src="img/rev-room.webp"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="2560"
+                height="1600"
+              />
+            </picture>
+            <div class="reviews__him" id="revHim">
+              <h2 class="reviews__word" id="revWord">Reviews</h2>
+              <img
+                class="reviews__owner"
+                src="img/rev-owner.webp"
+                alt="The owner of MY Diners in a pink hoodie, arms up, holding the word Reviews over his head in the restaurant"
+                loading="lazy"
+                decoding="async"
+                width="1380"
+                height="1110"
+              />
+              <!-- a few comments slipping out of his fingers and drifting
+             down, outward, clear of his face. Snippets of the real
+             quotes on the cards below. Decorative, so hidden from
+             screen readers; CSS loops them while the section is on
+             screen (main.js toggles .is-live). One 6s loop for all, starts
+             spaced so no two leave the same hand together -->
+              <div class="reviews__drops" aria-hidden="true">
+                <span
+                  class="drop drop--l"
+                  style="--d: 0s; --t: 6s; --dx: -9cqw; --r: -22deg"
+                  ><span>&ldquo;9.95/10&rdquo;</span></span
+                >
+                <span
+                  class="drop drop--r"
+                  style="--d: -1s; --t: 6s; --dx: 13cqw; --r: 18deg"
+                  ><span>&ldquo;Best in Joburg&rdquo;</span></span
+                >
+                <span
+                  class="drop drop--l"
+                  style="--d: -2s; --t: 6s; --dx: -13cqw; --r: 14deg"
+                  ><span>&ldquo;Hands down&rdquo;</span></span
+                >
+                <span
+                  class="drop drop--r"
+                  style="--d: -4s; --t: 6s; --dx: 11cqw; --r: -16deg"
+                  ><span>&ldquo;Evening therapy&rdquo;</span></span
+                >
+                <span
+                  class="drop drop--l"
+                  style="--d: -4s; --t: 6s; --dx: -6cqw; --r: 24deg"
+                  ><span>&#10084;</span></span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- <p class="label label--center reviews__label">
+            <i></i>What people are posting
+          </p> -->
+          <div class="reviews__cards">
+            <article class="review" data-speed="1.2" data-tilt="-4">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;One of the best chicken tikka spots yet, right in the
+                heart of Rosebank.&rdquo;
+              </p>
+              <h3>Food reel &middot; Rosebank</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="0.8" data-tilt="3">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;Best food in Johannesburg, hands down. 9.95/10.&rdquo;
+              </p>
+              <h3>Food reel &middot; Rosebank</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="1.0" data-tilt="5">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;Some places serve a meal and others serve up an entire
+                experience!&rdquo;
+              </p>
+              <h3>Food blogger &middot; Claremont</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="1.3" data-tilt="-3">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;Our farewell dinner was an incredible culinary
+                experience!&rdquo;
+              </p>
+              <h3>Farewell dinner &middot; Rosebank</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="0.9" data-tilt="-5">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>&ldquo;Excellent value for top quality food.&rdquo;</p>
+              <h3>Travel creator</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+            <article class="review" data-speed="1.15" data-tilt="4">
+              <header>
+                <span class="review__av" aria-hidden="true">&ldquo;</span
+                ><span class="review__src">On Instagram</span>
+              </header>
+              <p>
+                &ldquo;My kind of evening therapy: food from My Diners on
+                Main.&rdquo;
+              </p>
+              <h3>Regular &middot; Claremont</h3>
+              <i class="review__spark" aria-hidden="true"></i>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+     GOOGLE REVIEWS — the bill. Pick your table and a slip prints out
+     of the card machine. Everything on it is ticked except "Your
+     review", which the waiter has circled in pen. The stub at the
+     bottom is the button: it opens Google's "write a review" box for
+     that branch (by place ID) and tears off, and the box gets its tick.
+     Every visitor gets the same link whatever they thought of the
+     meal: nothing here asks for a rating first (Google doesn't allow
+     sending only the happy ones).
+     The table switch is two radio buttons and the CSS shows the slip
+     of the checked one (:has), so it works without JS. main.js only
+     holds the printing back until the till is on screen, writes in
+     today's date and the time in SA, and tears the stub.
+     Ratings and counts are from the two Google listings on 5 Dec 2026
+     (4.8 from 12,164 and 4.8 from 4,226 reviews); the counts are shown
+     rounded down ("12,000+") so they stay true as they grow. Update
+     the 4.8s if a listing's rating changes.
+     Was: two plain cards; backup-pre-google-slip-2026-12-05/.
+     ============================================================ -->
+      <section
+        class="panel greviews"
+        id="google-reviews"
+        aria-labelledby="greviewsTitle"
+      >
+        <div class="greviews__head">
+          <p class="label"><i></i>Rated 4.8 on Google</p>
+          <h2 class="greviews__title" id="greviewsTitle">
+            Been in? <em>Tell Google.</em>
+          </h2>
+          <p class="greviews__sub">
+            There&rsquo;s one line left on your bill, and it&rsquo;s free. Pick
+            your table and tap the review button on your receipt: Google&rsquo;s
+            review box opens, ready to go. A minute of your time helps the next
+            hungry person find us.
+          </p>
+          <fieldset class="greviews__pick">
+            <legend>Which table were you at?</legend>
+            <div class="seg">
+              <label
+                ><input
+                  type="radio"
+                  name="grvTable"
+                  value="rosebank"
+                  checked
+                /><span>Rosebank <small>Johannesburg</small></span></label
+              >
+              <label
+                ><input type="radio" name="grvTable" value="claremont" /><span
+                  >On Main <small>Claremont, Cape Town</small></span
+                ></label
+              >
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="till" id="till">
+          <div class="till__top" aria-hidden="true">
+            <span class="till__brand">MY Diners</span>
+            <i class="till__led"></i>
+            <i class="till__slot"></i>
+          </div>
+          <div class="till__feed">
+            <!-- Rosebank -->
+            <article
+              class="slip slip--jhb"
+              aria-label="Your slip from MY Diners Rosebank"
+            >
+              <div class="slip__paper">
+                <div class="slip__body">
+                  <p class="slip__copy">&#9733; Customer copy &#9733;</p>
+                  <i class="slip__logo" aria-hidden="true"></i>
+                  <h3 class="slip__name">MY Diners Rosebank</h3>
+                  <p class="slip__addr">
+                    Shop FF27, The Zone @ Rosebank<br />177 Oxford Road<br />Open
+                    daily till midnight
+                  </p>
+                  <dl class="slip__meta">
+                    <div>
+                      <dt>Date</dt>
+                      <dd data-slip-date>Today</dd>
+                    </div>
+                    <div>
+                      <dt>Time</dt>
+                      <dd data-slip-time>Now</dd>
+                    </div>
+                    <div>
+                      <dt>Table</dt>
+                      <dd>Yours</dd>
+                    </div>
+                    <div>
+                      <dt>Server</dt>
+                      <dd>Us</dd>
+                    </div>
+                  </dl>
+                  <ul class="slip__items">
+                    <li>
+                      <span>1</span><span>A proper feed</span
+                      ><span>&#10003;</span>
+                    </li>
+                    <li>
+                      <span>1</span><span>Good company</span
+                      ><span>&#10003;</span>
+                    </li>
+                    <li>
+                      <span>1</span><span>A table till midnight</span
+                      ><span>&#10003;</span>
+                    </li>
+                    <li class="slip__todo">
+                      <span>1</span><span>Your review</span
+                      ><span class="slip__box"
+                        ><svg viewBox="0 0 20 20" aria-hidden="true">
+                          <path pathLength="1" d="M2 11 L8 17 L19 1" /></svg
+                      ></span>
+                      <svg
+                        class="slip__ring"
+                        viewBox="0 0 300 50"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          pathLength="1"
+                          d="M34 8 C110 1 250 0 288 14 C300 22 296 40 262 45 C190 52 70 50 20 42 C2 37 4 16 30 9 C60 3 90 4 118 6"
+                        />
+                      </svg>
+                    </li>
+                  </ul>
+                  <p class="slip__note" aria-hidden="true">
+                    <span>just this one left!</span
+                    ><span>you&rsquo;re a star!</span>
+                  </p>
+                  <dl class="slip__sum">
+                    <div>
+                      <dt>Bill</dt>
+                      <dd>Paid &#10003;</dd>
+                    </div>
+                    <div>
+                      <dt>Google rating</dt>
+                      <dd>
+                        <span class="slip__stars" aria-hidden="true"
+                          >&#9733;&#9733;&#9733;&#9733;&#9733;</span
+                        >
+                        4.8
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Reviews so far</dt>
+                      <dd>
+                        <a
+                          href="https://search.google.com/local/reviews?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE"
+                          target="_blank"
+                          rel="noopener"
+                          aria-label="Read the 12,000+ Google reviews of MY Diners Rosebank"
+                          >12,000+ <span aria-hidden="true">&#8599;</span></a
+                        >
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Time it takes</dt>
+                      <dd>&plusmn;1 min</dd>
+                    </div>
+                  </dl>
+                  <p class="slip__thanks">Thank you &middot; Come again</p>
+                  <i class="slip__bars" aria-hidden="true"></i>
+                </div>
+                <a
+                  class="slip__stub"
+                  href="https://search.google.com/local/writereview?placeid=ChIJ845oJAMNlR4RMRTPZO3nCnE"
+                  target="_blank"
+                  rel="noopener"
+                  ><b
+                    ><span
+                      >Review Rosebank<br />
+                      on Google</span
+                    ><span class="slip__arrow" aria-hidden="true"
+                      >&rarr;</span
+                    ></b
+                  >
+                  <small>Tap to review &middot; opens Google</small></a
+                >
+              </div>
+            </article>
+
+            <!-- Claremont -->
+            <article
+              class="slip slip--cpt"
+              aria-label="Your slip from MY Diners on Main, Claremont"
+            >
+              <div class="slip__paper">
+                <div class="slip__body">
+                  <p class="slip__copy">&#9733; Customer copy &#9733;</p>
+                  <i class="slip__logo" aria-hidden="true"></i>
+                  <h3 class="slip__name">MY Diners on Main</h3>
+                  <p class="slip__addr">
+                    First Floor, 91 Main Road<br />Claremont, Cape Town<br />Open
+                    daily till midnight
+                  </p>
+                  <dl class="slip__meta">
+                    <div>
+                      <dt>Date</dt>
+                      <dd data-slip-date>Today</dd>
+                    </div>
+                    <div>
+                      <dt>Time</dt>
+                      <dd data-slip-time>Now</dd>
+                    </div>
+                    <div>
+                      <dt>Table</dt>
+                      <dd>Yours</dd>
+                    </div>
+                    <div>
+                      <dt>Server</dt>
+                      <dd>Us</dd>
+                    </div>
+                  </dl>
+                  <ul class="slip__items">
+                    <li>
+                      <span>1</span><span>A proper feed</span
+                      ><span>&#10003;</span>
+                    </li>
+                    <li>
+                      <span>1</span><span>Good company</span
+                      ><span>&#10003;</span>
+                    </li>
+                    <li>
+                      <span>1</span><span>A table till midnight</span
+                      ><span>&#10003;</span>
+                    </li>
+                    <li class="slip__todo">
+                      <span>1</span><span>Your review</span
+                      ><span class="slip__box"
+                        ><svg viewBox="0 0 20 20" aria-hidden="true">
+                          <path pathLength="1" d="M2 11 L8 17 L19 1" /></svg
+                      ></span>
+                      <svg
+                        class="slip__ring"
+                        viewBox="0 0 300 50"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          pathLength="1"
+                          d="M34 8 C110 1 250 0 288 14 C300 22 296 40 262 45 C190 52 70 50 20 42 C2 37 4 16 30 9 C60 3 90 4 118 6"
+                        />
+                      </svg>
+                    </li>
+                  </ul>
+                  <p class="slip__note" aria-hidden="true">
+                    <span>just this one left!</span
+                    ><span>you&rsquo;re a star!</span>
+                  </p>
+                  <dl class="slip__sum">
+                    <div>
+                      <dt>Bill</dt>
+                      <dd>Paid &#10003;</dd>
+                    </div>
+                    <div>
+                      <dt>Google rating</dt>
+                      <dd>
+                        <span class="slip__stars" aria-hidden="true"
+                          >&#9733;&#9733;&#9733;&#9733;&#9733;</span
+                        >
+                        4.8
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Reviews so far</dt>
+                      <dd>
+                        <a
+                          href="https://search.google.com/local/reviews?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8"
+                          target="_blank"
+                          rel="noopener"
+                          aria-label="Read the 4,200+ Google reviews of MY Diners on Main"
+                          >4,200+ <span aria-hidden="true">&#8599;</span></a
+                        >
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Time it takes</dt>
+                      <dd>&plusmn;1 min</dd>
+                    </div>
+                  </dl>
+                  <p class="slip__thanks">Thank you &middot; Come again</p>
+                  <i class="slip__bars" aria-hidden="true"></i>
+                </div>
+                <a
+                  class="slip__stub"
+                  href="https://search.google.com/local/writereview?placeid=ChIJRcz_qvZDzB0RZuteDaIWNN8"
+                  target="_blank"
+                  rel="noopener"
+                  ><b
+                    ><span
+                      >Review Cape Town<br />
+                      on Google</span
+                    ><span class="slip__arrow" aria-hidden="true"
+                      >&rarr;</span
+                    ></b
+                  >
+                  <small>Tap to review &middot; opens Google</small></a
+                >
+              </div>
+            </article>
           </div>
         </div>
       </section>

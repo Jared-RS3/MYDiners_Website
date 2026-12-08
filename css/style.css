@@ -3180,9 +3180,22 @@ button {
   margin-top: 1.8rem;
   padding: 0 var(--pad);
 }
+/* the row drifts by itself, and can be dragged, swiped or trackpad-
+   scrolled sideways too (main.js moves the drift's clock, then lets it
+   carry on). Up and down still scroll the page. */
 .rail {
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
   overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.rail.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.rail img,
+.rail video {
+  -webkit-user-drag: none;
 }
 .rail__track {
   display: flex;
@@ -3190,7 +3203,14 @@ button {
   width: max-content;
   animation: rail 48s linear infinite;
 }
-.rail:hover .rail__track,
+/* hover pauses only with a real pointer: on a phone a tap "hovers" and
+   would leave the row stopped */
+@media (hover: hover) {
+  .rail:hover .rail__track {
+    animation-play-state: paused;
+  }
+}
+.rail.is-held .rail__track,
 .rail:not(.is-live) .rail__track {
   animation-play-state: paused;
 }
