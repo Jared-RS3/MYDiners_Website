@@ -236,15 +236,18 @@
     });
   }
 
-  /* the occasions row by hand. It drifts on its CSS animation; a
-     sideways drag, swipe or trackpad scroll winds that animation's
-     clock instead, so the row follows the finger, glides a little
-     after letting go, and a moment later drifts on from there. Up and
-     down are left to the page (touch-action: pan-y in the CSS). */
-  if (track && rail && !reduced && track.getAnimations) {
+  /* a drifting row by hand: the occasions rail, and the review cards
+     on a phone. Each drifts on a CSS animation (`name`) that moves its
+     doubled track by one set of cards per loop. A sideways drag, swipe
+     or trackpad scroll winds that animation's clock instead, so the row
+     follows the finger, glides a little after letting go, and a moment
+     later drifts on from there. Up and down are left to the page
+     (touch-action: pan-y in the CSS). `on()` says whether it applies. */
+  function dragDrift(area, track, name, on = () => true) {
+    if (!area || !track || reduced || !track.getAnimations) return;
     const drift = () =>
-      track.getAnimations().find((a) => a.animationName === "rail");
-    /* how far one loop of the drift moves the row: -50% - 0.75rem */
+      track.getAnimations().find((a) => a.animationName === name);
+    /* how far one loop moves the row: -50% - half a gap */
     const span = () =>
       track.offsetWidth / 2 +
         (parseFloat(getComputedStyle(track).columnGap) || 0) / 2 || 1;
@@ -268,14 +271,14 @@
     const hold = () => {
       clearTimeout(rest);
       cancelAnimationFrame(glide);
-      rail.classList.add("is-held");
+      area.classList.add("is-held");
     };
     const letGo = (ms = 1500) => {
       clearTimeout(rest);
-      rest = setTimeout(() => rail.classList.remove("is-held"), ms);
+      rest = setTimeout(() => area.classList.remove("is-held"), ms);
     };
-    rail.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+    area.addEventListener("pointerdown", (e) => {
+      if (!on() || (e.pointerType === "mouse" && e.button !== 0)) return;
       id = e.pointerId;
       decided = dragging = false;
       x0 = lastX = e.clientX;
@@ -283,7 +286,7 @@
       lastT = e.timeStamp;
       v = 0;
     });
-    rail.addEventListener("pointermove", (e) => {
+    area.addEventListener("pointermove", (e) => {
       if (e.pointerId !== id) return;
       if (!decided) {
         const dx = Math.abs(e.clientX - x0),
@@ -293,9 +296,9 @@
         if (dy > dx) return (id = null); // scrolling the page
         dragging = true;
         hold();
-        rail.classList.add("is-dragging");
+        area.classList.add("is-dragging");
         try {
-          rail.setPointerCapture(id);
+          area.setPointerCapture(id);
         } catch (err) {}
       }
       if (!dragging) return;
@@ -311,7 +314,7 @@
       id = null;
       if (!dragging) return;
       dragging = false;
-      rail.classList.remove("is-dragging");
+      area.classList.remove("is-dragging");
       if (e.timeStamp - lastT > 90) v = 0; // held still before letting go
       let t = performance.now();
       const step = (now) => {
@@ -324,14 +327,14 @@
       };
       glide = requestAnimationFrame(step);
     };
-    rail.addEventListener("pointerup", end);
-    rail.addEventListener("pointercancel", end);
-    rail.addEventListener("dragstart", (e) => e.preventDefault());
+    area.addEventListener("pointerup", end);
+    area.addEventListener("pointercancel", end);
+    area.addEventListener("dragstart", (e) => e.preventDefault());
     /* a trackpad's sideways scroll */
-    rail.addEventListener(
+    area.addEventListener(
       "wheel",
       (e) => {
-        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        if (!on() || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
         e.preventDefault();
         hold();
         nudge(-e.deltaX * (e.deltaMode === 1 ? 16 : 1));
@@ -340,6 +343,7 @@
       { passive: false },
     );
   }
+  dragDrift(rail, track, "rail");
 
   /* FAQ: one open at a time */
   $$(".qa").forEach((d) =>
@@ -1501,84 +1505,29 @@
     );
   }
 
-  /* --- reviews on a phone: a row you swipe --------------------------
-     "2 / 6" on each card (the CSS shows it on a phone). While most of
-     the section is on screen the row moves on by itself: about a
-     second after it arrives, then every few seconds. A sideways swipe takes over for a moment; a few seconds
-     after the finger lifts it carries on by itself from that card.
-     Up and down scroll the page as normal: nothing here holds the
-     page or follows its scroll. */
+  /* --- reviews on a phone: a slow drifting row ----------------------
+     "2 / 6" on each card (the CSS shows it on a phone). On a phone the
+     cards drift slowly along the bottom of the frame, like the
+     occasions rail: the row is doubled so it loops (the copies are
+     hidden on a computer, where the six land in their slots), and it
+     can be swiped by hand (dragDrift). It drifts only while the
+     section is on screen. */
   const revCards = $$(".review");
   revCards.forEach((c, i) => {
     const h = $("header", c);
     if (h) h.dataset.n = `${i + 1} / ${revCards.length}`;
   });
   const revRow = $(".reviews__cards");
-  if (
-    revRow &&
-    revCards.length > 1 &&
-    !reduced &&
-    "IntersectionObserver" in window
-  ) {
+  if (revRow && revCards.length > 1 && !reduced) {
+    revCards.forEach((c) => {
+      const copy = c.cloneNode(true);
+      copy.classList.add("review--copy");
+      copy.setAttribute("aria-hidden", "true");
+      revRow.appendChild(copy);
+    });
+    live(reviewsEl);
     const phone = matchMedia("(max-width: 720px)");
-    let timer = 0,
-      seen = false,
-      touching = false;
-    /* the scroll position that centres a card in the row */
-    const centre = (c) =>
-      c.offsetLeft + c.offsetWidth / 2 - revRow.clientWidth / 2;
-    const next = () => {
-      if (touching || document.hidden || !phone.matches) return;
-      const now = revRow.scrollLeft;
-      let at = 0;
-      revCards.forEach((c, i) => {
-        if (
-          Math.abs(centre(c) - now) < Math.abs(centre(revCards[at]) - now)
-        )
-          at = i;
-      });
-      revRow.scrollTo({
-        left: centre(revCards[(at + 1) % revCards.length]),
-        behavior: "smooth",
-      });
-    };
-    /* the next move comes `wait` ms from now, then every 4.5s */
-    const run = (wait = 4500) => {
-      clearTimeout(timer);
-      if (!seen) return;
-      timer = setTimeout(function step() {
-        next();
-        timer = setTimeout(step, 4500);
-      }, wait);
-    };
-    revRow.addEventListener(
-      "touchstart",
-      () => {
-        touching = true;
-        clearTimeout(timer);
-      },
-      { passive: true },
-    );
-    ["touchend", "touchcancel"].forEach((t) =>
-      revRow.addEventListener(
-        t,
-        () => {
-          touching = false;
-          run(5500);
-        },
-        { passive: true },
-      ),
-    );
-    new IntersectionObserver(
-      ([e]) => {
-        seen = e.isIntersecting;
-        /* the first move comes almost at once, so it's plain the row
-           moves before anyone scrolls on */
-        if (seen) run(1100);
-        else clearTimeout(timer);
-      },
-      { threshold: 0.5 },
-    ).observe(reviewsEl);
+    dragDrift(revRow, revRow, "revDrift", () => phone.matches);
   }
 
   if (!motion) return;
