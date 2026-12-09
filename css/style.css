@@ -5028,6 +5028,14 @@ button {
   text-align: center;
   color: var(--cocoa-soft);
 }
+.sheet__small a {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sheet__small a:hover {
+  color: var(--rose);
+}
 
 .sheet__done {
   display: grid;

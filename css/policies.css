@@ -1,0 +1,522 @@
+/* ============================================================
+   MY Diners — the policies page (policies.html)
+   A plain reading page in the main site's colours and type: the
+   pink ground, a paper card for the words, berry for the bars.
+   Tokens are copied from style.css so this page stays light and
+   doesn't load the animated home page's 5,000 lines of CSS.
+   ============================================================ */
+:root {
+  --cream: #f3e8d9;
+  --paper: #fbf3e3;
+  --pink: #f6c3d2;
+  --pink-lt: #fbe4ea;
+  --rose: #ca2f60;
+  --rose-dk: #a3224b;
+  --ink: #5a1634;
+  --cocoa: #3a312c;
+  --cocoa-soft: #6b5b4f;
+
+  --display: "Anton", "Arial Narrow", Impact, sans-serif;
+  --body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --r: 28px;
+  --gut: max(16px, 4vw);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--cocoa);
+  background: var(--pink);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+}
+a:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+b {
+  font-weight: 600;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gut);
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--paper);
+  font-weight: 600;
+}
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* --- the bar: logo home, back, book ------------------------------ */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem var(--gut);
+  background: var(--ink);
+  color: var(--pink);
+}
+.top__home {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  text-decoration: none;
+}
+/* the brand icon (the favicon), its white margin scaled away */
+.top__icon {
+  flex: 0 0 auto;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #060808 url(../img/favicon.svg) center/111% no-repeat;
+  box-shadow: 0 0 0 2px rgba(246, 195, 210, 0.35);
+}
+.top__word {
+  width: 7.5rem;
+  height: 2.6rem;
+  background: var(--pink);
+  -webkit-mask: url(../img/logo-wordmark.svg) left center/contain no-repeat;
+  mask: url(../img/logo-wordmark.svg) left center/contain no-repeat;
+}
+.top__nav {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.top__back {
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.top__book {
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--ease);
+}
+.top__book:hover {
+  background: var(--rose-dk);
+}
+@media (max-width: 560px) {
+  .top__word,
+  .top__back {
+    display: none;
+  }
+}
+
+/* --- the heading ------------------------------------------------- */
+.hero {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--gut) clamp(1.5rem, 4vw, 2.5rem);
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.8rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+.label i {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--rose);
+}
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--cocoa);
+  text-wrap: balance;
+}
+h1 em {
+  font-style: normal;
+  color: var(--rose);
+}
+.hero__lede {
+  max-width: 38rem;
+  margin: 1.1rem 0 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  line-height: 1.55;
+}
+.doc__date {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  color: var(--cocoa-soft);
+}
+
+/* --- contents + body --------------------------------------------- */
+.doc {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--gut) clamp(3rem, 8vw, 5rem);
+}
+@media (min-width: 1000px) {
+  .doc {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem;
+  }
+  .toc {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+
+.toc {
+  padding: 1.1rem 1.25rem;
+  border-radius: 20px;
+  background: var(--pink-lt);
+}
+.toc__title {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cocoa-soft);
+}
+.toc ol {
+  display: grid;
+  gap: 0.15rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+@media (min-width: 560px) and (max-width: 999px) {
+  .toc ol {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.toc li {
+  counter-increment: toc;
+}
+.toc a {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.2rem 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.toc a::before {
+  content: counter(toc, decimal-leading-zero);
+  min-width: 1.4rem;
+  font-weight: 600;
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: var(--rose);
+}
+.toc a:hover {
+  color: var(--rose);
+}
+
+.doc__body {
+  min-width: 0;
+  padding: clamp(1.25rem, 4.5vw, 3rem);
+  border-radius: var(--r);
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgba(58, 49, 44, 0.06),
+    0 18px 40px -24px rgba(90, 22, 52, 0.35);
+}
+.doc__body section {
+  scroll-margin-top: 1.5rem;
+}
+.doc__body section + section {
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+  padding-top: clamp(2.25rem, 5vw, 3.25rem);
+  border-top: 1.5px dashed rgba(58, 49, 44, 0.16);
+}
+.doc__body h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin: 0 0 1rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--cocoa);
+}
+.doc__body h2 .n {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--rose);
+  transform: translateY(-0.35em);
+}
+.doc__body h3 {
+  margin: 1.75rem 0 0.4rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--cocoa);
+}
+.doc__body p,
+.doc__body ul {
+  max-width: 68ch;
+  margin: 0 0 0.9rem;
+}
+.doc__body ul {
+  padding: 0;
+  list-style: none;
+}
+.doc__body li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.doc__body li + li {
+  margin-top: 0.45rem;
+}
+.doc__body li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.7em;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--rose);
+}
+.doc__body a {
+  color: var(--rose-dk);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.doc__body a:hover {
+  color: var(--rose);
+}
+code {
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
+  background: var(--cream);
+  font-size: 0.9em;
+}
+
+/* the short version: the whole page in five lines, on berry */
+.doc__body .short {
+  margin: 0 0 clamp(2.25rem, 5vw, 3.25rem);
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.doc__body .short h2 {
+  margin-bottom: 0.9rem;
+  color: var(--pink);
+}
+.doc__body .short ul {
+  margin: 0;
+}
+.doc__body .short li::before {
+  content: "\2713";
+  top: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--pink);
+}
+.doc__body .short + section {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* the two branches, side by side when there's room */
+.branches {
+  display: grid;
+  gap: 1rem;
+  margin: 0.5rem 0 1.25rem;
+}
+@media (min-width: 640px) {
+  .branches {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.branch {
+  min-width: 0;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border: 1.5px solid rgba(58, 49, 44, 0.12);
+  border-radius: 18px;
+  background: #fffaf1;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.branch .branch__tag {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+.doc__body .branch h3 {
+  margin: 0.15rem 0 0.4rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.45rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.branch p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--cocoa-soft);
+}
+.branch dl {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.branch dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.branch dt {
+  font-weight: 600;
+}
+.branch dd {
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+
+/* the Regulator's details, set apart */
+.note {
+  max-width: 68ch;
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--rose);
+  border-radius: 0 14px 14px 0;
+  background: var(--pink-lt);
+}
+.doc__body .note p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+}
+.doc__body .note p:last-child {
+  margin-bottom: 0;
+}
+.doc__body .note__title {
+  font-weight: 600;
+  color: var(--cocoa);
+}
+
+/* --- footer ------------------------------------------------------- */
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.5rem;
+  padding: 1.4rem var(--gut);
+  background: var(--ink);
+  color: var(--pink);
+  font-family: var(--display);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.end p {
+  margin: 0;
+}
+.end span {
+  margin: 0 0.35rem;
+  opacity: 0.6;
+}
+.end a {
+  text-decoration: none;
+}
+.end a:hover {
+  color: var(--paper);
+}
+
+/* --- on paper: just the words ------------------------------------- */
+@media print {
+  body {
+    background: #fff;
+  }
+  .top,
+  .toc,
+  .skip,
+  .end {
+    display: none;
+  }
+  .hero,
+  .doc {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .doc__body {
+    padding: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .doc__body .short {
+    color: var(--cocoa);
+    background: none;
+    border: 1.5px solid var(--cocoa);
+  }
+  .doc__body .short h2,
+  .doc__body .short li::before {
+    color: var(--cocoa);
+  }
+}
