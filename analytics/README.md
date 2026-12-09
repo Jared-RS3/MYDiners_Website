@@ -14,8 +14,21 @@ The site sends its analytics through Google Tag Manager container `GTM-NPH9FXG5`
 
 `.env` holds `google_analytics_id=GTM-NPH9FXG5`. `.env` is git-ignored. `npm run build` copies the site to `dist/`, then runs [scripts/inject-env.mjs](../scripts/inject-env.mjs), which writes the ID into `dist/js/analytics.js`. The source file keeps the placeholder `__GTM_ID__`.
 
-**Netlify never sees `.env`.** Add the same variable there, or the live site builds without analytics:
+**Netlify never sees `.env`.** Add the same variable there. A missing or invalid ID now fails the build instead of silently publishing without analytics:
 Netlify → Site configuration → Environment variables → `google_analytics_id` = `GTM-NPH9FXG5`, then redeploy. The build log prints `analytics: GTM-NPH9FXG5 -> dist/js/analytics.js`.
+
+`netlify.toml` explicitly runs `npm run build` and publishes `dist/`.
+
+### Testing tag detection
+
+The tag deliberately does not load before **Yes** or after **No**. An installation scanner that does not accept the cookie question can report "tag not detected" even when installation works.
+
+1. Open the production URL in [Google Tag Assistant](https://tagassistant.google.com/).
+2. On the website, click **Yes** in the cookie question. If you previously chose No, use the footer's **Cookie settings** to change it.
+3. Check for `GTM-NPH9FXG5` and a `page_view` sent to `G-0VPDM2NKMT` in Tag Assistant. Google documents the verification process [here](https://support.google.com/analytics/answer/15756111).
+4. Check the home page, `/claremont/`, `/rosebank/` and `/policies.html`. On a local build, use `?gtm_debug=x`; ordinary localhost visits deliberately do not load Google.
+
+On 9 December 2026, a fresh mobile browser session against the live site loaded no Google scripts before consent, then loaded the GTM container and generated a GA4 `page_view` after Yes. Collection requests were intercepted during verification to keep the test out of visitor reports.
 
 ## One-time setup in Google (required)
 

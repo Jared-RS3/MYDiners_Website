@@ -1,5 +1,8 @@
-# Netlify settings that live with the code. The build command
-# (npm run build) and publish folder (dist) are set in the Netlify app.
+# Build and publish the copy with the analytics ID injected, rather than
+# serving source files that still contain the __GTM_ID__ placeholder.
+[build]
+  command = "npm run build"
+  publish = "dist"
 #
 # google_analytics_id, the Google Tag Manager ID (GTM-…), is set in
 # Netlify's environment variables, and `npm run build` writes it into

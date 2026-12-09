@@ -192,20 +192,22 @@
 
   if (consent === "granted") boot();
 
-  /* ---- the cookie question: one small pill, bottom left (above the
-     floating Book button on a phone), Yes and No the same size ----- */
+  /* ---- the cookie question: one small pill, bottom centre (a little
+     bigger on a computer, so it reads as something to answer; above
+     the floating Book button on a phone), Yes and No the same size -- */
   const CSS = `
-.mdc{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:6px;max-width:calc(100% - 24px);padding:5px 5px 5px 14px;border-radius:999px;background:rgba(58,49,44,.95);color:#fbf3e3;font:500 12px/1.2 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;box-shadow:0 10px 28px -12px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
+.mdc{position:fixed;left:50%;bottom:20px;z-index:70;box-sizing:border-box;display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:8px 8px 8px 20px;border-radius:999px;background:rgba(58,49,44,.95);color:#fbf3e3;font:500 14px/1.2 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;box-shadow:0 14px 34px -14px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,12px);transition:opacity .35s ease,transform .35s ease}
 .mdc[hidden]{display:none}
-.mdc.is-on{opacity:1;transform:none}
-.mdc p{margin:0 4px 0 0;padding:0;font:inherit;color:inherit;white-space:nowrap}
+.mdc.is-on{opacity:1;transform:translate(-50%,0)}
+.mdc p{margin:0 6px 0 0;padding:0;font:inherit;color:inherit;white-space:nowrap}
 .mdc a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.mdc button{min-width:46px;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(251,243,227,.5);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.mdc button{flex-shrink:0;min-width:64px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(251,243,227,.5);background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
 .mdc button:hover{border-color:#fbf3e3}
 .mdc button[data-v=granted]{background:#ca2f60;border-color:#ca2f60;color:#fff}
 .mdc button[data-v=granted]:hover{background:#a3224b;border-color:#a3224b}
 .mdc a:focus-visible,.mdc button:focus-visible{outline:2px solid #82a6ff;outline-offset:2px}
-@media (max-width:1100px){.mdc{left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px)}.mdc.is-on{transform:translate(-50%,0)}.mdc--low{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:1100px){.mdc{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.mdc--low{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:600px){.mdc{gap:6px;padding:5px 5px 5px 14px;font-size:12px}.mdc button{min-width:46px;padding:0 12px}}
 @media (max-width:359px){.mdc{font-size:11px;padding-left:10px}.mdc button{padding:0 9px;min-width:40px}}
 @media (prefers-reduced-motion:reduce){.mdc{transition:none}}
 @media print{.mdc{display:none}}`;

@@ -1318,67 +1318,85 @@
         },
       );
 
-    /* the click from MY Diners' own reel (assets/specials-click.wav was
-       cut from it) sounds each time the dish changes. Web Audio, so it
-       is instant and repeats cleanly on quick swipes. Browsers only let
-       a page make sound after a tap, swipe or key press, which is the
-       only time go() runs; the file is fetched as the carousel comes
-       near, so the first swipe already has it. */
+    /* Prepare the reel's click as Specials comes near. Unlock Web Audio
+       synchronously inside a gesture, including touchend on iOS. A swipe
+       can deliver pointerup before touchend, so keep one pending click
+       until the context is running and the file is decoded. */
     const click = (() => {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC || !window.fetch) return () => {};
-      let file = null,
-        ctx = null,
+      let ctx = null,
         out = null,
-        sound = null;
-      const fetchFile = () =>
-        (file =
-          file ||
-          fetch("assets/specials-click.wav")
+        sound = null,
+        loading = null,
+        pendingUntil = 0;
+      const play = () => {
+        if (!sound || ctx.state !== "running" || !pendingUntil) return;
+        const fresh = performance.now() <= pendingUntil;
+        pendingUntil = 0;
+        if (!fresh || document.hidden) return;
+        const src = ctx.createBufferSource();
+        src.buffer = sound;
+        src.connect(out);
+        src.onended = () => src.disconnect();
+        src.start();
+      };
+      const prepare = () => {
+        if (loading) return;
+        try {
+          if (!ctx) {
+            ctx = new AC();
+            out = ctx.createGain();
+            out.gain.value = 0.5;
+            out.connect(ctx.destination);
+          }
+          loading = fetch("assets/specials-click.wav")
             .then((r) => (r.ok ? r.arrayBuffer() : null))
-            .catch(() => null));
+            .then((data) =>
+              data &&
+              new Promise((ok) => ctx.decodeAudioData(data, ok, () => ok(null))),
+            )
+            .then((buf) => {
+              sound = buf;
+              if (!buf) loading = null;
+              play();
+            })
+            .catch(() => {
+              loading = null;
+            });
+        } catch (e) {
+          // Audio is optional; a device limitation must not stop the carousel.
+        }
+      };
       new IntersectionObserver(
         ([en], io) => {
           if (!en.isIntersecting) return;
-          fetchFile();
+          prepare();
           io.disconnect();
         },
         { rootMargin: "100% 0px" },
       ).observe(car);
-      const play = (buf) => {
-        if (!buf) return;
-        const src = ctx.createBufferSource();
-        src.buffer = buf;
-        src.connect(out);
-        src.start();
-      };
       const wake = () => {
-        if (!ctx) {
-          ctx = new AC();
-          out = ctx.createGain();
-          out.gain.value = 0.5;
-          out.connect(ctx.destination);
-          sound = fetchFile().then(
-            (data) =>
-              data &&
-              new Promise((ok) =>
-                ctx.decodeAudioData(data, ok, () => ok(null)),
-              ),
-          );
+        prepare();
+        if (!ctx || ctx.state === "closed") return;
+        if (ctx.state !== "running") {
+          // Starting a silent buffer inside the gesture also unlocks older iOS.
+          const silent = ctx.createBufferSource();
+          silent.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+          silent.connect(ctx.destination);
+          silent.onended = () => silent.disconnect();
+          silent.start();
+          ctx.resume().then(play).catch(() => {});
         }
-        if (ctx.state !== "running") ctx.resume().catch(() => {});
+        play();
       };
-      /* an iPhone only lets sound start inside a tap's touchend (or a
-         click or key), and a swipe's pointerup, where go() runs, may not
-         count. So the same swipe's touchend wakes the sound too, and the
-         click, still waiting on the file, plays once it does. (With the
-         ringer switch on silent, iOS mutes page sounds anyway.) */
+      // The cookie choice, menu tabs and carousel arrows can all unlock sound.
       ["touchend", "click", "keydown"].forEach((t) =>
-        car.addEventListener(t, wake, { passive: true }),
+        document.addEventListener(t, wake, { capture: true, passive: true }),
       );
       return () => {
+        pendingUntil = performance.now() + 500;
         wake();
-        sound.then(play);
       };
     })();
 

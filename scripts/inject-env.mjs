@@ -4,8 +4,8 @@
 // google_analytics_id (a GTM-… container ID, or a G-… GA4 ID) from the
 // environment first, so Netlify's own environment variable wins there,
 // and otherwise from .env (which is never committed). It then replaces
-// the placeholder in dist/js/analytics.js. With no ID the site still
-// builds, just without analytics.
+// the placeholder in dist/js/analytics.js. A missing or invalid ID fails
+// the build so an untagged site cannot be published by accident.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const NAMES = ["google_analytics_id", "GOOGLE_ANALYTICS_ID", "GTM_ID"];
@@ -24,10 +24,10 @@ function fromDotEnv() {
 const id = (NAMES.map((n) => process.env[n]).find(Boolean) || fromDotEnv()).trim();
 
 if (!/^(GTM|G)-[A-Z0-9]+$/.test(id)) {
-  console.warn(
-    `analytics: no google_analytics_id ${id ? `("${id}" isn't a GTM- or G- ID) ` : ""}in the environment or .env, so this build has no analytics.`,
+  console.error(
+    "analytics: set google_analytics_id to a valid GTM- or G- ID in the environment or .env before building. No analytics ID was injected.",
   );
-  process.exit(0);
+  process.exit(1);
 }
 
 const src = readFileSync(FILE, "utf8");
