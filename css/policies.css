@@ -439,6 +439,86 @@ code {
   overflow-wrap: break-word;
 }
 
+/* the cookie table: scrolls sideways on its own if a phone is too narrow */
+.table {
+  max-width: 68ch;
+  margin: 0.4rem 0 1rem;
+  overflow-x: auto;
+  border: 1.5px solid rgba(58, 49, 44, 0.12);
+  border-radius: 14px;
+  background: #fffaf1;
+}
+.table table {
+  width: 100%;
+  min-width: 30rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.table th,
+.table td {
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+.table th {
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cocoa-soft);
+  background: var(--pink-lt);
+}
+.table tbody tr + tr td {
+  border-top: 1px solid rgba(58, 49, 44, 0.1);
+}
+.table td:first-child,
+.table td:last-child {
+  white-space: nowrap;
+}
+/* on a phone each row becomes its own little card: name, what it's
+   for, then how long it lasts */
+@media (max-width: 600px) {
+  .table {
+    overflow: visible;
+  }
+  .table table {
+    min-width: 0;
+  }
+  .table thead {
+    display: none;
+  }
+  .table tr,
+  .table td {
+    display: block;
+  }
+  .table td,
+  .table td:first-child,
+  .table td:last-child {
+    padding: 0.15rem 1rem;
+    white-space: normal;
+  }
+  .table td:first-child {
+    padding-top: 0.9rem;
+  }
+  .table td:last-child {
+    padding-bottom: 0.9rem;
+    font-size: 0.84rem;
+    color: var(--cocoa-soft);
+  }
+  .table td:last-child::before {
+    content: "How long: ";
+    font-weight: 600;
+    color: var(--cocoa);
+  }
+  .table tbody tr + tr td {
+    border-top: 0;
+  }
+  .table tbody tr + tr {
+    border-top: 1px solid rgba(58, 49, 44, 0.1);
+  }
+}
+
 /* the Regulator's details, set apart */
 .note {
   max-width: 68ch;

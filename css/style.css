@@ -5273,6 +5273,38 @@ button {
 .field__party input {
   max-width: 11rem;
 }
+/* news & offers by email: a plain tick box, never pre-ticked */
+.optin {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.65rem;
+  margin-top: -0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--cocoa);
+  cursor: pointer;
+}
+.optin input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--rose);
+  cursor: pointer;
+}
+.optin input:focus-visible {
+  outline: 3px solid rgba(202, 47, 96, 0.35);
+  outline-offset: 2px;
+}
+.optin a {
+  color: var(--cocoa-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.optin a:hover {
+  color: var(--rose);
+}
 /* occasion: optional, so small pills that wrap */
 .tags {
   display: flex;

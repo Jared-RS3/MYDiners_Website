@@ -835,6 +835,9 @@
       v ? `${"★".repeat(+v)}${"☆".repeat(5 - v)} ${v}/5` : "not rated";
     const fullName = () =>
       [val("name"), val("surname")].map(clean).filter(Boolean).join(" ");
+    /* email is optional; ticking news & offers makes it needed */
+    const emailOk = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"));
+    const optedIn = () => !!(F.optin && F.optin.checked && !F.optin.disabled);
     function message() {
       const b = branch();
       const to = b ? b.name : "MY Diners";
@@ -861,6 +864,12 @@
         if (occ && occ !== "Just eating")
           L.push(`*Occasion:* ${occ}${EMOJI[occ] || ""}`);
         if (val("notes")) L.push(`*Note:* ${clean(val("notes"))}`);
+        /* the branch adds the address to the mailing list only on a yes */
+        if (val("email") || optedIn())
+          L.push(
+            `*Email:* ${clean(val("email")) || gap("your email")}`,
+            `*News & offers by email:* ${optedIn() ? "Yes please" : "No thanks"}`,
+          );
         L.push("", "Please confirm if that works. Thank you!");
       } else {
         L.push(
@@ -908,6 +917,11 @@
 
     /* --- checking: say exactly what's missing, beside it -------------- */
     function check() {
+      /* email: wrong if it's filled in badly, or missing with the box ticked */
+      const noEmail = optedIn() && !val("email");
+      $('[data-err="email"]', form).textContent = noEmail
+        ? "Add your email so we can send you news & offers."
+        : "That email doesn’t look right.";
       const need =
         mode === "book"
           ? [
@@ -918,6 +932,7 @@
               ["party", bigGroup() && !partyOk()],
               ["name", !val("name")],
               ["surname", !val("surname")],
+              ["email", noEmail || (!!val("email") && !emailOk())],
             ]
           : [
               ["branch", !F.branch.value],
@@ -1061,6 +1076,11 @@
         partyWrap.hidden = !bigGroup();
         if (bigGroup()) F.party.focus();
         else clearErr(F.party);
+      }
+      /* ticking news & offers with no email yet: go to the email box */
+      if (n === "optin") {
+        clearErr(F.email);
+        if (optedIn() && !val("email")) F.email.focus();
       }
       clearErr(e.target);
       render();

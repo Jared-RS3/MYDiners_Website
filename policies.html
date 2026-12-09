@@ -9,9 +9,11 @@
     <!-- The site's policies in one place: privacy (POPIA), cookies,
      bookings, halal, allergens, prices and offers, delivery, reviews
      and the website's terms. Facts here must match index.html (hours,
-     numbers, emails, halal wording) and js/main.js (what the booking
-     form does and what it keeps in the browser). If any of those
-     change, change them here too, and update the date in .doc__date. -->
+     numbers, emails, halal wording), js/main.js (what the booking
+     form does and what it keeps in the browser) and the cookie banner
+     (Google Analytics only after "Accept", only the _ga cookies, no
+     booking details ever sent to it). If any of those change, change
+     them here too, and update the date in .doc__date. -->
     <title>Privacy &amp; Policies | MY Diners</title>
     <meta
       name="description"
@@ -82,7 +84,7 @@
           <ol>
             <li><a href="#who">Who we are</a></li>
             <li><a href="#privacy">Your privacy</a></li>
-            <li><a href="#cookies">Cookies &amp; your browser</a></li>
+            <li><a href="#cookies">Cookies &amp; analytics</a></li>
             <li><a href="#bookings">Bookings</a></li>
             <li><a href="#halal">Halal</a></li>
             <li><a href="#allergens">Allergies &amp; dietary needs</a></li>
@@ -100,7 +102,9 @@
             <h2 id="shortTitle">The short version</h2>
             <ul>
               <li>
-                This website doesn&rsquo;t use cookies, analytics or ad
+                Analytics cookies stay off unless you say yes on our cookie
+                banner. They show us how the website is used, never what you
+                type into the booking form. We don&rsquo;t use advertising
                 trackers.
               </li>
               <li>
@@ -113,8 +117,12 @@
                 is quicker. You can clear that at any time.
               </li>
               <li>
-                We use your details to look after your booking or feedback, and
-                we never sell them.
+                Every booking goes onto our guest list, so we can look after
+                your visit and follow up afterwards.
+              </li>
+              <li>
+                Tick the box when you book and we&rsquo;ll email you news and
+                offers. Unsubscribe at any time. We never sell your details.
               </li>
               <li>
                 Everything on our menu is halal. Please tell us about allergies
@@ -226,8 +234,9 @@
             <ul>
               <li>
                 <b>When you book:</b> the branch, day, time and number of guests
-                you choose, your name and surname, and an occasion or note if
-                you add one.
+                you choose, your name and surname, an occasion or note if you
+                add one, and your email address and your answer about news and
+                offers if you give them.
               </li>
               <li>
                 <b>When you send feedback:</b> your food and service ratings,
@@ -256,25 +265,35 @@
               the WhatsApp number of the branch you chose.
             </p>
 
-            <h3>Why we use it</h3>
+            <h3 id="lead">What happens to your booking</h3>
+            <p>
+              Once your booking reaches the branch on WhatsApp, it goes onto our
+              guest list: your name, surname and WhatsApp number, your email
+              address if you gave it, the details of your booking, and whether
+              you said yes to news and offers. We use it to:
+            </p>
             <ul>
               <li>
-                To confirm, change or cancel your booking, and to get ready for
-                big groups and special occasions.
+                confirm your booking, and contact you if anything changes or
+                you leave something behind;
               </li>
+              <li>get the table ready for your group or occasion;</li>
+              <li>follow up after your visit to ask how it went;</li>
+              <li>make your next booking easier;</li>
               <li>
-                To read and answer your feedback, and to put things right if we
-                got something wrong.
-              </li>
-              <li>
-                To contact you about your booking or anything you left behind.
+                send you news and offers by email, but only if you said yes (see
+                <a href="#marketing">Marketing emails</a>).
               </li>
             </ul>
             <p>
-              We use your information because you give it to us to arrange the
-              booking or send the feedback you asked for. You can withdraw your
-              consent at any time, although we may then be unable to hold your
-              table.
+              Feedback goes to the branch&rsquo;s management, who read it,
+              answer it and use it to put things right.
+            </p>
+            <p>
+              We use your details to arrange the booking you asked for, and we
+              send marketing emails only with your consent. You can withdraw
+              your consent at any time. For a booking, we may then be unable to
+              hold your table.
             </p>
 
             <h3>Who sees it</h3>
@@ -287,6 +306,10 @@
                 WhatsApp (part of Meta) carries the messages, under
                 WhatsApp&rsquo;s own terms and privacy policy.
               </li>
+              <li>
+                If we use an email service provider to send our emails, it
+                handles your email address only on our behalf.
+              </li>
             </ul>
             <p>
               We don&rsquo;t sell, rent or trade your personal information, and
@@ -294,19 +317,43 @@
               will only pass it on to anyone else if the law requires us to.
             </p>
 
-            <h3>Marketing</h3>
+            <h3 id="marketing">Marketing emails</h3>
             <p>
-              We won&rsquo;t send you promotional messages unless you&rsquo;ve
-              asked for them. If you have, tell us at any time and we&rsquo;ll
-              stop.
+              If you tick &ldquo;Send me MY Diners news &amp; offers by
+              email&rdquo; when you book, we add your email address to our
+              mailing list and send you news about MY Diners: new dishes,
+              specials, events and offers. The box is never ticked for you, and
+              your booking doesn&rsquo;t depend on it.
             </p>
+            <ul>
+              <li>
+                Every email comes from MY Diners and has an unsubscribe link.
+                You can also ask either branch to take you off the list.
+              </li>
+              <li>
+                When you unsubscribe, we stop. We keep your address only on a
+                do-not-email list, so you aren&rsquo;t added again by mistake.
+              </li>
+              <li>
+                We only email you about MY Diners. We don&rsquo;t sell, rent or
+                share our mailing list.
+              </li>
+              <li>
+                We won&rsquo;t send you marketing on WhatsApp or by SMS unless
+                you&rsquo;ve agreed to that separately.
+              </li>
+              <li>
+                Our emails may be sent through an email service provider, which
+                may store your address outside South Africa.
+              </li>
+            </ul>
 
             <h3>How long we keep it</h3>
             <p>
-              Only as long as we need it. For a booking, that is usually until
-              your visit has come and gone and any follow-up is done. After
-              that we delete it, unless the law requires us to keep it for
-              longer.
+              We keep your details on our guest list while you&rsquo;re a guest
+              of ours, and no longer than we need them. Ask us to remove you at
+              any time and we&rsquo;ll delete them, keeping only what we need
+              to stop emailing you or what the law requires us to keep.
             </p>
 
             <h3>Keeping it safe</h3>
@@ -333,6 +380,11 @@
               <li>
                 <b>jsDelivr</b> supplies the scripts that run the animations.
               </li>
+              <li>
+                <b>Google Tag Manager</b> and <b>Google Analytics</b> measure
+                how the website is used, but only if you say yes to analytics
+                cookies. See <a href="#cookies">Cookies &amp; analytics</a>.
+              </li>
             </ul>
             <p>
               Links to Google Maps, Waze, Instagram, Facebook, Uber Eats and Mr
@@ -357,6 +409,7 @@
               </li>
               <li>ask us to correct or delete it;</li>
               <li>object to us using it, or withdraw your consent;</li>
+              <li>unsubscribe from our emails at any time;</li>
               <li>complain to the Information Regulator.</li>
             </ul>
             <p>
@@ -395,19 +448,133 @@
           <!-- 03 -->
           <section id="cookies" aria-labelledby="cookiesTitle">
             <h2 id="cookiesTitle">
-              <span class="n">03</span>Cookies &amp; your browser
+              <span class="n">03</span>Cookies &amp; analytics
             </h2>
             <p>
-              This website doesn&rsquo;t set cookies, and it doesn&rsquo;t use
-              analytics, advertising or tracking tools.
+              When you first visit, a banner asks whether you&rsquo;re happy
+              for us to use analytics cookies, with a Yes and a No button.
+              Nothing is measured unless you say yes, and the website works the
+              same whichever you pick.
             </p>
+
+            <h3>What&rsquo;s stored in your browser</h3>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">What it&rsquo;s for</th>
+                    <th scope="col">How long</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>mydiners:guest</code></td>
+                    <td>
+                      Fills in the name, surname and branch from your last
+                      booking or feedback. Kept in your browser&rsquo;s local
+                      storage; we never see it.
+                    </td>
+                    <td>Until you clear it</td>
+                  </tr>
+                  <tr>
+                    <td><code>mydiners:consent</code></td>
+                    <td>
+                      Remembers whether you said yes or no to analytics, so the
+                      banner doesn&rsquo;t ask every time. Kept in local
+                      storage.
+                    </td>
+                    <td>Until you clear it</td>
+                  </tr>
+                  <tr>
+                    <td><code>_ga</code></td>
+                    <td>
+                      Google Analytics: tells one visitor from another.
+                      <b>Only if you say yes.</b>
+                    </td>
+                    <td>2 years</td>
+                  </tr>
+                  <tr>
+                    <td><code>_ga_&lt;ID&gt;</code></td>
+                    <td>
+                      Google Analytics: keeps track of your current visit.
+                      <b>Only if you say yes.</b>
+                    </td>
+                    <td>2 years</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p>
-              It saves one thing in your browser&rsquo;s local storage: the
-              name, surname and branch from your last booking or feedback, under
-              the label <code>mydiners:guest</code>, so the form is filled in
-              for you next time. It stays on your device and we never see it.
-              To remove it, clear this site&rsquo;s data in your browser
-              settings, or use a private window.
+              The first two are needed for the website to work the way you
+              expect, so they don&rsquo;t depend on the banner. We don&rsquo;t
+              use advertising or social media tracking cookies.
+            </p>
+
+            <h3>What Google Analytics tells us</h3>
+            <p>
+              If you say yes, Google Analytics shows us, in total and without
+              your name:
+            </p>
+            <ul>
+              <li>
+                which pages and sections people view, how far they scroll and
+                how long they stay;
+              </li>
+              <li>
+                roughly where they are (city and country), and what device and
+                browser they use;
+              </li>
+              <li>how they found us, for example from Google or Instagram;</li>
+              <li>
+                what they open and tap: menu tabs and dishes, the specials, the
+                words they search for on the menu, the PDF menus, the FAQs, and
+                links to reviews, social media, delivery apps, directions,
+                calls and WhatsApp;
+              </li>
+              <li>
+                how people move through the booking form: each step, and the
+                choices they make there (branch, how far ahead, time, number of
+                guests, occasion and star ratings), plus a simple yes or no for
+                whether they added an email or a note, or ticked news and
+                offers;
+              </li>
+              <li>how quickly pages load, and whether anything breaks.</li>
+            </ul>
+            <p>
+              We use this to see what&rsquo;s working, and to make the website
+              and booking easier.
+            </p>
+            <ul>
+              <li>
+                Google Analytics never receives anything you type into the
+                booking form: not your name, surname, email, note, feedback
+                comments or your WhatsApp message.
+              </li>
+              <li>
+                We don&rsquo;t use it for advertising, and we don&rsquo;t let
+                Google use it to show you ads.
+              </li>
+              <li>
+                Google processes this data on our behalf, on servers that may
+                be outside South Africa, and keeps it for no longer than 14
+                months.
+              </li>
+            </ul>
+
+            <h3>Changing your mind</h3>
+            <p>
+              Use <b>Cookie settings</b> at the bottom of any page to change
+              your answer at any time. If you change it to no, we delete the
+              analytics cookies straight away. You can also clear this site&rsquo;s data
+              in your browser settings, which deletes everything in the table
+              above and brings the banner back, or install Google&rsquo;s
+              <a
+                href="https://tools.google.com/dlpage/gaoptout"
+                target="_blank"
+                rel="noopener"
+                >Google Analytics opt-out add-on</a
+              >.
             </p>
           </section>
 
@@ -419,6 +586,10 @@
                 A booking made through the website is a request sent on
                 WhatsApp. <b>Your table is booked once the branch replies to
                 confirm.</b>
+              </li>
+              <li>
+                Your booking then goes onto our guest list. See
+                <a href="#lead">what happens to your booking</a>.
               </li>
               <li>
                 MY Diners Rosebank is open 10:00 to midnight and MY Diners on

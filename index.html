@@ -3304,6 +3304,39 @@
                   </p>
                 </label>
               </div>
+              <!-- email + news and offers (bookings only). POPIA: marketing
+                   email needs a clear yes, so the box is never ticked for
+                   them; the branch gets both in the WhatsApp message and
+                   adds the address to the mailing list only on a yes.
+                   What happens next is in policies.html#marketing. -->
+              <label class="field" data-field="email" data-for="book"
+                ><span>Email <small>(optional)</small></span
+                ><input
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  maxlength="80"
+                  placeholder="you@example.com"
+                />
+                <p class="field__err" data-err="email" hidden>
+                  That email doesn&rsquo;t look right.
+                </p>
+              </label>
+              <label class="optin" data-for="book"
+                ><input type="checkbox" name="optin" value="yes" /><span
+                  >Send me MY Diners news &amp; offers by email. Unsubscribe any
+                  time.
+                  <a
+                    href="policies.html#marketing"
+                    target="_blank"
+                    rel="noopener"
+                    >How we use it</a
+                  ></span
+                ></label
+              >
               <details class="field field--more" data-for="book">
                 <summary>
                   + Add a note
