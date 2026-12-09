@@ -1352,7 +1352,7 @@
         src.connect(out);
         src.start();
       };
-      return () => {
+      const wake = () => {
         if (!ctx) {
           ctx = new AC();
           out = ctx.createGain();
@@ -1366,7 +1366,18 @@
               ),
           );
         }
-        if (ctx.state !== "running") ctx.resume();
+        if (ctx.state !== "running") ctx.resume().catch(() => {});
+      };
+      /* an iPhone only lets sound start inside a tap's touchend (or a
+         click or key), and a swipe's pointerup, where go() runs, may not
+         count. So the same swipe's touchend wakes the sound too, and the
+         click, still waiting on the file, plays once it does. (With the
+         ringer switch on silent, iOS mutes page sounds anyway.) */
+      ["touchend", "click", "keydown"].forEach((t) =>
+        car.addEventListener(t, wake, { passive: true }),
+      );
+      return () => {
+        wake();
         sound.then(play);
       };
     })();
