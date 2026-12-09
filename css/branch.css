@@ -607,6 +607,64 @@ section {
   color: var(--paper);
 }
 
+/* "Made by DayBreak": the studio's signature, on the pink ground under
+   the footer (same as css/style.css). #76435e is a mauve that still
+   reads on the pink (5:1) */
+.madeby {
+  margin: 0;
+  padding: clamp(1.3rem, 3vw, 1.9rem) 1rem
+    calc(clamp(1.3rem, 3vw, 1.9rem) + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  line-height: 1;
+}
+.madeby a {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.4vw, 1.5rem);
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  font-family: var(--body);
+  font-size: 0.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #76435e;
+  transition: color 0.25s;
+}
+/* letter-spacing trails the last letter, so pull that back off */
+.madeby__by {
+  letter-spacing: 0.34em;
+  margin-right: -0.34em;
+}
+.madeby__rule {
+  width: 1px;
+  height: 2.2em;
+  background: currentColor;
+  opacity: 0.4;
+}
+.madeby__mark {
+  width: 2.8em;
+  height: 2.8em;
+  margin: -0.3em -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.madeby__name {
+  margin-left: -0.3em;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  margin-right: -0.22em;
+}
+.madeby a:hover {
+  color: var(--ink);
+}
+.madeby a:focus-visible {
+  color: var(--ink);
+  outline: 3px solid rgba(90, 22, 52, 0.45);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
