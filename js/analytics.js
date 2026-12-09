@@ -1,9 +1,10 @@
 /* ================================================================
    MY Diners: analytics, and the small cookie question
    ------------------------------------------------------------------
-   Google Tag Manager (the container holds the site's GA4 tag) loads
-   only after a guest says Yes to "Allow cookies for site stats?".
-   Before that nothing goes to Google: events wait in memory and are
+   Google Tag Manager loads on arrival, after Consent Mode v2 defaults
+   have been set. Analytics cookies stay denied until a guest says Yes
+   to "Allow cookies for site stats?". Google can send limited cookieless
+   signals before Yes; the site's custom events wait in memory and are
    dropped on No. The answer is kept in localStorage under
    "mydiners:consent" ("granted" or "denied"). Anything with
    [data-cookie-settings] (the footers' "Cookie settings") asks again.
@@ -66,15 +67,15 @@
   let consent = read(KEY);
   if (consent !== "granted" && consent !== "denied") consent = null;
 
-  /* ---- the data layer, and Consent Mode v2: everything denied until
-     a Yes. Ads are never used, so those stay denied for good. ------- */
+  /* ---- Consent Mode v2: use a saved Yes, otherwise deny analytics
+     storage BEFORE loading Google. Advertising always stays denied. */
   const dl = (window.dataLayer = window.dataLayer || []);
   function gtag() {
     dl.push(arguments);
   }
   window.gtag = window.gtag || gtag;
   gtag("consent", "default", {
-    analytics_storage: "denied",
+    analytics_storage: consent === "granted" ? "granted" : "denied",
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
@@ -132,23 +133,13 @@
     const p = clean(params);
     if (DEBUG) console.debug("[analytics]", name, p);
     if (consent === "denied") return;
-    if (booted) return send(name, p);
+    if (consent === "granted" && booted) return send(name, p);
     if (consent === null && queue.length < 40) queue.push([name, p]);
   }
   window.mdTrack = track;
 
-  function boot() {
-    if (!CAN_LOAD) return;
-    // A guest can change Yes -> No -> Yes without reloading the page.
-    // Restore consent even if this page has already loaded the container.
-    Object.keys(window.google_tag_manager || {})
-      .filter((k) => /^G-/.test(k))
-      .concat(KIND === "ga4" ? [ID] : [])
-      .forEach((k) => {
-        window["ga-disable-" + k] = false;
-      });
-    gtag("consent", "update", { analytics_storage: "granted" });
-    if (booted) return;
+  function initializeTag() {
+    if (booted || !CAN_LOAD) return;
     booted = true;
     if (KIND === "gtm") {
       dl.push({ md_page: PAGE });
@@ -159,6 +150,13 @@
       gtag("config", ID, PAGE);
       load(`https://www.googletagmanager.com/gtag/js?id=${ID}`);
     }
+  }
+
+  function boot() {
+    if (!CAN_LOAD) return;
+    // Update the current page without loading a second copy of the tag.
+    gtag("consent", "update", { analytics_storage: "granted" });
+    initializeTag();
     queue.splice(0).forEach(([n, p]) => send(n, p));
   }
   function load(src) {
@@ -168,17 +166,11 @@
     document.head.appendChild(s);
   }
 
-  /* No after a Yes: stop GA on this page, and remove its cookies */
+  /* No: discard custom events, deny storage and remove analytics cookies.
+     The loaded Google tag can still send Consent Mode's cookieless pings. */
   function stop() {
     queue.length = 0;
-    if (!booted) return;
     gtag("consent", "update", { analytics_storage: "denied" });
-    Object.keys(window.google_tag_manager || {})
-      .filter((k) => /^G-/.test(k))
-      .concat(KIND === "ga4" ? [ID] : [])
-      .forEach((k) => {
-        window["ga-disable-" + k] = true;
-      });
     document.cookie.split(";").forEach((c) => {
       const name = c.split("=")[0].trim();
       if (!/^(_ga|_gid|_gat)/.test(name)) return;
@@ -199,7 +191,8 @@
     hideBanner();
   }
 
-  if (consent === "granted") boot();
+  initializeTag();
+  if (consent === "denied") stop();
 
   /* ---- the cookie question: one small pill, bottom centre (a little
      bigger on a computer, so it reads as something to answer; above

@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- analytics (js/analytics.js): Google Tag Manager, loaded only
-     after a guest says yes to the small cookie question -->
+    <!-- Google Tag Manager loads on arrival with Consent Mode defaults.
+     Analytics cookies stay denied until the guest chooses Yes. -->
     <script async src="js/analytics.js"></script>
     <!-- The site's policies in one place: privacy (POPIA), cookies,
      bookings, halal, allergens, prices and offers, delivery, reviews
      and the website's terms. Facts here must match index.html (hours,
      numbers, emails, halal wording), js/main.js (what the booking
      form does and what it keeps in the browser) and the cookie banner
-     (Google Analytics only after "Accept", only the _ga cookies, no
+     (Google Consent Mode, _ga cookies only after "Yes", no typed
      booking details ever sent to it). If any of those change, change
      them here too, and update the date in .doc__date. -->
     <title>Privacy &amp; Policies | MY Diners</title>
@@ -382,8 +382,9 @@
               </li>
               <li>
                 <b>Google Tag Manager</b> and <b>Google Analytics</b> measure
-                how the website is used, but only if you say yes to analytics
-                cookies. See <a href="#cookies">Cookies &amp; analytics</a>.
+                how the website is used. Analytics cookies stay off unless
+                you say yes; limited signals can be sent without cookies
+                before then. See <a href="#cookies">Cookies &amp; analytics</a>.
               </li>
             </ul>
             <p>
@@ -453,8 +454,17 @@
             <p>
               When you first visit, a banner asks whether you&rsquo;re happy
               for us to use analytics cookies, with a Yes and a No button.
-              Nothing is measured unless you say yes, and the website works the
-              same whichever you pick.
+              Analytics cookies stay off unless you say yes, and the website
+              works the same whichever you pick.
+            </p>
+            <p>
+              Google Tag Manager loads when you arrive, with analytics cookie
+              storage denied by default. Before you choose Yes, or if you
+              choose No, Google can receive limited signals without analytics
+              cookies, such as the consent state and basic page information.
+              This uses Google Consent Mode to support basic measurement and
+              check that the tag is installed. The website&rsquo;s custom
+              booking and menu events are sent only after Yes.
             </p>
 
             <h3>What&rsquo;s stored in your browser</h3>
@@ -566,7 +576,9 @@
             <p>
               Use <b>Cookie settings</b> at the bottom of any page to change
               your answer at any time. If you change it to no, we delete the
-              analytics cookies straight away. You can also clear this site&rsquo;s data
+              analytics cookies straight away and stop sending the website&rsquo;s
+              custom events. Limited signals without cookies may continue.
+              You can also clear this site&rsquo;s data
               in your browser settings, which deletes everything in the table
               above and brings the banner back, or install Google&rsquo;s
               <a

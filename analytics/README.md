@@ -4,9 +4,9 @@ The site sends its analytics through Google Tag Manager container `GTM-NPH9FXG5`
 
 ## How it works
 
-- **Nothing loads before a choice.** A small pill asks "Allow cookies for site stats? No / Yes". GTM and GA4 load only after **Yes**. Events from before the answer are held in memory: Yes sends them, No drops them.
+- **The tag loads on arrival.** Consent Mode defaults are queued before GTM loads, so installation checks can detect it without answering the cookie question. Analytics cookies stay denied unless a saved Yes exists. Before Yes or after No, Google can send limited cookieless signals; the site's custom events are held in memory until Yes or dropped on No.
 - **Consent Mode v2.** `analytics_storage` is denied by default and granted on Yes. `ad_storage`, `ad_user_data` and `ad_personalization` are always denied.
-- **The choice** is stored in `localStorage["mydiners:consent"]` (`granted` / `denied`). "Cookie settings" in every footer asks again. Switching to No deletes the `_ga` cookies and stops GA on the page.
+- **The choice** is stored in `localStorage["mydiners:consent"]` (`granted` / `denied`). "Cookie settings" in every footer asks again. Switching to No deletes the `_ga` cookies, denies analytics storage and stops the site's custom events. Google's limited cookieless signals can continue.
 - **No personal details.** Nothing typed into the booking sheet ever leaves the page: name, surname, email, note, comment, and the `wa.me ?text=` link that carries the booking. The booking funnel sends only the options picked. Menu search words are sent, unless they look like an email or phone number.
 - **Test visits don't count.** Nothing loads on localhost or Netlify preview URLs, so events print to the console instead. Add `?gtm_debug=x` to force-load it (GTM Preview does this).
 
@@ -23,14 +23,14 @@ Netlify → Site configuration → Environment variables → `google_analytics_i
 
 ### Testing tag detection
 
-The tag deliberately does not load before **Yes** or after **No**. An installation scanner that does not accept the cookie question can report "tag not detected" even when installation works.
+The tag must load on a fresh visit **before** a cookie choice. Blocking the tag until Yes was causing installation tests to report "tag not detected". Loading it with denied storage follows [Google's advanced Consent Mode](https://support.google.com/tagmanager/answer/14009635); denied storage can still send cookieless signals, so this behaviour is also disclosed in the cookie policy.
 
 1. Open the production URL in [Google Tag Assistant](https://tagassistant.google.com/).
-2. On the website, click **Yes** in the cookie question. If you previously chose No, use the footer's **Cookie settings** to change it.
-3. Check for `GTM-NPH9FXG5` and a `page_view` sent to `G-0VPDM2NKMT` in Tag Assistant. Google documents the verification process [here](https://support.google.com/analytics/answer/15756111).
+2. Before interacting, check that `GTM-NPH9FXG5` is detected and analytics storage is denied. No `_ga` cookies should be created.
+3. Click **Yes** and verify analytics storage becomes granted. Use the footer's **Cookie settings** to switch to No, verify cookies are removed and storage is denied, then switch back to Yes. The tag must load only once per page. Page views go to `G-0VPDM2NKMT`. Google documents verification [here](https://support.google.com/analytics/answer/15756111).
 4. Check the home page, `/claremont/`, `/rosebank/` and `/policies.html`. On a local build, use `?gtm_debug=x`; ordinary localhost visits deliberately do not load Google.
 
-On 9 December 2026, a fresh mobile browser session against the live site loaded no Google scripts before consent, then loaded the GTM container and generated a GA4 `page_view` after Yes. Collection requests were intercepted during verification to keep the test out of visitor reports.
+Verify a fresh visit and a saved No as well as Yes: tag detection must work in all three cases, while analytics cookies require Yes. The GTM ID remains the exact value supplied by the environment.
 
 ## One-time setup in Google (required)
 
