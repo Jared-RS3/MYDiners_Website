@@ -524,16 +524,16 @@ code {
   background: currentColor;
   opacity: 0.4;
 }
+/* the rising sun: 22 x 17, as tall as the rule */
 .madeby__mark {
-  width: 2.8em;
-  height: 2.8em;
-  margin: -0.3em -0.2em;
+  width: 3em;
+  height: 2.3em;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.2;
 }
 .madeby__name {
-  margin-left: -0.3em;
+  margin-left: -0.2em;
   font-weight: 600;
   letter-spacing: 0.22em;
   margin-right: -0.22em;
