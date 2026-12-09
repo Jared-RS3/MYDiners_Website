@@ -1,0 +1,11 @@
+# Netlify settings that live with the code. The build command
+# (npm run build) and publish folder (dist) are set in the Netlify app.
+#
+# google_analytics_id, the Google Tag Manager ID (GTM-…), is set in
+# Netlify's environment variables, and `npm run build` writes it into
+# dist/js/analytics.js. It isn't a secret: every visitor's browser
+# loads it. But if it's marked "Contains secret values" in Netlify, the
+# secrets scan finds it in the built site and fails the deploy. So the
+# scan skips that one key and still checks everything else.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "google_analytics_id"
