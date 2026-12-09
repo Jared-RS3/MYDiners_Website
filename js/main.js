@@ -1298,34 +1298,101 @@
         },
       );
 
+    /* the click from MY Diners' own reel (assets/specials-click.wav was
+       cut from it) sounds each time the dish changes. Web Audio, so it
+       is instant and repeats cleanly on quick swipes. Browsers only let
+       a page make sound after a tap, swipe or key press, which is the
+       only time go() runs; the file is fetched as the carousel comes
+       near, so the first swipe already has it. */
+    const click = (() => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC || !window.fetch) return () => {};
+      let file = null,
+        ctx = null,
+        out = null,
+        sound = null;
+      const fetchFile = () =>
+        (file =
+          file ||
+          fetch("assets/specials-click.wav")
+            .then((r) => (r.ok ? r.arrayBuffer() : null))
+            .catch(() => null));
+      new IntersectionObserver(
+        ([en], io) => {
+          if (!en.isIntersecting) return;
+          fetchFile();
+          io.disconnect();
+        },
+        { rootMargin: "100% 0px" },
+      ).observe(car);
+      const play = (buf) => {
+        if (!buf) return;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(out);
+        src.start();
+      };
+      return () => {
+        if (!ctx) {
+          ctx = new AC();
+          out = ctx.createGain();
+          out.gain.value = 0.5;
+          out.connect(ctx.destination);
+          sound = fetchFile().then(
+            (data) =>
+              data &&
+              new Promise((ok) =>
+                ctx.decodeAudioData(data, ok, () => ok(null)),
+              ),
+          );
+        }
+        if (ctx.state !== "running") ctx.resume();
+        sound.then(play);
+      };
+    })();
+
     function go(dir) {
       lastDir = dir;
       active = (active + dir + n) % n;
       layout();
       info();
       hop();
+      click();
     }
 
-    $("#carPrev").addEventListener("click", () => go(-1));
-    $("#carNext").addEventListener("click", () => go(1));
-    items.forEach((it, i) =>
-      it.addEventListener("click", () => {
-        const o = offsetOf(i);
-        if (o) go(o > 0 ? 1 : -1);
-      }),
-    );
-
-    /* swipe / drag */
-    let downX = null;
+    /* swipe / drag. A mouse drag ends in a click on the dish it started
+       on, which by then has moved aside: that click is the drag's, not
+       a pick, so it is let go (or the dish would come straight back).
+       Up and down still scroll the page (touch-action in style.css); a
+       scroll cancels the pointer, and so the swipe. */
+    let downX = null,
+      dragged = false;
     car.addEventListener("pointerdown", (e) => {
+      dragged = false;
       if (!e.target.closest("button")) downX = e.clientX;
+    });
+    addEventListener("pointercancel", () => {
+      downX = null;
     });
     addEventListener("pointerup", (e) => {
       if (downX === null) return;
       const dx = e.clientX - downX;
       downX = null;
-      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 50) {
+        dragged = true;
+        go(dx < 0 ? 1 : -1);
+      }
     });
+
+    $("#carPrev").addEventListener("click", () => go(-1));
+    $("#carNext").addEventListener("click", () => go(1));
+    items.forEach((it, i) =>
+      it.addEventListener("click", () => {
+        if (dragged) return;
+        const o = offsetOf(i);
+        if (o) go(o > 0 ? 1 : -1);
+      }),
+    );
 
     /* arrow keys, while it is on screen */
     let onScreen = false;

@@ -1399,10 +1399,12 @@ button {
 .specials .label i {
   background: var(--pink);
 }
+/* sideways swipes change the dish (main.js); up and down still scroll */
 .car {
   position: relative;
   height: min(82vh, 800px);
   min-height: 600px;
+  touch-action: pan-y pinch-zoom;
 }
 .car__word {
   position: absolute;
