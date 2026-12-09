@@ -1,4 +1,4 @@
-// Puts the Google Tag Manager ID into the built site.
+// Puts the Google tag ID into the built site.
 //
 // Run by `npm run build` after it copies the site into dist/. It reads
 // google_analytics_id (a GTM-… container ID, or a G-… GA4 ID) from the
@@ -8,7 +8,13 @@
 // the build so an untagged site cannot be published by accident.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const NAMES = ["google_analytics_id", "GOOGLE_ANALYTICS_ID", "GTM_ID"];
+const NAMES = [
+  "google_analytics",
+  "GOOGLE_ANALYTICS",
+  "google_analytics_id",
+  "GOOGLE_ANALYTICS_ID",
+  "GTM_ID",
+];
 const PLACEHOLDER = "__GTM_ID__";
 const FILE = "dist/js/analytics.js";
 
@@ -21,7 +27,9 @@ function fromDotEnv() {
   return "";
 }
 
-const id = (NAMES.map((n) => process.env[n]).find(Boolean) || fromDotEnv()).trim();
+const id = (
+  NAMES.map((n) => process.env[n]).find(Boolean) || fromDotEnv()
+).trim();
 
 if (!/^(GTM|G)-[A-Z0-9]+$/.test(id)) {
   console.error(

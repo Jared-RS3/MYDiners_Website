@@ -14,6 +14,8 @@ The site sends its analytics through Google Tag Manager container `GTM-NPH9FXG5`
 
 `.env` holds `google_analytics_id=GTM-NPH9FXG5`. `.env` is git-ignored. `npm run build` copies the site to `dist/`, then runs [scripts/inject-env.mjs](../scripts/inject-env.mjs), which writes the ID into `dist/js/analytics.js`. The source file keeps the placeholder `__GTM_ID__`.
 
+The ID is used exactly as configured; no measurement ID is substituted for a container ID. `google_analytics` / `GOOGLE_ANALYTICS` are also accepted environment names. The Google Analytics destination is configured inside the selected GTM container.
+
 **Netlify never sees `.env`.** Add the same variable there. A missing or invalid ID now fails the build instead of silently publishing without analytics:
 Netlify → Site configuration → Environment variables → `google_analytics_id` = `GTM-NPH9FXG5`, then redeploy. The build log prints `analytics: GTM-NPH9FXG5 -> dist/js/analytics.js`.
 

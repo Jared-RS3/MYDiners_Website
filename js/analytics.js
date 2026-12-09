@@ -138,9 +138,18 @@
   window.mdTrack = track;
 
   function boot() {
-    if (booted || !CAN_LOAD) return;
-    booted = true;
+    if (!CAN_LOAD) return;
+    // A guest can change Yes -> No -> Yes without reloading the page.
+    // Restore consent even if this page has already loaded the container.
+    Object.keys(window.google_tag_manager || {})
+      .filter((k) => /^G-/.test(k))
+      .concat(KIND === "ga4" ? [ID] : [])
+      .forEach((k) => {
+        window["ga-disable-" + k] = false;
+      });
     gtag("consent", "update", { analytics_storage: "granted" });
+    if (booted) return;
+    booted = true;
     if (KIND === "gtm") {
       dl.push({ md_page: PAGE });
       dl.push({ "gtm.start": Date.now(), event: "gtm.js" });
@@ -209,6 +218,7 @@
 @media (max-width:1100px){.mdc{bottom:calc(76px + env(safe-area-inset-bottom,0px))}.mdc--low{bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
 @media (max-width:600px){.mdc{gap:6px;padding:5px 5px 5px 14px;font-size:12px}.mdc button{min-width:46px;padding:0 12px}}
 @media (max-width:359px){.mdc{font-size:11px;padding-left:10px}.mdc button{padding:0 9px;min-width:40px}}
+@media (min-width:768px){.mdc,.mdc.mdc--low{bottom:20px;gap:12px;padding:12px 12px 12px 24px;font-size:16px}.mdc p{margin-right:8px}.mdc button{min-width:76px;min-height:48px;padding:0 22px}}
 @media (prefers-reduced-motion:reduce){.mdc{transition:none}}
 @media print{.mdc{display:none}}`;
   let bar = null;
