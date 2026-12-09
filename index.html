@@ -6,44 +6,53 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <!-- SEO: the searches the client wants to win are "halal food" and
-     "halal (chicken) tikka" near Rosebank / Claremont, so those words
-     lead the title, the description, the h1 and the structured data.
-     The live domain is mydinersa.co.za (their Google listing and The
-     Zone's directory both link it); if the site moves, change every
-     https://mydinersa.co.za/ in this <head>, robots.txt and sitemap.xml. -->
+    <!-- SEO: the searches to win are the brand itself ("MY Diners",
+     "mydiners"), "halal / halaal restaurant" in Cape Town and
+     Johannesburg, and "halal chicken tikka", so those words lead the
+     title, the description, the h1 and the structured data. Google
+     reads halal and halaal as the same word; both are used, the way
+     South Africans search.
+     The live domain is my-diners.co.za (Netlify). The old one,
+     mydinersa.co.za, is broken (HTTP 500, Dec 2026): both Google
+     Business Profiles should link here. If the site moves, change every
+     https://my-diners.co.za/ in this <head>, robots.txt, sitemap.xml,
+     site.webmanifest and SITE in js/main.js. -->
     <title>
-      MY Diners | Halal Food &amp; Chicken Tikka in Rosebank &amp; Claremont
+      MY Diners | Halal Restaurant Cape Town &amp; Joburg · Chicken Tikka
     </title>
     <meta
       name="description"
-      content="100% halal food since 1996: halal chicken tikka off the open fire, karahi, Pakistani palau, biryani and shakes in Rosebank, Joburg &amp; Claremont, Cape Town. Open till midnight."
+      content="100% halaal since 1996. Halal chicken tikka off the open fire, karahi &amp; palau in Claremont, Cape Town and Rosebank, Johannesburg. Open till midnight."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://mydinersa.co.za/" />
+    <link rel="canonical" href="https://my-diners.co.za/" />
     <meta name="theme-color" content="#F6C3D2" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23CA2F60'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Impact,sans-serif' font-size='30' font-weight='900' text-anchor='middle' fill='%23FBF3E3'%3EMY%3C/text%3E%3C/svg%3E"
-    />
+    <!-- the brand icon from the client's files (Brand_icon.ai): the white
+     curly "my" on the black disc, on white, exactly as supplied. This is
+     also the icon Google shows beside the site in search results, which
+     wants a square at a multiple of 48px (favicon.ico carries 48). -->
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="img/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
 
     <!-- sharing previews (WhatsApp, Instagram DMs, Facebook). The image is
      a 1200x630 JPEG (img/og-mydiners.jpg): WhatsApp won't show a WebP -->
     <meta property="og:type" content="restaurant" />
     <meta property="og:site_name" content="MY Diners" />
-    <meta property="og:url" content="https://mydinersa.co.za/" />
+    <meta property="og:url" content="https://my-diners.co.za/" />
     <meta
       property="og:title"
-      content="MY Diners | Halal Food &amp; Chicken Tikka · Rosebank &amp; Claremont"
+      content="MY Diners | Halal Restaurant · Cape Town &amp; Johannesburg"
     />
     <meta
       property="og:description"
-      content="100% halal since 1996. Chicken tikka off the open fire, karahi, Pakistani palau and shakes in Rosebank, Joburg and Claremont, Cape Town. Open till midnight. Book on WhatsApp."
+      content="100% halaal since 1996. Our chicken tikka off the open fire, karahi, Pakistani palau and shakes in Claremont, Cape Town and Rosebank, Johannesburg. Open till midnight. Book on WhatsApp."
     />
     <meta
       property="og:image"
-      content="https://mydinersa.co.za/img/og-mydiners.jpg"
+      content="https://my-diners.co.za/img/og-mydiners.jpg"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -55,7 +64,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="MY Diners | Halal Food &amp; Chicken Tikka · Rosebank &amp; Claremont"
+      content="MY Diners | Halal Restaurant · Cape Town &amp; Johannesburg"
     />
     <meta
       name="twitter:description"
@@ -63,7 +72,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://mydinersa.co.za/img/og-mydiners.jpg"
+      content="https://my-diners.co.za/img/og-mydiners.jpg"
     />
 
     <!-- for Google's local results: the brand, both branches (place IDs,
@@ -77,21 +86,28 @@
         "@graph": [
           {
             "@type": "WebSite",
-            "@id": "https://mydinersa.co.za/#website",
-            "url": "https://mydinersa.co.za/",
+            "@id": "https://my-diners.co.za/#website",
+            "url": "https://my-diners.co.za/",
             "name": "MY Diners",
+            "alternateName": ["MYDiners", "My Diners", "MY Diners Halaal"],
             "inLanguage": "en-ZA",
-            "publisher": { "@id": "https://mydinersa.co.za/#brand" }
+            "publisher": { "@id": "https://my-diners.co.za/#brand" }
           },
           {
             "@type": "Organization",
-            "@id": "https://mydinersa.co.za/#brand",
+            "@id": "https://my-diners.co.za/#brand",
             "name": "MY Diners",
-            "url": "https://mydinersa.co.za/",
-            "logo": "https://mydinersa.co.za/img/apple-touch-icon.png",
+            "alternateName": ["MYDiners", "My Diners", "MY Diners Halaal"],
+            "url": "https://my-diners.co.za/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://my-diners.co.za/img/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
             "slogan": "Flavour First",
             "foundingDate": "1996",
-            "description": "100% halal Indo-Pak restaurants, home of Masala Bhai and the chicken tikka that started it all in 1996.",
+            "description": "100% halal (halaal) Indo-Pak restaurants in Cape Town and Johannesburg, home of Masala Bhai and the chicken tikka that started it all in 1996.",
             "sameAs": [
               "https://www.instagram.com/my_diners_rosebank/",
               "https://www.instagram.com/my_diners_cape_town/",
@@ -100,16 +116,25 @@
           },
           {
             "@type": "Restaurant",
-            "@id": "https://mydinersa.co.za/#rosebank",
+            "@id": "https://my-diners.co.za/#rosebank",
             "name": "MY Diners Rosebank",
-            "alternateName": "MY Diners Rosebank (Halaal)",
-            "description": "100% halal, SANHA-certified Indo-Pak restaurant at The Zone @ Rosebank: halal chicken tikka off the open fire, karahi, biryani, palau, bunny chow, burgers and shakes. Open till midnight every night.",
-            "url": "https://mydinersa.co.za/#visit",
-            "image": [
-              "https://mydinersa.co.za/img/og-mydiners.jpg",
-              "https://mydinersa.co.za/img/special-tikka.webp"
+            "alternateName": [
+              "MY Diners Rosebank (Halaal)",
+              "MY Diners Johannesburg",
+              "MY Diners Joburg"
             ],
-            "parentOrganization": { "@id": "https://mydinersa.co.za/#brand" },
+            "description": "100% halaal, SANHA-certified Indo-Pak restaurant at The Zone @ Rosebank, Johannesburg: halal chicken tikka off the open fire, karahi, biryani, palau, bunny chow, burgers and shakes. Open till midnight every night.",
+            "areaServed": [
+              { "@type": "City", "name": "Johannesburg" },
+              { "@type": "Place", "name": "Rosebank" }
+            ],
+            "email": "mydinersrosebank@gmail.com",
+            "url": "https://my-diners.co.za/#visit",
+            "image": [
+              "https://my-diners.co.za/img/og-mydiners.jpg",
+              "https://my-diners.co.za/img/special-tikka.webp"
+            ],
+            "parentOrganization": { "@id": "https://my-diners.co.za/#brand" },
             "servesCuisine": [
               "Halal",
               "Pakistani",
@@ -135,12 +160,17 @@
                 "contactType": "WhatsApp",
                 "telephone": "+27656269843",
                 "url": "https://wa.me/27656269843"
+              },
+              {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "email": "mydinersrosebank@gmail.com"
               }
             ],
             "acceptsReservations": true,
             "hasMenu": [
-              "https://mydinersa.co.za/menus/my-diners-rosebank-menu.pdf",
-              { "@id": "https://mydinersa.co.za/#menu" }
+              "https://my-diners.co.za/menus/my-diners-rosebank-menu.pdf",
+              { "@id": "https://my-diners.co.za/#menu" }
             ],
             "address": {
               "@type": "PostalAddress",
@@ -186,16 +216,25 @@
           },
           {
             "@type": "Restaurant",
-            "@id": "https://mydinersa.co.za/#claremont",
+            "@id": "https://my-diners.co.za/#claremont",
             "name": "MY Diners on Main",
-            "alternateName": "MY Diners on Main (Halal)",
-            "description": "100% halal Indo-Pak restaurant on Main Road, Claremont, Cape Town: halal chicken tikka off the open fire, karahi, biryani, palau, bunny chow, burgers and shakes. Open till midnight every night.",
-            "url": "https://mydinersa.co.za/#visit",
-            "image": [
-              "https://mydinersa.co.za/img/og-mydiners.jpg",
-              "https://mydinersa.co.za/img/hero-claremont2-w1920.webp"
+            "alternateName": [
+              "MY Diners on Main (Halal)",
+              "MY Diners Claremont",
+              "MY Diners Cape Town"
             ],
-            "parentOrganization": { "@id": "https://mydinersa.co.za/#brand" },
+            "description": "100% halaal Indo-Pak restaurant on Main Road, Claremont, Cape Town: halal chicken tikka off the open fire, karahi, biryani, palau, bunny chow, burgers and shakes. Open till midnight every night.",
+            "areaServed": [
+              { "@type": "City", "name": "Cape Town" },
+              { "@type": "Place", "name": "Claremont" }
+            ],
+            "email": "mydinersct@gmail.com",
+            "url": "https://my-diners.co.za/#visit",
+            "image": [
+              "https://my-diners.co.za/img/og-mydiners.jpg",
+              "https://my-diners.co.za/img/hero-claremont2-w1920.webp"
+            ],
+            "parentOrganization": { "@id": "https://my-diners.co.za/#brand" },
             "servesCuisine": [
               "Halal",
               "Pakistani",
@@ -219,14 +258,19 @@
               {
                 "@type": "ContactPoint",
                 "contactType": "WhatsApp",
-                "telephone": "+27609308148",
-                "url": "https://wa.me/27609308148"
+                "telephone": "+27721615991",
+                "url": "https://wa.me/27721615991"
+              },
+              {
+                "@type": "ContactPoint",
+                "contactType": "customer service",
+                "email": "mydinersct@gmail.com"
               }
             ],
             "acceptsReservations": true,
             "hasMenu": [
-              "https://mydinersa.co.za/menus/my-diners-claremont-menu.pdf",
-              { "@id": "https://mydinersa.co.za/#menu" }
+              "https://my-diners.co.za/menus/my-diners-claremont-menu.pdf",
+              { "@id": "https://my-diners.co.za/#menu" }
             ],
             "address": {
               "@type": "PostalAddress",
@@ -269,7 +313,7 @@
           },
           {
             "@type": "Menu",
-            "@id": "https://mydinersa.co.za/#menu",
+            "@id": "https://my-diners.co.za/#menu",
             "name": "MY Diners halal menu",
             "inLanguage": "en-ZA",
             "hasMenuSection": [
@@ -437,14 +481,22 @@
           },
           {
             "@type": "FAQPage",
-            "@id": "https://mydinersa.co.za/#faq",
+            "@id": "https://my-diners.co.za/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
                 "name": "Is MY Diners halal?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes, 100%. Everything on the menu at both branches is halal food, from the chicken tikka off the open fire to the shakes, and MY Diners Rosebank is SANHA-certified."
+                  "text": "Yes, 100% halaal. Everything on the menu at both branches is halal food, from the chicken tikka off the open fire to the shakes, and MY Diners Rosebank is SANHA-certified."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where can I get halal chicken tikka in Cape Town and Johannesburg?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "At MY Diners on Main, First Floor, 91 Main Road, Claremont, in Cape Town, and at MY Diners Rosebank, The Zone @ Rosebank, 177 Oxford Road, in Johannesburg. Our chicken tikka comes off the open fire in the Diner’s Special masala, the recipe we started with in 1996, and both kitchens are open till midnight."
                 }
               },
               {
@@ -749,9 +801,9 @@
                 <use href="#wordmark" /></svg
             ></span>
             <span class="sr"
-              >MY Diners: halal food and halal chicken tikka since 1996, in
-              Rosebank, Johannesburg and Claremont, Cape Town. Open till
-              midnight.</span
+              >MY Diners: halal restaurants in Cape Town and Johannesburg,
+              serving halal chicken tikka since 1996, in Claremont and
+              Rosebank. Open till midnight.</span
             >
           </h1>
           <div class="hero__pills">
@@ -1987,6 +2039,14 @@
                     >
                   </dd>
                 </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:mydinersrosebank@gmail.com"
+                      >mydinersrosebank<wbr />@gmail.com</a
+                    >
+                  </dd>
+                </div>
               </dl>
               <div class="branch__park">
                 <span class="branch__park-p" aria-hidden="true">P</span>
@@ -2098,11 +2158,17 @@
                   <dt>WhatsApp</dt>
                   <dd>
                     <a
-                      href="https://wa.me/27609308148"
+                      href="https://wa.me/27721615991"
                       target="_blank"
                       rel="noopener"
-                      >060 930 8148</a
+                      >072 161 5991</a
                     >
+                  </dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:mydinersct@gmail.com">mydinersct<wbr />@gmail.com</a>
                   </dd>
                 </div>
               </dl>
@@ -2151,7 +2217,7 @@
                   >
                   <a
                     class="branch__act"
-                    href="https://wa.me/27609308148"
+                    href="https://wa.me/27721615991"
                     target="_blank"
                     rel="noopener"
                     ><svg aria-hidden="true"><use href="#i-chat" /></svg
@@ -2552,9 +2618,24 @@
             <summary>Is MY Diners halal?<i></i></summary>
             <div class="qa__a">
               <p>
-                Yes, 100%. Everything on the menu at both branches is halal
-                food, from the chicken tikka off the open fire to the shakes,
-                and MY Diners Rosebank is SANHA-certified.
+                Yes, 100% halaal. Everything on the menu at both branches is
+                halal food, from the chicken tikka off the open fire to the
+                shakes, and MY Diners Rosebank is SANHA-certified.
+              </p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary
+              >Where can I get halal chicken tikka in Cape Town and
+              Johannesburg?<i></i
+            ></summary>
+            <div class="qa__a">
+              <p>
+                At MY Diners on Main, First Floor, 91 Main Road, Claremont, in
+                Cape Town, and at MY Diners Rosebank, The Zone @ Rosebank, 177
+                Oxford Road, in Johannesburg. Our chicken tikka comes off the
+                open fire in the Diner&rsquo;s Special masala, the recipe we
+                started with in 1996, and both kitchens are open till midnight.
               </p>
             </div>
           </details>
@@ -2582,8 +2663,8 @@
             <div class="qa__a">
               <p>
                 Yes. Our family platters feed from two to ten people. Pick
-                7&ndash;10 or 10+ when you book and we&rsquo;ll put the tables
-                together.
+                7&ndash;10 when you book, or 10+ and tell us how many, and
+                we&rsquo;ll put the tables together.
               </p>
             </div>
           </details>
@@ -2681,6 +2762,10 @@
             WhatsApp:
             <a href="https://wa.me/27656269843" target="_blank" rel="noopener"
               >065 626 9843</a
+            ><br />
+            Email:
+            <a href="mailto:mydinersrosebank@gmail.com"
+              >mydinersrosebank<wbr />@gmail.com</a
             >
           </p>
           <a
@@ -2694,9 +2779,11 @@
             Bookings: <a href="tel:+27210652028">021 065 2028</a><br />
             Takeaway: <a href="tel:+27210652020">021 065 2020</a><br />
             WhatsApp:
-            <a href="https://wa.me/27609308148" target="_blank" rel="noopener"
-              >060 930 8148</a
-            >
+            <a href="https://wa.me/27721615991" target="_blank" rel="noopener"
+              >072 161 5991</a
+            ><br />
+            Email:
+            <a href="mailto:mydinersct@gmail.com">mydinersct<wbr />@gmail.com</a>
           </p>
           <p class="foot__time">
             Kitchen time <b id="footClock">--:--</b> &middot; open till midnight
@@ -2779,10 +2866,10 @@
       </div>
 
       <p class="foot__seo">
-        MY Diners: 100% halal restaurants in Rosebank, Johannesburg and
-        Claremont, Cape Town, since 1996. Halal chicken tikka off the open fire,
-        grills, karahi, biryani, palau, bunny chow, burgers and shakes. Open
-        till midnight, every night.
+        MY Diners: 100% halaal restaurants in Claremont, Cape Town and Rosebank,
+        Johannesburg, since 1996. Halal chicken tikka off the open fire, grills,
+        karahi, biryani, palau, bunny chow, burgers and shakes. Open till
+        midnight, every night.
       </p>
 
       <div class="foot__base">
@@ -2993,6 +3080,28 @@
                   <p class="field__err" data-err="guests" hidden>
                     How many of you?
                   </p>
+                  <!-- a big group: the branch needs the real number to put
+                       the tables together, so 10+ asks for it -->
+                  <label
+                    class="field field__party"
+                    data-field="party"
+                    id="sheetPartyWrap"
+                    hidden
+                    ><span>How many exactly?</span
+                    ><input
+                      type="number"
+                      name="party"
+                      id="sheetParty"
+                      inputmode="numeric"
+                      min="10"
+                      max="500"
+                      step="1"
+                      placeholder="e.g. 14"
+                    />
+                    <p class="field__err" data-err="party" hidden>
+                      Tell us how many are coming (10 or more).
+                    </p>
+                  </label>
                 </fieldset>
                 <fieldset class="field">
                   <legend>Occasion <small>(optional)</small></legend>
@@ -3135,20 +3244,38 @@
                 </p>
               </div>
 
-              <label class="field" data-field="name"
-                ><span id="nameLabel">Your name</span
-                ><input
-                  type="text"
-                  name="name"
-                  autocomplete="name"
-                  autocapitalize="words"
-                  enterkeyhint="done"
-                  maxlength="60"
-                />
-                <p class="field__err" data-err="name" hidden>
-                  We need a name for the booking.
-                </p>
-              </label>
+              <!-- name and surname, side by side: both needed for a
+                   booking, both optional for feedback -->
+              <div class="field-row">
+                <label class="field" data-field="name"
+                  ><span id="nameLabel">Name</span
+                  ><input
+                    type="text"
+                    name="name"
+                    autocomplete="given-name"
+                    autocapitalize="words"
+                    enterkeyhint="next"
+                    maxlength="40"
+                  />
+                  <p class="field__err" data-err="name" hidden>
+                    Your first name, please.
+                  </p>
+                </label>
+                <label class="field" data-field="surname"
+                  ><span id="surnameLabel">Surname</span
+                  ><input
+                    type="text"
+                    name="surname"
+                    autocomplete="family-name"
+                    autocapitalize="words"
+                    enterkeyhint="done"
+                    maxlength="40"
+                  />
+                  <p class="field__err" data-err="surname" hidden>
+                    And your surname.
+                  </p>
+                </label>
+              </div>
               <details class="field field--more" data-for="book">
                 <summary>
                   + Add a note
@@ -3195,7 +3322,7 @@
             </p>
             <div class="wa">
               <div class="wa__bar">
-                <span class="wa__av" aria-hidden="true">MY</span>
+                <span class="wa__av" aria-hidden="true"></span>
                 <span class="wa__who"
                   ><b id="waName">MY Diners</b
                   ><small id="waNum">Pick a branch</small></span

@@ -3677,8 +3677,13 @@ button {
 }
 .branch__hours dd {
   order: 2;
+  min-width: 0;
   margin: 0;
   font-variant-numeric: tabular-nums;
+  text-align: right;
+  /* the email addresses are long: on the narrowest phones they wrap at
+     the <wbr> before the @ rather than push out of the card */
+  overflow-wrap: break-word;
 }
 .branch__hours dd a {
   font-weight: 600;
@@ -5190,6 +5195,13 @@ button {
   display: block;
   margin-top: 0.5rem;
 }
+/* 10+ guests: the exact number, right under the chips */
+.field__party {
+  margin-top: 0.75rem;
+}
+.field__party input {
+  max-width: 11rem;
+}
 /* occasion: optional, so small pills that wrap */
 .tags {
   display: flex;
@@ -5306,12 +5318,9 @@ button {
   flex: 0 0 2.2rem;
   height: 2.2rem;
   border-radius: 50%;
-  background: var(--rose);
-  font:
-    900 0.78rem/1 "Arial Black",
-    Impact,
-    sans-serif;
-  color: var(--paper);
+  /* the brand icon (the favicon), scaled past its white margin so the
+     black disc fills the round avatar */
+  background: #060808 url(../img/favicon.svg) center/111% no-repeat;
 }
 .wa__who {
   display: grid;

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "rm -rf dist && mkdir dist && cp -R index.html css js img assets menus robots.txt sitemap.xml dist/",
+    "build": "rm -rf dist && mkdir dist && cp -R index.html favicon.ico site.webmanifest css js img assets menus robots.txt sitemap.xml dist/",
     "preview": "vite preview"
   },
   "devDependencies": {

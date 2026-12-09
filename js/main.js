@@ -524,7 +524,7 @@
      midnight every night at both (the client, 5 Dec 2026); the cards
      in index.html and the JSON-LD in its <head> say the same.
      ================================================================ */
-  const SITE = "mydinersa.co.za";
+  const SITE = "my-diners.co.za";
   const everyDay = (h) => ({ 0: h, 1: h, 2: h, 3: h, 4: h, 5: h, 6: h });
   const BRANCHES = {
     rosebank: {
@@ -542,8 +542,8 @@
     claremont: {
       name: "MY Diners on Main",
       where: "Claremont, Cape Town",
-      wa: "27609308148",
-      waShown: "+27 60 930 8148",
+      wa: "27721615991",
+      waShown: "+27 72 161 5991",
       tel: "+27210652028",
       telShown: "021 065 2028",
       hours: everyDay(["09:30", "24:00"]),
@@ -669,17 +669,26 @@
         kicker: "Your table’s waiting",
         title: "Book a table",
         send: "Send on WhatsApp",
-        name: "Your name",
+        name: "Name",
+        surname: "Surname",
       },
       feedback: {
         kicker: "Straight to management",
         title: "How did we do?",
         send: "Send feedback on WhatsApp",
-        name: "Your name (optional)",
+        name: "Name (optional)",
+        surname: "Surname (optional)",
       },
     };
     const branch = () => BRANCHES[F.branch.value];
     const val = (n) => ((F[n] && F[n].value) || "").trim();
+    const partyWrap = $("#sheetPartyWrap");
+    /* 10+ guests: the exact number, 10 to 500 */
+    const bigGroup = () => F.guests.value === "10+";
+    const partyOk = () => {
+      const n = Number(val("party"));
+      return Number.isInteger(n) && n >= 10 && n <= 500;
+    };
     const setRadio = (n, v) => {
       const r = form.querySelector(
         `input[name="${n}"][value="${CSS.escape(v)}"]`,
@@ -687,11 +696,21 @@
       if (r) r.checked = true;
     };
 
-    /* the guest's name and branch, kept in their own browser for next time */
+    /* the guest's name, surname and branch, kept in their own browser for
+       next time. Saved before there was a surname field, "name" may hold
+       both, so that is split on its last space. */
     const KEY = "mydiners:guest";
     const recall = () => {
       try {
-        return JSON.parse(localStorage.getItem(KEY)) || {};
+        const s = JSON.parse(localStorage.getItem(KEY)) || {};
+        if (typeof s.name === "string" && s.surname === undefined) {
+          const i = s.name.trim().lastIndexOf(" ");
+          if (i > 0) {
+            s.surname = s.name.slice(i + 1);
+            s.name = s.name.slice(0, i);
+          }
+        }
+        return s;
       } catch (e) {
         return {};
       }
@@ -700,7 +719,11 @@
       try {
         localStorage.setItem(
           KEY,
-          JSON.stringify({ name: val("name"), branch: F.branch.value }),
+          JSON.stringify({
+            name: val("name"),
+            surname: val("surname"),
+            branch: F.branch.value,
+          }),
         );
       } catch (e) {}
     };
@@ -810,6 +833,8 @@
     const clean = (s) => s.replace(/[‹›]/g, "");
     const stars = (v) =>
       v ? `${"★".repeat(+v)}${"☆".repeat(5 - v)} ${v}/5` : "not rated";
+    const fullName = () =>
+      [val("name"), val("surname")].map(clean).filter(Boolean).join(" ");
     function message() {
       const b = branch();
       const to = b ? b.name : "MY Diners";
@@ -820,13 +845,18 @@
           ? fmtDay(iso, { weekday: "long", day: "numeric", month: "long" })
           : gap("pick a day");
         const occ = F.occasion.value;
+        const guests = bigGroup()
+          ? partyOk()
+            ? `${Number(val("party"))} (big group)`
+            : gap("how many exactly")
+          : F.guests.value || gap("how many");
         L.push(
           `Hi ${to}! I'd like to book a table, please.`,
           "",
-          `*Name:* ${clean(val("name")) || gap("your name")}`,
+          `*Name:* ${clean(val("name")) || gap("name")} ${clean(val("surname")) || gap("surname")}`,
           `*Day:* ${day}`,
           `*Time:* ${val("time") || gap("pick a time")}`,
-          `*Guests:* ${F.guests.value || gap("how many")}`,
+          `*Guests:* ${guests}`,
         );
         if (occ && occ !== "Just eating")
           L.push(`*Occasion:* ${occ}${EMOJI[occ] || ""}`);
@@ -841,9 +871,10 @@
           "",
           clean(val("comment")) || gap("tell us more"),
         );
-        if (val("name")) L.push("", `— ${clean(val("name"))}`);
+        if (fullName()) L.push("", `— ${fullName()}`);
       }
-      L.push(`_Sent from ${SITE}_`);
+      /* signed off at the very bottom, so the branch knows where it came from */
+      L.push("", `_Sent from ${SITE}_`);
       return L.join("\n");
     }
     const esc = (s) =>
@@ -884,7 +915,9 @@
               ["day", !chosenDate()],
               ["time", !val("time")],
               ["guests", !F.guests.value],
+              ["party", bigGroup() && !partyOk()],
               ["name", !val("name")],
+              ["surname", !val("surname")],
             ]
           : [
               ["branch", !F.branch.value],
@@ -926,6 +959,7 @@
       $("#sheetKicker").textContent = t.kicker;
       $("#sheetTitle").textContent = t.title;
       $("#nameLabel").textContent = t.name;
+      $("#surnameLabel").textContent = t.surname;
       $("#sheetWaText").textContent = t.send;
       sendLabel();
       $$(".sheet__modes button", sheet).forEach((b) =>
@@ -978,7 +1012,9 @@
       const b = which || saved.branch;
       if (b && BRANCHES[b]) setRadio("branch", b);
       if (saved.name) F.name.value = saved.name;
+      if (saved.surname) F.surname.value = saved.surname;
       setRadio("guests", "2");
+      partyWrap.hidden = true;
       buildDays();
       setMode(m || "book");
       sheet.showModal();
@@ -1021,6 +1057,11 @@
         buildTimes();
       }
       if (n === "date") buildTimes();
+      if (n === "guests") {
+        partyWrap.hidden = !bigGroup();
+        if (bigGroup()) F.party.focus();
+        else clearErr(F.party);
+      }
       clearErr(e.target);
       render();
     });
