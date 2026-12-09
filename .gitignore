@@ -2,6 +2,11 @@ node_modules/
 dist/
 .DS_Store
 
+# Local settings, e.g. google_analytics_id (Netlify has its own copy)
+.env
+.env.*
+!.env.example
+
 # Local restore points (each has a RESTORE.txt); kept on disk, not deployed
 backup-*/
 .backup-*/

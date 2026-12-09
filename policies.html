@@ -3,6 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- analytics (js/analytics.js): Google Tag Manager, loaded only
+     after a guest says yes to the small cookie question -->
+    <script async src="js/analytics.js"></script>
     <!-- The site's policies in one place: privacy (POPIA), cookies,
      bookings, halal, allergens, prices and offers, delivery, reviews
      and the website's terms. Facts here must match index.html (hours,
@@ -641,7 +644,11 @@
     </main>
 
     <footer class="end">
-      <p>&copy; 2026 MY Diners &middot; Flavour First</p>
+      <p>
+        &copy; 2026 MY Diners &middot; Flavour First
+        <span aria-hidden="true">|</span>
+        <a href="#cookies" data-cookie-settings>Cookie settings</a>
+      </p>
       <p>100% Halal <span aria-hidden="true">|</span> Home of Masala Bhai</p>
       <a href="./">Back to the site <span aria-hidden="true">&rarr;</span></a>
     </footer>
