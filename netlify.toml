@@ -12,3 +12,31 @@
 # scan skips that one key and still checks everything else.
 [build.environment]
   SECRETS_SCAN_OMIT_KEYS = "google_analytics_id"
+
+# There are no separate branch pages: the home page covers both
+# branches. Old /claremont/ and /rosebank/ links (Google's index, the
+# Google Business Profiles) are sent to it with a permanent redirect,
+# so Google moves their ranking onto the home page.
+[[redirects]]
+  from = "/claremont"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/claremont/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rosebank"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rosebank/*"
+  to = "/"
+  status = 301
+  force = true
